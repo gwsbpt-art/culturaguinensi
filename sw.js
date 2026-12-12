@@ -2,7 +2,7 @@
    Autor: Suleimane Baldé
    Guarda o conteúdo já visitado para a app funcionar sem internet. */
 'use strict';
-var CACHE = 'cultura-guinensi-v132';
+var CACHE = 'cultura-guinensi-v134';
 var BASE = self.registration.scope;
 var PRECACHE = [
   'index.html',
