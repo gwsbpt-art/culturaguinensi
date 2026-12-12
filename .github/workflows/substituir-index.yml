@@ -8,9 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          cp index-final7.html index.html
+          cp index-final8.html index.html
           git config user.name "gwsbpt-art"
           git config user.email "gw.sb.pt@gmail.com"
           git add index.html
-          git commit -m "Substituir index.html pela versao final7"
+          git commit -m "Substituir index.html pela versao final8"
           git push
