@@ -1,0 +1,16 @@
+name: Substituir index
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  substituir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp index-final7.html index.html
+          git config user.name "gwsbpt-art"
+          git config user.email "gw.sb.pt@gmail.com"
+          git add index.html
+          git commit -m "Substituir index.html pela versao final7"
+          git push
