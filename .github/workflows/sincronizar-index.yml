@@ -1,0 +1,17 @@
+name: Sincronizar index
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl --fail --location -o index.html "https://github.com/gwsbpt-art/culturaguinensi/releases/download/index-atual/index-atual.html"
+          test -s index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Sincronizar index.html com a versao atual do site"
+          git push
