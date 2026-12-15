@@ -1,4 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://culturaguinensi.pages.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<!-- Centro de Cultura Guinensi — sitemap do domínio principal.
+     Este ficheiro deve ficar na raiz de cada alojamento (Cloudflare, Netlify e GitHub Pages),
+     sempre a apontar para https://culturaguinensi.pages.dev/ (o endereço canónico).
+     É uma página única com secções por âncora (#lingua, #cultura, ...); os fragmentos
+     não são entradas de sitemap, por isso há um só URL, com as imagens principais. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://culturaguinensi.pages.dev/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://culturaguinensi.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="pt-GW" href="https://culturaguinensi.pages.dev/?lang=guinensi"/>
+    <xhtml:link rel="alternate" hreflang="kea" href="https://culturaguinensi.pages.dev/?lang=kea"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://culturaguinensi.pages.dev/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://culturaguinensi.pages.dev/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://culturaguinensi.pages.dev/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://culturaguinensi.pages.dev/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://culturaguinensi.pages.dev/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://culturaguinensi.pages.dev/?lang=sw"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://culturaguinensi.pages.dev/"/>
+    <image:image>
+      <image:loc>https://culturaguinensi.pages.dev/assets/og-homeland.jpg</image:loc>
+      <image:title>Centro de Cultura Guinensi — bandeira da Guiné-Bissau</image:title>
+      <image:caption>Bandeira da Guiné-Bissau a ondular ao pôr do sol, sobre uma paisagem de colinas</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://culturaguinensi.pages.dev/assets/capa-bissau-aerea.jpg</image:loc>
+      <image:title>Vista aérea de Bissau</image:title>
+      <image:caption>Vista aérea de Bissau</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://culturaguinensi.pages.dev/assets/natureza-hipopotamos.jpg</image:loc>
+      <image:title>Hipopótamos de Orango, Bijagós</image:title>
+      <image:caption>Dois hipopótamos com a cabeça fora de água, entre plantas aquáticas verdes, na ilha de Orango</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://culturaguinensi.pages.dev/assets/cultura-grupo.jpg</image:loc>
+      <image:title>Cultura da Guiné-Bissau — trajes tradicionais</image:title>
+      <image:caption>Nove pessoas guineenses juntas ao ar livre, com trajes tradicionais coloridos</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://culturaguinensi.pages.dev/assets/comida-chabeu.jpg</image:loc>
+      <image:title>Caldo de chabéu — comida guineense</image:title>
+      <image:caption>Tigela de caldo de chabéu a fumegar, com peixe, carne e quiabo no molho vermelho</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://culturaguinensi.pages.dev/assets/livros-feira.jpg</image:loc>
+      <image:title>Livros e escritores guineenses</image:title>
+      <image:caption>Feira do livro da Casa dos Direitos, na Guiné-Bissau: mesas cheias de livros</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://culturaguinensi.pages.dev/assets/bissau-centro.jpg</image:loc>
+      <image:title>Bissau, capital da Guiné-Bissau</image:title>
+      <image:caption>Rua do centro histórico de Bissau, com edifícios cor-de-rosa de varandas dos dois lados</image:caption>
+    </image:image>
+  </url>
 </urlset>

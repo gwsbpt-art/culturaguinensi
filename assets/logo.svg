@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">Logotipo Centro de Cultura Guinensi — Homeland</title>
+  <desc id="logo-desc">Sol vermelho com a estrela negra da bandeira da Guiné-Bissau a nascer sobre um livro aberto, com uma página amarela e outra verde.</desc>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b0b02" stroke="#ffd91f" stroke-width="2"/>
+  <circle cx="32" cy="20" r="10" fill="#ce1126"/>
+  <path d="M32 13.8l1.9 4.4 4.7.4-3.6 3.1 1.1 4.6L32 23.8l-4.1 2.5 1.1-4.6-3.6-3.1 4.7-.4z" fill="#050500"/>
+  <path d="M32 33c-6-4.5-13.5-5.5-21-3.5V49c7.5-2 15-1 21 3.5z" fill="#fcd116"/>
+  <path d="M32 33c6-4.5 13.5-5.5 21-3.5V49c-7.5-2-15-1-21 3.5z" fill="#009e49"/>
+  <path d="M16 35.2c5-1.2 9.8-.8 13 1M16 41.2c5-1.2 9.8-.8 13 1" fill="none" stroke="#050500" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <path d="M35 36.2c3.2-1.8 8-2.2 13-1M35 42.2c3.2-1.8 8-2.2 13-1" fill="none" stroke="#eafff1" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+  <path d="M32 33v19.5" stroke="#050500" stroke-width="2" stroke-linecap="round"/>
+</svg>

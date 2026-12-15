@@ -1,0 +1,10 @@
+# Centro de Cultura Guinensi (Centro de Cultura Guineense)
+
+> Lingua guinensi, dicionario guinensi, cultura, historia, musica e gastronomia da Guine-Bissau. Tambem em kriolu de Cabo Verde (Cape Verdean Creole), English, Francais, العربية, Espanol, 中文 e Kiswahili.
+
+- Site: https://culturaguinensi.pages.dev/
+- Guinensi: https://culturaguinensi.pages.dev/?lang=guinensi
+- Kriolu Cabo Verde: https://culturaguinensi.pages.dev/?lang=kea
+- English: https://culturaguinensi.pages.dev/?lang=en
+- Sitemap: https://culturaguinensi.pages.dev/sitemap.xml
+- Autor: Suleimane Balde

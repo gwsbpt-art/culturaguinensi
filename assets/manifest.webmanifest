@@ -1,0 +1,133 @@
+{
+  "background_color": "#ffffff",
+  "categories": [
+    "education",
+    "books",
+    "lifestyle"
+  ],
+  "description": "Centro de Cultura Guinensi: língua guinensi e dicionário guinensi, cultura da Guiné-Bissau, comida guineense, música e história.",
+  "dir": "ltr",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "72x72",
+      "src": "icon-72.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "96x96",
+      "src": "icon-96.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "128x128",
+      "src": "icon-128.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "144x144",
+      "src": "icon-144.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "152x152",
+      "src": "icon-152.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "180x180",
+      "src": "apple-touch-icon.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "384x384",
+      "src": "icon-384.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "192x192",
+      "src": "icon-maskable-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "../",
+  "lang": "pt-PT",
+  "name": "Centro de Cultura Guinensi",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "scope": "../",
+  "short_name": "Cultura Guinensi",
+  "shortcuts": [
+    {
+      "description": "Gramática, dicionário e ortografia do guinensi",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Língua guinensi",
+      "short_name": "Língua",
+      "url": "../#lingua"
+    },
+    {
+      "description": "O povo, a história, a música e as comidas",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Cultura da Guiné-Bissau",
+      "short_name": "Cultura",
+      "url": "../#cultura"
+    },
+    {
+      "description": "Testa o que sabes sobre a Guiné-Bissau",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Quiz",
+      "short_name": "Quiz",
+      "url": "../#quiz"
+    }
+  ],
+  "start_url": "../",
+  "theme_color": "#ffffff"
+}
