@@ -1,0 +1,57 @@
+name: Sincronizar Centro v329
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "v329-interface-ia-capa.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-centro-v329
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Substituir ficheiros pela v329
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="v329-interface-ia-capa.zip"
+          test -f "$ZIP"
+          rm -rf /tmp/centro-v329
+          mkdir -p /tmp/centro-v329
+          unzip -q "$ZIP" -d /tmp/centro-v329
+          ROOT="/tmp/centro-v329"
+          if [ ! -f "$ROOT/index.html" ]; then
+            FOUND="$(find "$ROOT" -mindepth 2 -maxdepth 3 -name index.html -print -quit)"
+            test -n "$FOUND"
+            ROOT="$(dirname "$FOUND")"
+          fi
+          test -f "$ROOT/index.html"
+          test -f "$ROOT/sw.js"
+          grep -qi "v329" "$ROOT/sw.js"
+          rsync -a --delete --exclude=".git/" --exclude=".github/" --exclude="$ZIP" "$ROOT"/ ./
+          rm -f "$ZIP"
+          test -f index.html
+          test -f sw.js
+          grep -qi "v329" sw.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alterações para publicar."
+            exit 0
+          fi
+          git commit -m "Publicar Centro v329 — interface IA e capa"
+          git push
