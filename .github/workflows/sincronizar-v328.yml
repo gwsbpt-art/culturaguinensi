@@ -1,0 +1,62 @@
+name: Sincronizar Centro v328
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cultura-guinensi-v328-ia-centro-desafios-pdf.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extrair e validar v328
+        run: |
+          set -euo pipefail
+          test -f cultura-guinensi-v328-ia-centro-desafios-pdf.zip
+          rm -rf /tmp/v328
+          mkdir -p /tmp/v328
+          unzip -q cultura-guinensi-v328-ia-centro-desafios-pdf.zip -d /tmp/v328
+          SRC=/tmp/v328
+          if [ ! -f "$SRC/index.html" ]; then
+            CAND=$(find /tmp/v328 -maxdepth 3 -name index.html | head -n 1)
+            test -n "$CAND"
+            SRC=$(dirname "$CAND")
+          fi
+          echo "SRC=$SRC" >> "$GITHUB_ENV"
+          test -f "$SRC/index.html"
+          test -f "$SRC/sw.js"
+          grep -qi "v328" "$SRC/sw.js"
+          grep -qi "v328" "$SRC/index.html"
+          grep -qi "Centro de Cultura Guinensi" "$SRC/index.html"
+          echo "Ficheiros no zip:"
+          find "$SRC" -type f | wc -l
+      - name: Substituir site preservando .git e .github
+        run: |
+          set -euo pipefail
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          rsync -a --exclude .git --exclude .github "$SRC"/ ./
+          rm -f cultura-guinensi-v328-ia-centro-desafios-pdf.zip
+          test -f index.html
+          test -f sw.js
+          grep -qi "v328" sw.js
+          git status --short | head -n 100
+      - name: Commit e push v328
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes."
+            exit 0
+          fi
+          git commit -m "Publicar Centro de Cultura Guinensi v328 (IA, desafios e PDF)"
+          git push
