@@ -3214,7 +3214,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <nav class="gov-menu" id="menuGuias" aria-label="Menu, site, app, conta e os doze menus" hidden>
     <div class="wrap"><div class="topo-acoes menu-acoes" aria-label="Site, app, conta e entrar">
-    <a class="topo-btn topo-btn-site" href="assets/downloads/site-completo.pdf?v=20261216v362" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo" title="Descarregar o site"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.4 3.2h3.2v6.1h3.4L12 15.2 7 9.3h3.4z"/><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M4.2 16.4v2.1a2.7 2.7 0 0 0 2.7 2.7h10.2a2.7 2.7 0 0 0 2.7-2.7v-2.1"/></svg><span class="topo-rotulo" aria-hidden="true">Site</span></a>
+    <a class="topo-btn topo-btn-site" href="assets/downloads/site-completo.pdf?v=20261216v363" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo" title="Descarregar o site"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.4 3.2h3.2v6.1h3.4L12 15.2 7 9.3h3.4z"/><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M4.2 16.4v2.1a2.7 2.7 0 0 0 2.7 2.7h10.2a2.7 2.7 0 0 0 2.7-2.7v-2.1"/></svg><span class="topo-rotulo" aria-hidden="true">Site</span></a>
     <a class="topo-btn topo-btn-app" href="#instalar-app" id="topoApp" aria-label="Descarregar a app, ver os passos para instalar" title="Instalar a aplicação"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.8" y="2.4" width="10.4" height="19.2" rx="3.1" fill="none" stroke="currentColor" stroke-width="2.5"/><path fill="currentColor" d="M10.9 6.6h2.2v3.9h2.3L12 14.3l-3.4-3.8h2.3z"/><circle cx="12" cy="18.3" r="1.25" fill="currentColor"/></svg><span class="topo-rotulo" aria-hidden="true">Aplicação</span></a>
     <button class="topo-btn topo-btn-conta" type="button" id="topoConta" aria-label="Criar conta, palavra-passe e código de confirmação" title="Criar conta"><img loading="eager" class="topo-conta-foto" id="topoContaFoto" alt="" hidden decoding="async"><span class="topo-conta-iniciais" id="topoContaIniciais" aria-hidden="true" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.2" cy="7.8" r="4.1" fill="currentColor"/><path fill="currentColor" d="M2.8 20.6c.5-3.9 3.6-6.3 7.4-6.3 1.8 0 3.4.55 4.7 1.55l-1.15 4.75z"/><circle cx="17.9" cy="17.4" r="4.6" fill="#fff"/><path d="M17.9 15.2v4.4M15.7 17.4h4.4" fill="none" stroke="#16160e" stroke-width="2.1" stroke-linecap="round"/></svg><span class="topo-rotulo" aria-hidden="true">Conta</span></button>
     <button class="topo-btn topo-btn-entrar" type="button" id="topoEntrar" aria-label="Entrar, já tenho conta" title="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg><span class="topo-rotulo" aria-hidden="true">Entrar</span></button>
@@ -6055,7 +6055,7 @@ if($('ia-verificar-site'))$('ia-verificar-site').addEventListener('click',functi
  renderVerificacao({cache:'a verificar…',pdf:'a verificar…'});
  var extra={};
  var pCache=('caches' in window)?caches.keys().then(function(k){extra.cache=k.join(', ')||'sem cache';}).catch(function(){extra.cache='não foi possível ler';}):Promise.resolve(extra.cache='Cache API indisponível');
- var pPdf=fetch('assets/downloads/site-completo.pdf?v=20261216v362',{method:'HEAD'}).then(function(r){extra.pdf=r.ok?'respondeu '+r.status:'respondeu '+r.status;}).catch(function(){extra.pdf='não respondeu neste aparelho/rede';});
+ var pPdf=fetch('assets/downloads/site-completo.pdf?v=20261216v363',{method:'HEAD'}).then(function(r){extra.pdf=r.ok?'respondeu '+r.status:'respondeu '+r.status;}).catch(function(){extra.pdf='não respondeu neste aparelho/rede';});
  var pSw=('serviceWorker' in navigator)?navigator.serviceWorker.getRegistration().then(function(r){extra.cache=(extra.cache||'')+' · SW '+(r?'registado':'não registado');}).catch(function(){}):Promise.resolve();
  Promise.all([pCache,pPdf,pSw]).then(function(){renderVerificacao(extra);});
 });
@@ -7186,7 +7186,7 @@ attachAuth();
   </div>
   <p class="rodape-final"><a href="#topo">Voltar ao topo</a></p>
   <nav class="rodape-descarregar" aria-label="Descarregar o site e a app">
-    <a class="rodape-descarregar-btn" href="assets/downloads/site-completo.pdf?v=20261216v362" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo em PDF">
+    <a class="rodape-descarregar-btn" href="assets/downloads/site-completo.pdf?v=20261216v363" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo em PDF">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.4 3.2h3.2v6.1h3.4L12 15.2 7 9.3h3.4z"/><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M4.2 16.4v2.1a2.7 2.7 0 0 0 2.7 2.7h10.2a2.7 2.7 0 0 0 2.7-2.7v-2.1"/></svg>
       <span aria-hidden="true">Site</span>
     </a>
@@ -8481,15 +8481,15 @@ if ('IntersectionObserver' in window) {
       try {
         var respostaIa = window.CentroAssistente.responder(q);
         var cartaoIa = document.createElement('article');
-        cartaoIa.className = 'pesquisa-ia-resposta';
+        cartaoIa.className = 'pesquisa-ia-resposta'; cartaoIa.style.setProperty('background','#fffdf7','important'); cartaoIa.style.setProperty('color','#102a43','important'); cartaoIa.style.setProperty('-webkit-text-fill-color','#102a43','important'); cartaoIa.style.setProperty('opacity','1','important');
         var tituloIa = document.createElement('strong');
         tituloIa.textContent = 'IA GW';
         cartaoIa.appendChild(tituloIa);
         var textoIa = document.createElement('p');
-        textoIa.textContent = respostaIa.texto;
+        textoIa.textContent = respostaIa.texto; textoIa.style.setProperty('color','#102a43','important'); textoIa.style.setProperty('-webkit-text-fill-color','#102a43','important'); textoIa.style.setProperty('opacity','1','important');
         cartaoIa.appendChild(textoIa);
         var metaIa = document.createElement('small');
-        metaIa.textContent = 'Estado: ' + respostaIa.estado + ' · Confiança: ' + respostaIa.confianca;
+        metaIa.textContent = 'Estado: ' + respostaIa.estado + ' · Confiança: ' + respostaIa.confianca; metaIa.style.setProperty('color','#243b53','important'); metaIa.style.setProperty('-webkit-text-fill-color','#243b53','important'); metaIa.style.setProperty('opacity','1','important');
         cartaoIa.appendChild(metaIa);
         if (respostaIa.fontes && respostaIa.fontes.length) {
           var fontesIa = document.createElement('div');
@@ -11288,5 +11288,101 @@ function adicionar(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',adicionar);else adicionar();
 if('speechSynthesis' in window&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',function(){vozPt();});
 })();
-</script><div hidden data-v362="Clerk Core 3; contraste resposta e menu focado; altifalante frases guinensi; cenas Ouvir"></div></body>
+</script><div hidden data-v362="Clerk Core 3; contraste resposta e menu focado; altifalante frases guinensi; cenas Ouvir"></div>
+<style id="v363-contraste-final">
+/* v363: camada final — resposta gerada e menu ativo sempre legíveis */
+html body .pesquisa-ia-resposta,html body .assistente-msg,html body .msg.ia,html body #pesquisaResultados article,html body .pesquisa-resultados article{background:#fffdf7!important;background-color:#fffdf7!important;color:#102a43!important;-webkit-text-fill-color:#102a43!important;opacity:1!important;filter:none!important;text-shadow:none!important}
+html body .pesquisa-ia-resposta :not(strong),html body .assistente-msg :not(strong),html body .msg.ia :not(strong),html body #pesquisaResultados article :not(strong),html body .pesquisa-resultados article :not(strong){color:#102a43!important;-webkit-text-fill-color:#102a43!important;opacity:1!important;filter:none!important;text-shadow:none!important}
+html body .pesquisa-ia-resposta>strong,html body .assistente-msg>strong,html body .msg.ia>strong{background:#062b4f!important;color:#ffd91f!important;-webkit-text-fill-color:#ffd91f!important}
+html body .pesquisa-ia-resposta small,html body .pesquisa-ia-fontes,html body .assistente-meta,html body .assistente-fontes,html body .msg.ia .meta,html body .msg.ia .fontes{color:#243b53!important;-webkit-text-fill-color:#243b53!important}
+html body .pesquisa-ia-fontes a,html body .assistente-fontes a,html body .msg.ia .fontes a{color:#064f8a!important;-webkit-text-fill-color:#064f8a!important;background:transparent!important;border:0!important;box-shadow:none!important;text-decoration:underline!important}
+html body #pesquisaResultados>a,html body .pesquisa-resultados>a,html body #pesquisaResultados li>a,html body .pesquisa-resultados li>a{background:#fffdf7!important;color:#102a43!important;-webkit-text-fill-color:#102a43!important}
+html body #pesquisaResultados>a *,html body .pesquisa-resultados>a *{color:#102a43!important;-webkit-text-fill-color:#102a43!important;opacity:1!important}
+html body .gov-menu a.menu-explorar-item:is(:active,:focus,:focus-visible,[aria-current],[aria-current="page"],.active,.ativo),html body .gov-menu a.menu-ferramenta:is(:active,:focus,:focus-visible,[aria-current],[aria-current="page"],.active,.ativo),html body nav a:is(:active,:focus,:focus-visible,[aria-current],[aria-current="page"],.active,.ativo),html body .menu-explorar-item:is(:active,:focus,:focus-visible,[aria-current],[aria-current="page"],.active,.ativo){background:#ffd91f!important;background-color:#ffd91f!important;color:#06283f!important;-webkit-text-fill-color:#06283f!important;opacity:1!important;text-shadow:none!important;outline:3px solid #06283f!important;outline-offset:2px!important}
+html body .gov-menu a.menu-explorar-item:is(:active,:focus,:focus-visible,[aria-current],[aria-current="page"],.active,.ativo) *,html body .gov-menu a.menu-ferramenta:is(:active,:focus,:focus-visible,[aria-current],[aria-current="page"],.active,.ativo) *,html body nav a:is(:active,:focus,:focus-visible,[aria-current],[aria-current="page"],.active,.ativo) *,html body .menu-explorar-item:is(:active,:focus,:focus-visible,[aria-current],[aria-current="page"],.active,.ativo) *{color:#06283f!important;-webkit-text-fill-color:#06283f!important;opacity:1!important;text-shadow:none!important}
+html body .gov-menu a.menu-explorar-item:is(:active,:focus,:focus-visible,[aria-current],[aria-current="page"],.active,.ativo) svg,html body nav a:is(:active,:focus,:focus-visible,[aria-current],[aria-current="page"],.active,.ativo) svg{color:#06283f!important;stroke:#06283f!important}
+html[data-theme="dark"] body .msg.ia{background:#102a43!important;color:#eef6ff!important;-webkit-text-fill-color:#eef6ff!important}
+html[data-theme="dark"] body .msg.ia :not(strong){color:#eef6ff!important;-webkit-text-fill-color:#eef6ff!important}
+html[data-theme="dark"] body .msg.ia .fontes a{color:#9fd8ff!important;-webkit-text-fill-color:#9fd8ff!important}
+.v363-ouvir-frase{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:.35rem .25rem .35rem .5rem!important;padding:0!important;border:2px solid #06283f!important;border-radius:50%!important;background:#ffd91f!important;color:#06283f!important;-webkit-text-fill-color:#06283f!important;font-size:1.25rem!important;line-height:1!important;cursor:pointer!important;visibility:visible!important;opacity:1!important;vertical-align:middle!important;-webkit-tap-highlight-color:transparent!important;touch-action:manipulation!important}
+.v363-ouvir-frase[aria-pressed="true"]{background:#062b4f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#ffd91f!important}
+.v363-ouvir-frase:focus-visible{outline:4px solid #064f8a!important;outline-offset:3px!important}
+</style>
+
+<script id="v363-contraste-som-frases">
+(function(){'use strict';
+var escuro='#102a43',meta='#243b53',link='#064f8a',fundo='#fffdf7';
+function forcar(el,cor,bg){if(!el||!el.style)return;el.style.setProperty('color',cor,'important');el.style.setProperty('-webkit-text-fill-color',cor,'important');el.style.setProperty('opacity','1','important');el.style.setProperty('text-shadow','none','important');if(bg)el.style.setProperty('background-color',bg,'important');}
+function corrigirRespostas(raiz){
+ var ambito=raiz&&raiz.querySelectorAll?raiz:document;
+ var seletores='.pesquisa-ia-resposta,.assistente-msg,.msg.ia,#pesquisaResultados article,.pesquisa-resultados article';
+ var nos=[];if(ambito.matches&&ambito.matches(seletores))nos.push(ambito);
+ ambito.querySelectorAll(seletores).forEach(function(n){nos.push(n);});
+ nos.forEach(function(card){
+  var escuroTema=document.documentElement.getAttribute('data-theme')==='dark'&&card.classList.contains('msg');
+  forcar(card,escuroTema?'#eef6ff':escuro,escuroTema?'#102a43':fundo);
+  card.querySelectorAll('*').forEach(function(n){
+   if(n.parentElement===card&&n.tagName==='STRONG'){forcar(n,'#ffd91f','#062b4f');return;}
+   if(n.tagName==='A'){forcar(n,escuroTema?'#9fd8ff':link,'transparent');return;}
+   if(n.tagName==='SMALL'||/fontes|meta/.test(n.className||'')){forcar(n,escuroTema?'#d7e9fa':meta);return;}
+   forcar(n,escuroTema?'#eef6ff':escuro);
+  });
+ });
+ ambito.querySelectorAll('#pesquisaResultados>a,.pesquisa-resultados>a,#pesquisaResultados li>a,.pesquisa-resultados li>a').forEach(function(a){forcar(a,escuro,fundo);a.querySelectorAll('*').forEach(function(n){forcar(n,n.tagName==='SMALL'?meta:escuro);});});
+}
+function corrigirMenuAtivo(){
+ document.querySelectorAll('.gov-menu a.menu-explorar-item,.gov-menu a.menu-ferramenta,nav a,.menu-explorar-item').forEach(function(a){
+  var ativo=a.matches(':active,:focus,:focus-visible,[aria-current],[aria-current="page"],.active,.ativo');
+  if(!ativo)return;forcar(a,'#06283f','#ffd91f');a.querySelectorAll('*').forEach(function(n){forcar(n,'#06283f');if(n.tagName.toLowerCase()==='svg')n.style.setProperty('stroke','#06283f','important');});
+ });
+}
+var utteranceAtual=null,botaoAtual=null,vozesProntas=false;
+function escolherVoz(){if(!('speechSynthesis' in window))return null;var vs=speechSynthesis.getVoices()||[];if(vs.length)vozesProntas=true;return vs.find(function(v){return /^pt[-_]PT$/i.test(v.lang||'');})||vs.find(function(v){return /^pt[-_]/i.test(v.lang||'')&&!/^pt[-_]BR$/i.test(v.lang||'');})||vs.find(function(v){return /^pt$/i.test(v.lang||'');})||null;}
+function repor(btn){if(btn){btn.setAttribute('aria-pressed','false');btn.textContent='🔊';btn.title='Ouvir frase';}if(botaoAtual===btn){botaoAtual=null;utteranceAtual=null;}}
+function falar(texto,btn){
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){btn.textContent='🔇';btn.title='Sem voz neste aparelho';btn.setAttribute('aria-label','Sem voz neste aparelho');return;}
+ if(botaoAtual===btn&&(speechSynthesis.speaking||speechSynthesis.pending)){speechSynthesis.cancel();repor(btn);return;}
+ document.querySelectorAll('.v363-ouvir-frase[aria-pressed="true"],.v362-falar-guinensi[aria-pressed="true"]').forEach(function(b){b.setAttribute('aria-pressed','false');if(b.classList.contains('v363-ouvir-frase'))b.textContent='🔊';});
+ var estavaAFalar=speechSynthesis.speaking||speechSynthesis.pending;
+ if(estavaAFalar)speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(texto);u.lang='pt-PT';u.rate=.78;u.pitch=1;u.volume=1;var v=escolherVoz();if(v){u.voice=v;u.lang=v.lang||'pt-PT';}
+ utteranceAtual=u;botaoAtual=btn;btn.setAttribute('aria-pressed','true');btn.textContent='⏹';btn.title='Parar';
+ u.onstart=function(){if(speechSynthesis.paused)speechSynthesis.resume();};
+ u.onend=function(){repor(btn);};
+ u.onerror=function(e){if(e&&e.error==='canceled'||e&&e.error==='interrupted'){repor(btn);return;}btn.textContent='🔇';btn.title='Não foi possível ouvir neste aparelho';setTimeout(function(){repor(btn);},1600);};
+ /* iOS: falar diretamente no toque; só adiar brevemente se foi preciso cancelar outra frase. */
+ if(estavaAFalar){setTimeout(function(){if(utteranceAtual===u){speechSynthesis.speak(u);if(speechSynthesis.paused)speechSynthesis.resume();}},70);}
+ else{speechSynthesis.speak(u);if(speechSynthesis.paused)speechSynthesis.resume();}
+}
+function textoFrase(card){
+ var alvo=card.querySelector(':scope > b,:scope > strong')||card.querySelector('b,strong');
+ var texto=alvo?(alvo.textContent||''):(card.textContent||'');
+ texto=texto.replace(/\s+/g,' ').trim();
+ var citado=texto.match(/[«“"]([^»”"]{2,220})[»”"]/);if(citado)texto=citado[1].trim();
+ texto=texto.replace(/^(Frase respeitosa|Frase)\s*:\s*/i,'').trim();
+ return texto.length>=2&&texto.length<=240?texto:'';
+}
+function adicionarBotoes(raiz){
+ var ambito=raiz&&raiz.querySelectorAll?raiz:document;
+ var seletores='.frase,.ag-frase,.fala,.frase-grande,.civica-frase,.v314-frase,.digital-frase';
+ var cards=[];if(ambito.matches&&ambito.matches(seletores))cards.push(ambito);
+ ambito.querySelectorAll(seletores).forEach(function(n){cards.push(n);});
+ cards.forEach(function(card){
+  if(card.querySelector(':scope > .v363-ouvir-frase'))return;
+  var texto=textoFrase(card);if(!texto)return;
+  var btn=document.createElement('button');btn.type='button';btn.className='v363-ouvir-frase';btn.textContent='🔊';btn.title='Ouvir frase';
+  btn.setAttribute('aria-label','Ouvir frase: '+texto);btn.setAttribute('aria-pressed','false');btn.dataset.texto=texto;
+  btn.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();falar(texto,btn);});
+  card.appendChild(btn);
+ });
+}
+function iniciar(){corrigirRespostas(document);corrigirMenuAtivo();adicionarBotoes(document);escolherVoz();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+document.addEventListener('focusin',corrigirMenuAtivo,true);
+document.addEventListener('pointerdown',function(){setTimeout(corrigirMenuAtivo,0);},true);
+if('speechSynthesis' in window&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',escolherVoz);
+if('MutationObserver' in window){var pendente=false;new MutationObserver(function(muts){if(pendente)return;pendente=true;requestAnimationFrame(function(){pendente=false;muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){corrigirRespostas(n);adicionarBotoes(n);}});});corrigirMenuAtivo();});}).observe(document.documentElement,{childList:true,subtree:true});}
+})();
+</script>
+<div hidden data-v363="Contraste final resposta/menu ativo; altifalante frases TTS iOS; Clerk Core 3 preservado"></div></body>
 </html>
