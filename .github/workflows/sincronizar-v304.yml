@@ -1,0 +1,40 @@
+name: Sincronizar v304 - desenhos e educacao civica animada
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cultura-guinensi-v304-educacao-civica-animada.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extrair pacote v304 na raiz
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="cultura-guinensi-v304-educacao-civica-animada.zip"
+          test -f "$ZIP"
+          rm -rf /tmp/v304 && mkdir -p /tmp/v304
+          unzip -q "$ZIP" -d /tmp/v304
+          test -f /tmp/v304/index.html
+          grep -qi "v304" /tmp/v304/sw.js
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          cp -a /tmp/v304/. .
+          rm -f "$ZIP"
+      - name: Publicar sincronizacao v304
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Sincronizar v304 - desenhos e educacao civica animada"
+          git push
