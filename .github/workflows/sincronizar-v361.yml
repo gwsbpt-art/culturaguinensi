@@ -1,0 +1,38 @@
+name: Sincronizar v361 do Cloudflare para o GitHub
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v361.yml'
+permissions:
+  contents: write
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar a v361 publicada no Cloudflare
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/site/assets/downloads
+          BASE="https://culturaguinensi.pages.dev"
+          FILES="index.html ia.html sw.js _worker.js _routes.json robots.txt sitemap.xml llms.txt wrangler.toml"
+          for f in $FILES; do
+            curl -fsSL "$BASE/$f" -o "/tmp/site/$f"
+          done
+          grep -oE '(src|href)="[^"]+"' /tmp/site/index.html /tmp/site/ia.html /tmp/site/_worker.js 2>/dev/null | sed -E 's/.*="//; s/"$//' | sed 's/[?#].*$//' | grep -E '^(assets/|/assets/)' | sed 's#^/##' | sort -u > /tmp/lista.txt || true
+          while read -r f; do
+            [ -z "$f" ] && continue
+            mkdir -p "/tmp/site/$(dirname "$f")"
+            curl -fsSL "$BASE/$f" -o "/tmp/site/$f" || echo "ignorado: $f"
+          done < /tmp/lista.txt
+          curl -fsSL "$BASE/assets/downloads/site-completo.pdf?v=20261216v361" -o /tmp/site/assets/downloads/site-completo.pdf || echo "PDF ignorado"
+          grep -qi "v361\|20261216v361\|clerk\|contraste\|som" /tmp/site/index.html /tmp/site/ia.html /tmp/site/sw.js || { echo "v361 não encontrada no Cloudflare"; exit 1; }
+          rsync -a --exclude='.git/' --exclude='.github/' /tmp/site/ ./
+      - name: Guardar no GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Sem alterações"; exit 0; fi
+          git commit -m "Sincronizar v361 clerk sdk contraste som do Cloudflare"
+          git push
