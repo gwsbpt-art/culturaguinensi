@@ -1,0 +1,56 @@
+name: Sincronizar site v309
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cultura-guinensi-v309-versao-computador.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-v309
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extrair pacote v309 e sincronizar raiz
+        shell: bash
+        run: |
+          set -euo pipefail
+          zip='cultura-guinensi-v309-versao-computador.zip'
+          test -f "$zip"
+          rm -rf /tmp/site-v309
+          mkdir -p /tmp/site-v309
+          unzip -q "$zip" -d /tmp/site-v309
+          test -f /tmp/site-v309/index.html
+          test -f /tmp/site-v309/sw.js
+          grep -qi 'v309' /tmp/site-v309/index.html
+          grep -qi 'v309' /tmp/site-v309/sw.js
+          rm -rf /tmp/site-v309/.github /tmp/site-v309/.git
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          cp -a /tmp/site-v309/. .
+          rm -f "$zip"
+          test -f index.html
+          test -f sw.js
+          grep -qi 'v309' index.html
+          grep -qi 'v309' sw.js
+          test -f .github/workflows/sincronizar-v309.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'Sem alteracoes para sincronizar.'
+            exit 0
+          fi
+          git commit -m 'Sincronizar GitHub Pages com v309'
+          git push origin HEAD:main
