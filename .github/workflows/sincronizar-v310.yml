@@ -1,0 +1,60 @@
+name: Sincronizar site v310
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cultura-guinensi-v310-correcao-criacao-conta.zip'
+      - '.github/workflows/sincronizar-v310.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-v310
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Substituir site pelo pacote v310
+        run: |
+          set -euo pipefail
+          if [ ! -f cultura-guinensi-v310-correcao-criacao-conta.zip ]; then
+            echo "ZIP v310 ainda nao foi carregado."
+            exit 0
+          fi
+          rm -rf /tmp/site-v310
+          mkdir -p /tmp/site-v310
+          unzip -q cultura-guinensi-v310-correcao-criacao-conta.zip -d /tmp/site-v310
+          if [ ! -f /tmp/site-v310/index.html ]; then
+            inner=$(find /tmp/site-v310 -mindepth 2 -maxdepth 2 -name index.html | head -n 1)
+            test -n "$inner"
+            src=$(dirname "$inner")
+            rm -rf /tmp/site-v310-root
+            mkdir -p /tmp/site-v310-root
+            cp -a "$src"/. /tmp/site-v310-root/
+            rm -rf /tmp/site-v310
+            mv /tmp/site-v310-root /tmp/site-v310
+          fi
+          test -f /tmp/site-v310/index.html
+          test -f /tmp/site-v310/sw.js
+          grep -qi 'v310' /tmp/site-v310/index.html || grep -qi 'v310' /tmp/site-v310/sw.js
+          grep -qi 'Manual do Cidad' /tmp/site-v310/index.html
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          cp -a /tmp/site-v310/. .
+          rm -f cultura-guinensi-v310-correcao-criacao-conta.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'Sem alteracoes.'
+            exit 0
+          fi
+          git commit -m 'Sincronizar site v310 (correcao criacao conta)'
+          git push
