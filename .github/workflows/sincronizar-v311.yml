@@ -1,0 +1,61 @@
+name: Sincronizar site v311
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cultura-guinensi-v311-icone-instagram-visivel.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-v311
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extrair pacote v311, validar e publicar na raiz
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP='cultura-guinensi-v311-icone-instagram-visivel.zip'
+          test -f "$ZIP"
+          rm -rf /tmp/site-v311
+          mkdir -p /tmp/site-v311
+          unzip -q "$ZIP" -d /tmp/site-v311
+          # Validar antes de remover qualquer conteudo atual.
+          test -f /tmp/site-v311/index.html
+          test -f /tmp/site-v311/sw.js
+          grep -qi 'Centro de Cultura Guinensi' /tmp/site-v311/index.html
+          grep -qi 'v311' /tmp/site-v311/sw.js
+          echo 'index.html validado:'
+          grep -i -m 1 'Centro de Cultura Guinensi' /tmp/site-v311/index.html || true
+          echo 'sw.js validado:'
+          grep -i -m 1 'v311' /tmp/site-v311/sw.js
+          # O pacote nao pode substituir os workflows existentes.
+          rm -rf /tmp/site-v311/.github "/tmp/site-v311/$ZIP"
+          # Remover conteudo anterior, preservando .git e .github/workflows.
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' -exec rm -rf {} +
+          find .github -mindepth 1 -maxdepth 1 ! -name 'workflows' -exec rm -rf {} +
+          cp -a /tmp/site-v311/. .
+          rm -f "$ZIP"
+          test -f index.html
+          test -f sw.js
+          grep -qi 'v311' sw.js
+          test -f .github/workflows/sincronizar-v311.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'Sem alteracoes para sincronizar.'
+            exit 0
+          fi
+          git commit -m 'Sincronizar GitHub Pages com a v311 (icone Instagram visivel)'
+          git push
