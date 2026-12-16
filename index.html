@@ -2248,7 +2248,58 @@ footer .rodape-juntos a{color:#ffffff;text-decoration:underline;text-underline-o
 <style id="v295-bairros-estado-guia">
 .v295-seccao{scroll-margin-top:110px}.v295-grupo{margin:28px 0 12px;color:#0b2f52}.v295-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.v295-grid-1{grid-template-columns:1fr}.v295-card{margin-top:0;min-width:0}.v295-card[open]{grid-column:1/-1}.v295-card>summary{min-height:58px}.v295-card>summary small{overflow-wrap:anywhere}.v295-validar{border-style:dashed}.v295-campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}.v295-campos>div{border-top:1px solid var(--line,#d2d2d7);padding-top:10px;min-width:0}.v295-campos dt{font-weight:800;color:var(--ink,#1d1d1f);margin-bottom:4px}.v295-campos dd{margin:0;color:var(--muted,#52615e);line-height:1.6;overflow-wrap:anywhere}.v295-nota{border-left:4px solid #009e49;background:rgba(0,158,73,.06);padding:12px 14px;border-radius:0 12px 12px 0}.v295-fontes{margin-top:16px}.v295-tablewrap{overflow-x:auto;margin:16px 0}.v295-tablewrap table{border-collapse:collapse;min-width:620px;width:100%}.v295-tablewrap th,.v295-tablewrap td{border-top:1px solid #d2d2d7;padding:10px 12px;text-align:left;vertical-align:top}.v295-corpo{overflow-wrap:anywhere}.v295-corpo img{max-width:100%;height:auto}
 @media(max-width:760px){.v295-grid,.v295-campos{grid-template-columns:1fr}.v295-card[open]{grid-column:auto}.v295-card>summary{min-height:56px;padding:14px 15px}.v295-tablewrap table{min-width:560px;font-size:14px}}
-</style></head>
+</style>
+<style id="capa-bandeira-v297">
+/* v297: geometria correta da bandeira da Guiné-Bissau na capa.
+   Faixa vertical vermelha à esquerda com estrela negra centrada;
+   à direita, amarelo em cima e verde em baixo. O azul escuro
+   continua dominante no topo e a bandeira fica escura/velada. */
+.gov-hero{
+  isolation:isolate;
+  background:
+    linear-gradient(180deg,rgba(5,28,54,.99) 0%,rgba(7,38,71,.96) 34%,rgba(6,31,56,.78) 68%,rgba(4,24,44,.88) 100%),
+    radial-gradient(760px 430px at 88% -12%,rgba(255,217,31,.14),rgba(255,217,31,0) 62%),
+    linear-gradient(155deg,#123f6b 0%,#0b2f52 46%,#061f38 100%);
+}
+.gov-hero::before{
+  content:"";position:absolute;left:0;right:0;top:auto;bottom:68px;
+  height:min(48%,340px);z-index:0;pointer-events:none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 61,37 96,37 68,58 79,92 50,71 21,92 32,58 4,37 39,37' fill='%23000'/%3E%3C/svg%3E"),
+    linear-gradient(90deg,#ce1126 0 30%,rgba(206,17,38,0) 30% 100%),
+    linear-gradient(180deg,#fcd116 0 50%,#009e49 50% 100%);
+  background-size:auto 24%,100% 100%,100% 100%;
+  background-position:15% 50%,center,center;
+  background-repeat:no-repeat;
+  opacity:.38;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.45) 34%,#000 68%);
+  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.45) 34%,#000 68%);
+}
+.gov-hero::after{
+  content:"";display:block;position:relative;z-index:3;
+  height:clamp(52px,7vw,68px);
+  border-top:1px solid rgba(255,255,255,.28);
+  background-image:
+    linear-gradient(180deg,rgba(4,24,44,.10),rgba(4,24,44,.22)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 61,37 96,37 68,58 79,92 50,71 21,92 32,58 4,37 39,37' fill='%23000'/%3E%3C/svg%3E"),
+    linear-gradient(90deg,#ce1126 0 30%,rgba(206,17,38,0) 30% 100%),
+    linear-gradient(180deg,#fcd116 0 50%,#009e49 50% 100%);
+  background-size:100% 100%,auto 74%,100% 100%,100% 100%;
+  background-position:center,15% 50%,center,center;
+  background-repeat:no-repeat;
+}
+.gov-hero>.wrap.capa-grelha{position:relative;z-index:2}
+@media(max-width:734px){
+  .gov-hero::before{
+    bottom:52px;height:min(40%,280px);opacity:.30;
+    background-size:auto 22%,100% 100%,100% 100%;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.42) 38%,#000 74%);
+    mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.42) 38%,#000 74%);
+  }
+  .gov-hero::after{height:52px;background-size:100% 100%,auto 72%,100% 100%,100% 100%}
+}
+</style>
+</head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MDKQ7CJP"
