@@ -5,7 +5,7 @@
    a partir de assets/sw.js. */
 'use strict';
 
-var CACHE = 'centro-cultura-guinensi-v346-ia-generativa-confirmada-20261216';
+var CACHE = 'centro-cultura-guinensi-v360-videos-divertidos-vozes-20261216';
 
 /* Raiz da app: se este ficheiro estiver em assets/, a raiz é um nível acima. */
 var SCOPE = self.registration.scope;
@@ -39,6 +39,13 @@ var CORE = [
   ROOT + 'assets/capa-hipopotamo.webp',
   ROOT + 'assets/ia-index.json',
   ROOT + 'assets/ia-nucleo.json',
+  ROOT + 'assets/ia-capacidades.json',
+  ROOT + 'assets/ia-propriedade.json',
+  ROOT + 'assets/ia-copia-manifesto.json',
+  ROOT + 'PROPRIEDADE-E-CONTROLO-IA.md',
+  ROOT + 'LICENCAS-TERCEIROS.md',
+  ROOT + 'CLERK-CONTAS-IA.md',
+  ROOT + 'COPIA-RESTAURO-MIGRACAO-IA.md',
   ROOT + 'assets/qr-ia-centro.png',
   ROOT + 'assets/icon-144.png',
   ROOT + 'assets/icon-maskable-512.png'
@@ -111,7 +118,7 @@ self.addEventListener('fetch', function (event) {
     }).catch(function () { return caches.match(request); }));
     return;
   }
-  if (url.pathname.endsWith('/assets/ia-index.json') || url.pathname.endsWith('/assets/ia-nucleo.json')) {
+  if (url.pathname.endsWith('/assets/ia-index.json') || url.pathname.endsWith('/assets/ia-nucleo.json') || url.pathname.endsWith('/assets/ia-propriedade.json')) {
     event.respondWith(fetch(request,{cache:'no-store'}).then(function (response) {
       return guardar(request, response);
     }).catch(function () { return caches.match(request); }));

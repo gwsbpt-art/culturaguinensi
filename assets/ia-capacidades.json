@@ -1,6 +1,6 @@
 {
   "schema": "centro-cultura-guinensi/ia-capacidades/v1",
-  "versao": "v343",
+  "versao": "v354",
   "data": "2026-12-16",
   "nome": "IA GW — Centro de Cultura Guinensi",
   "dono": "Suleimane Baldé",
@@ -108,6 +108,13 @@
       "estado": "ativo",
       "fase": 0,
       "notas": "Engrenagem só do dono, código como hash no servidor, sessão curta."
+    },
+    {
+      "id": "propriedade-copia-restauro",
+      "nome": "Propriedade, cópia, restauro e migração",
+      "estado": "ativo",
+      "fase": 0,
+      "notas": "Total disposição do dono; exportar código/dados/definições, restaurar validado, migrar sem depender de Cabral; licenças de terceiros registadas."
     }
   ],
   "fases": [

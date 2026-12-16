@@ -17,10 +17,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#eef4fa;color:#102a43;min-height:100dvh;display:flex;flex-direction:column}
 #abertura{position:fixed;inset:0;background:#062b4f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;z-index:20;transition:opacity .5s}
-#abertura img{width:128px;height:128px;border-radius:26px;background:#eef4fa;padding:6px}#abertura h1{margin:0;font-size:2rem}#abertura p{margin:0;opacity:.9}
+#abertura img{width:140px;height:140px;border-radius:0;background:transparent;padding:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}#abertura h1{margin:0;font-size:2rem}#abertura p{margin:0;opacity:.9}
 #abertura.sair{opacity:0;pointer-events:none}
 header{background:#062b4f;color:#fff;padding:.7rem 1rem;display:flex;align-items:center;gap:.7rem;position:sticky;top:0;z-index:5}
-header img{width:48px;height:48px;border-radius:12px;background:#eef4fa;padding:2px}header h1{font-size:1.15rem;margin:0;line-height:1.15}header small{opacity:.88}
+header img{width:54px;height:54px;border-radius:0;background:transparent;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}header h1{font-size:1.15rem;margin:0;line-height:1.15}header small{opacity:.88}
 header .espaco{flex:1}header button,header a.btn{background:#fff;color:#062b4f;border:0;border-radius:999px;padding:.5rem .8rem;font-weight:800;text-decoration:none;cursor:pointer}
 #engrenagem{display:none;width:44px;height:44px;padding:0;border-radius:50%;background:#fcd116;font-size:1.3rem}
 main{flex:1;width:min(860px,100%);margin:0 auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem}
@@ -72,28 +72,122 @@ footer{padding-bottom:6.5rem}
  form#perguntar{width:calc(100% - .8rem)}
 }
 @media(prefers-reduced-motion:reduce){aside{transition:none}}
+
+/* v352 — conversa super interativa IA GW */
+:root{--gw-azul:#062b4f;--gw-verde:#009e49;--gw-amarelo:#fcd116;--gw-vermelho:#ce1126;--gw-raio:22px}
+html{scroll-behavior:smooth}body{background:radial-gradient(900px 420px at 85% -80px,rgba(252,209,22,.20),transparent 60%),radial-gradient(800px 420px at -10% 10%,rgba(0,158,73,.14),transparent 55%),var(--fundo)}
+header{backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(4,28,51,.22)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--gw-vermelho) 0 24%,var(--gw-amarelo) 24% 62%,var(--gw-verde) 62%)}
+header button,header a.btn{min-height:44px;transition:transform .18s,box-shadow .18s}header button:hover{transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gw-amarelo);outline-offset:3px}
+aside{position:sticky;top:74px;height:calc(100dvh - 74px)}aside .historico-topo{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#historico-pesquisa{width:100%;padding:.7rem .85rem;border:1px solid var(--linha);border-radius:999px;background:var(--fundo);color:var(--texto);font:inherit;margin:.4rem 0 .7rem}
+#nova-conversa{background:var(--gw-azul);color:#fff;border-color:var(--gw-azul);box-shadow:0 8px 20px rgba(6,43,79,.22)}
+#historico-lista button{border-radius:14px;transition:transform .16s,border-color .16s}#historico-lista button:hover{transform:translateX(2px);border-color:var(--gw-verde)}
+main{max-width:900px}
+.estado-cartao{display:flex;align-items:center;gap:.75rem;background:color-mix(in srgb,var(--cartao) 88%,transparent);border:1px solid var(--linha);border-radius:18px;padding:.75rem .9rem;box-shadow:0 8px 24px rgba(6,43,79,.08)}
+.estado-ponto{width:12px;height:12px;border-radius:50%;background:var(--gw-verde);box-shadow:0 0 0 5px rgba(0,158,73,.16);flex:0 0 auto}.estado-ponto.offline{background:var(--gw-amarelo);box-shadow:0 0 0 5px rgba(252,209,22,.22)}
+#estado{margin:0}.estado-cartao small{display:block;color:var(--texto);opacity:.75;font-weight:600}
+.boas-vindas{background:linear-gradient(135deg,var(--gw-azul),#0b6e6e);color:#fff;border-radius:26px;padding:1.15rem;box-shadow:0 16px 36px rgba(6,43,79,.24);overflow:hidden;position:relative}
+.boas-vindas::after{content:"";position:absolute;right:-45px;top:-45px;width:150px;height:150px;border:28px solid rgba(252,209,22,.22);border-radius:50%}
+.boas-vindas h2{margin:.1rem 0 .35rem;font-size:clamp(1.35rem,4vw,2rem)}.boas-vindas p{margin:0;max-width:62ch;line-height:1.55;position:relative;z-index:1}
+.acoes-rapidas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.acoes-rapidas button,.acoes-rapidas a{border:1px solid var(--linha);background:var(--cartao);color:var(--texto);border-radius:18px;padding:.85rem;text-align:left;text-decoration:none;cursor:pointer;font:inherit;box-shadow:0 6px 18px rgba(6,43,79,.07);transition:transform .18s,border-color .18s}
+.acoes-rapidas button:hover,.acoes-rapidas a:hover{transform:translateY(-2px);border-color:var(--gw-verde)}
+.acoes-rapidas strong{display:block;margin-bottom:.2rem}.acoes-rapidas small{opacity:.75;line-height:1.35}
+.sugestoes{padding:.15rem .1rem .45rem}.sugestoes button{min-height:44px;box-shadow:0 4px 14px rgba(6,43,79,.06)}
+#conversa{gap:1rem;padding:.25rem 0}
+.msg{position:relative;max-width:min(88%,760px);padding:1rem 1.05rem;border-radius:var(--gw-raio);box-shadow:0 8px 24px rgba(6,43,79,.09);animation:msg-entra .28s ease both;overflow-wrap:anywhere}
+.msg.eu{border-bottom-right-radius:7px;background:linear-gradient(135deg,var(--gw-azul),#0b6e6e)}
+.msg.ia{border-bottom-left-radius:7px}
+.msg .meta{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.75rem;font-size:.82rem}
+.motor{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--linha);background:var(--suave);border-radius:999px;padding:.28rem .55rem;font-weight:800}
+.motor::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gw-verde)}
+.msg .fontes{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.75rem}.msg .fontes strong{flex-basis:100%}
+.msg .fontes a{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--linha);background:var(--suave);border-radius:999px;padding:.42rem .65rem;text-decoration:none}
+.msg-acoes{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem;padding-top:.65rem;border-top:1px solid var(--linha)}
+.msg-acoes button{border:1px solid var(--linha);background:transparent;color:var(--texto);border-radius:999px;padding:.42rem .65rem;cursor:pointer;font:inherit;font-size:.86rem;font-weight:750}
+.msg-acoes button:hover{border-color:var(--gw-verde);background:var(--suave)}
+.a-pensar{display:inline-flex;gap:.32rem;align-items:center}.a-pensar i{width:8px;height:8px;border-radius:50%;background:var(--gw-verde);animation:pulso 1s infinite}.a-pensar i:nth-child(2){animation-delay:.15s;background:var(--gw-amarelo)}.a-pensar i:nth-child(3){animation-delay:.3s;background:var(--gw-vermelho)}
+@keyframes pulso{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-4px);opacity:1}}
+@keyframes msg-entra{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+form#perguntar{border-radius:26px;padding:.55rem;align-items:center;background:color-mix(in srgb,var(--cartao) 94%,transparent);backdrop-filter:blur(16px)}
+form#perguntar textarea{padding:.75rem .45rem;line-height:1.45}
+form#perguntar button{display:grid;place-items:center;flex:0 0 auto;transition:transform .16s,filter .16s}form#perguntar button:hover{transform:translateY(-1px)}
+form#perguntar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#enviar{background:linear-gradient(135deg,var(--gw-verde),#0b6e6e);box-shadow:0 8px 20px rgba(0,158,73,.28)}#enviar:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.compositor-meta{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(.6rem,env(safe-area-inset-bottom)) + 68px);width:min(830px,calc(100% - 1.2rem));display:flex;justify-content:space-between;gap:1rem;color:var(--texto);opacity:.72;font-size:.8rem;pointer-events:none;z-index:7}
+#descer{position:fixed;right:1rem;bottom:6.2rem;z-index:9;width:48px;height:48px;border-radius:50%;border:1px solid var(--linha);background:var(--cartao);color:var(--texto);box-shadow:0 10px 26px rgba(6,43,79,.2);cursor:pointer;font-size:1.25rem}
+.painel{border-radius:24px;box-shadow:0 12px 30px rgba(6,43,79,.1)}
+@media(max-width:820px){aside{position:fixed;height:100dvh;top:0}.acoes-rapidas{grid-template-columns:repeat(2,minmax(0,1fr))}.msg{max-width:94%}main{padding:.8rem .8rem 8rem}.compositor-meta{display:none}header{gap:.45rem;padding:.6rem .7rem}header img{width:46px;height:46px}header button{padding:.45rem .62rem}}
+@media(max-width:430px){.acoes-rapidas{grid-template-columns:1fr 1fr}.acoes-rapidas button,.acoes-rapidas a{padding:.72rem}.boas-vindas{padding:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.msg,.a-pensar i{animation:none}*{transition:none!important}}
+</style>
+
+<style id="v357-ia-moderna-acesso">
+:root{--v357-azul:#061f3a;--v357-vidro:rgba(255,255,255,.82);--v357-sombra:0 24px 70px rgba(6,31,58,.18)}
+body{background:radial-gradient(900px 520px at 15% -10%,rgba(0,158,73,.18),transparent 60%),radial-gradient(850px 500px at 95% 0,rgba(252,209,22,.22),transparent 55%),linear-gradient(180deg,#eef5fb,#f8fafc 42%,#eef4f8)}
+body.escuro{background:radial-gradient(900px 520px at 15% -10%,rgba(0,158,73,.22),transparent 60%),radial-gradient(850px 500px at 95% 0,rgba(252,209,22,.14),transparent 55%),linear-gradient(180deg,#071827,#0a2238 55%,#071827)}
+header{margin:.7rem auto 0;width:min(1180px,calc(100% - 1rem));border-radius:24px;box-shadow:var(--v357-sombra);backdrop-filter:blur(18px)}
+main{width:min(920px,100%);margin-inline:auto}
+.estado-cartao,.boas-vindas,.painel,.acoes-rapidas button,.acoes-rapidas a,.sugestoes button{border-radius:24px;box-shadow:0 14px 42px rgba(6,31,58,.10)}
+.boas-vindas{background:linear-gradient(135deg,rgba(6,43,79,.96),rgba(0,94,94,.92));color:#fff;border:0;padding:clamp(1.2rem,4vw,2.2rem)}
+.boas-vindas p{color:#e8f2fb;max-width:68ch}
+#instalar-ajuda{padding:0;overflow:hidden}#instalar-ajuda summary{cursor:pointer;padding:1rem 1.2rem;font-weight:800}#instalar-ajuda .instalar-corpo{padding:0 1.2rem 1.2rem}#instalar-ajuda .qr{width:min(220px,70vw)}
+#acesso-gate{margin:1rem 0;padding:clamp(1.1rem,4vw,2rem);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(238,246,252,.9));border:1px solid rgba(6,43,79,.14);box-shadow:var(--v357-sombra);color:#102a43}
+body.escuro #acesso-gate{background:linear-gradient(145deg,rgba(13,42,68,.96),rgba(8,30,50,.94));color:#f4f9ff;border-color:rgba(255,255,255,.16)}
+#acesso-gate h2{margin:.2rem 0 .5rem;font-size:clamp(1.5rem,5vw,2.3rem)}#acesso-gate p{line-height:1.55}
+.acesso-passos{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1rem 0}.acesso-passos div{padding:.9rem;border-radius:18px;background:rgba(0,158,73,.09);border:1px solid rgba(0,158,73,.18)}
+.acesso-form{display:grid;gap:.7rem}.acesso-form label{display:grid;gap:.3rem;font-weight:700}.acesso-form input{width:100%;box-sizing:border-box;padding:.85rem 1rem;border-radius:16px;border:1px solid #b8cbdd;font:inherit;background:#fff;color:#102a43}
+.acesso-acoes{display:flex;flex-wrap:wrap;gap:.6rem}.acesso-acoes button,.acesso-codigo button{border:0;border-radius:999px;padding:.8rem 1.1rem;font:inherit;font-weight:800;cursor:pointer;background:#062b4f;color:#fff}.acesso-acoes .secundario{background:#e7f0f8;color:#062b4f}.acesso-codigo{display:flex;gap:.6rem;margin-top:1rem}.acesso-codigo input{flex:1;text-transform:uppercase;letter-spacing:.12em}
+body:not(.acesso-aprovado) .acoes-rapidas,body:not(.acesso-aprovado) .sugestoes,body:not(.acesso-aprovado) #conversa,body:not(.acesso-aprovado) form#perguntar,body:not(.acesso-aprovado) .compositor-meta,body:not(.acesso-aprovado) #historico-btn{display:none!important}
+body.acesso-aprovado #acesso-gate{display:none}
+#pedidos-acesso{display:grid;gap:.7rem;margin-top:.8rem}.pedido-acesso{padding:.9rem;border:1px solid #c9d8e8;border-radius:18px;background:#f7fbff;color:#102a43}.pedido-acesso button{margin:.45rem .35rem 0 0;border:0;border-radius:999px;padding:.55rem .85rem;font-weight:800;cursor:pointer;background:#062b4f;color:#fff}.pedido-acesso .perigo{background:#9b1c1c}
+@media(max-width:640px){.acesso-passos{grid-template-columns:1fr}header{border-radius:20px}.acesso-codigo{flex-direction:column}}
 </style>
 </head>
 <body>
 <div id="abertura" aria-hidden="true"><img src="assets/icon-ia-512.png" alt=""><h1>IA GW</h1><p>Ikuma! Centro de Cultura Guinensi</p></div>
 <header>
 <img src="assets/icon-ia-192.png" alt="">
-<div><h1>IA GW</h1><small>Independente, híbrida, com fontes</small></div>
-<div class="espaco"></div>
+<div><h1>IA GW</h1><small>Independente, híbrida, com fontes · dono: Suleimane Baldé</small></div>
+<div class="espaco"></div><a class="btn voltar-centro" id="voltar-centro" href="index.html" aria-label="Voltar ao Centro">← Centro</a>
 <button type="button" id="historico-btn" aria-label="Abrir histórico">☰</button><button type="button" id="tema" aria-label="Alternar tema claro/escuro">🌙</button><button type="button" id="instalar" hidden>Instalar</button>
 <button type="button" id="conta" aria-label="Entrar na conta">Entrar</button>
 <button type="button" id="engrenagem" aria-label="Engrenagem privada do dono" title="Engrenagem — só o dono">⚙️</button>
 </header>
 <div class="layout">
 <aside id="historico" aria-label="Histórico de conversas">
-<h2>Conversas</h2>
+<div class="historico-topo"><h2>Conversas</h2><span aria-hidden="true">💬</span></div><label class="sr-only" for="historico-pesquisa">Pesquisar histórico</label><input id="historico-pesquisa" type="search" placeholder="Pesquisar conversas…" autocomplete="off">
 <button type="button" id="nova-conversa">＋ Nova conversa</button>
 <div id="historico-lista"></div>
 <button type="button" id="limpar-historico">Apagar histórico deste aparelho</button>
 <p><small>Histórico guardado só neste aparelho. Não é enviado ao Centro.</small></p>
 </aside>
 <main>
-<p id="estado" aria-live="polite">A preparar…</p>
+<div class="estado-cartao"><span class="estado-ponto" id="estado-ponto" aria-hidden="true"></span><div><p id="estado" aria-live="polite">A preparar…</p><small id="motor-estado">Motor: a verificar · fontes do Centro · reserva local offline</small></div></div>
+<section class="boas-vindas" aria-labelledby="boas-vindas-titulo"><h2 id="boas-vindas-titulo">Ikuma! Vamos conversar?</h2><p>Pergunte por texto ou voz. A IA GW responde com evidência do Centro, mostra o motor usado e diz quando não tem base suficiente.</p></section>
+
+<section id="acesso-gate" aria-labelledby="acesso-titulo">
+<p><strong>🔐 Acesso com permissão do dono</strong></p><h2 id="acesso-titulo">Entre na IA GW</h2>
+<p>As contas da IA usam <strong>Clerk</strong> e enviam um <strong>código de 6 dígitos para o e-mail</strong>, sem palavra-passe. Depois, peça acesso: a conversa só abre com a permissão de Suleimane Baldé e o código de aprovação que ele entregar.</p>
+<div class="acesso-passos"><div><strong>1 · E-mail</strong><br>Escreva nome e e-mail.</div><div><strong>2 · Código Clerk</strong><br>Receba e confirme 6 dígitos.</div><div><strong>3 · Pedido</strong><br>Peça acesso ao dono.</div><div><strong>4 · Aprovação</strong><br>Introduza o código do dono.</div></div>
+<div class="acesso-form">
+<label>Nome <input id="acesso-nome" autocomplete="name" placeholder="O seu nome"></label>
+<label>E-mail <input id="acesso-email" type="email" autocomplete="email" placeholder="nome@exemplo.com"></label>
+<div id="clerk-captcha"></div>
+<div class="acesso-acoes"><button type="button" id="acesso-enviar-codigo">Enviar código de 6 dígitos</button><button type="button" class="secundario" id="acesso-pedir" hidden>Pedir acesso ao dono</button><button type="button" class="secundario" id="acesso-sair" hidden>Sair</button></div>
+<div class="acesso-codigo" id="clerk-codigo-bloco" hidden><label>Código Clerk recebido por e-mail <input id="clerk-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label><button type="button" id="clerk-confirmar">Confirmar código</button><button type="button" class="secundario" id="clerk-reenviar">Reenviar código</button></div>
+<p id="acesso-estado" aria-live="polite">A preparar as contas Clerk…</p>
+<div class="acesso-codigo" id="acesso-codigo-bloco" hidden><p><strong>Código de aprovação do dono</strong><br><small>Este é outro código: só aparece depois de Suleimane Baldé aprovar o pedido na engrenagem.</small></p><label class="sr-only" for="acesso-codigo">Código de aprovação do dono</label><input id="acesso-codigo" autocomplete="one-time-code" placeholder="CÓDIGO DO DONO"><button type="button" id="acesso-confirmar">Confirmar código do dono</button></div>
+<p><small>Firebase fica apenas como reserva das contas antigas do site; as contas novas da IA são Clerk.</small></p>
+</div></section>
+<nav class="acoes-rapidas" aria-label="Ações rápidas">
+<button type="button" data-pergunta-rapida="Quais são as notícias mais recentes da Guiné-Bissau?"><strong>Notícias</strong><small>Atualizações com fonte e data</small></button>
+<button type="button" data-pergunta-rapida="Ensina-me uma frase em guinensi e explica a gramática."><strong>Aprender guinensi</strong><small>Frases e regras confirmadas</small></button>
+<button type="button" data-pergunta-rapida="Quem são os povos da Guiné-Bissau?"><strong>Povos e culturas</strong><small>Unidade na diversidade</small></button>
+<a class="voltar-centro" href="index.html#ia-centro"><strong>Voltar ao Centro</strong><small>Menus, fontes e engrenagem do dono</small></a>
+</nav>
 <div class="sugestoes" aria-label="Perguntas sugeridas">
 <button type="button">O que faz a ARN?</button>
 <button type="button">Como nasceu o guinensi?</button>
@@ -103,45 +197,39 @@ footer{padding-bottom:6.5rem}
 </div>
 <section id="conversa" aria-live="polite" aria-label="Conversa com a IA GW"></section>
 <section class="painel" id="painel-conta" hidden>
-<h2>Conta</h2><p id="conta-estado">Entre com a sua conta do Centro. A engrenagem só aparece ao dono.</p>
-<label>Email <input id="conta-email" type="email" autocomplete="email"></label>
-<label>Palavra-passe <input id="conta-senha" type="password" autocomplete="current-password"></label>
-<button type="button" id="conta-entrar">Entrar</button><button type="button" id="conta-sair" hidden>Sair</button>
+<h2>Conta Clerk</h2><p id="conta-estado">Entre com código de 6 dígitos enviado para o e-mail. A engrenagem só aparece ao dono.</p>
+<button type="button" id="conta-ir-gate">Entrar / criar conta</button><button type="button" id="conta-sair" hidden>Sair</button>
 </section>
 <section class="painel" id="painel-dono" hidden>
 <h2>⚙️ Engrenagem — só o dono</h2>
 <p id="dono-estado">A verificar…</p>
 <label>Código da engrenagem <input id="dono-codigo" type="password" autocomplete="off"></label>
 <button type="button" id="dono-desbloquear">Desbloquear</button>
-<button type="button" id="dono-bloquear">Bloquear</button>
-<p><a href="index.html?ia=1#ia-centro">Abrir definições completas no Centro</a> · fornecedores, custos, privacidade, aprendizagem e edição.</p>
+<button type="button" id="dono-bloquear">Bloquear</button><h3>Pedidos de acesso à IA</h3><p>Aprove para gerar um código de uso único (válido 7 dias), rejeite ou revogue acessos.</p><button type="button" id="acesso-listar">Atualizar pedidos</button><div id="pedidos-acesso"></div><p id="codigo-gerado" aria-live="polite"></p>
+<p><a href="index.html#ia-centro">Abrir definições completas no Centro</a> · fornecedores, custos, privacidade, aprendizagem, edição, <strong>propriedade, cópia completa, restauro e migração</strong>.</p><p><a href="CLERK-CONTAS-IA.md">Contas Clerk e códigos</a> · <a href="PROPRIEDADE-E-CONTROLO-IA.md">Propriedade e controlo</a> · <a href="COPIA-RESTAURO-MIGRACAO-IA.md">Cópia/restauro/migração</a> · <a href="LICENCAS-TERCEIROS.md">Licenças de terceiros</a></p>
 </section>
-<section class="painel" id="instalar-ajuda">
-<h2>Instalar a app IA GW</h2>
+<details class="painel" id="instalar-ajuda"><summary>Instalar a app IA GW</summary><div class="instalar-corpo">
 <p><strong>Android/Chrome:</strong> toque em <em>Instalar</em> ou ⋮ → <em>Instalar aplicação</em>. <strong>iPhone/iPad:</strong> Safari → Partilhar → <em>Adicionar ao ecrã principal</em>. <strong>Computador:</strong> ícone de instalar na barra de endereço.</p>
 <p>Depois de abrir uma vez online, a app guarda núcleo e índice e conversa <strong>offline</strong> com o motor local. Lojas (Google Play/App Store) são caminho futuro: exigem contas e taxas das lojas, a confirmar antes; agora não há custos.</p>
 <img class="qr" src="assets/qr-ia-app.png" alt="QR para abrir a app IA GW">
-<p style="text-align:center"><a href="https://culturaguinensi.pages.dev/ia.html">culturaguinensi.pages.dev/ia.html</a></p>
-</section>
+<p style="text-align:center"><a href="https://culturaguinensi.pages.dev/ia.html">culturaguinensi.pages.dev/ia.html</a></p></div></details>
 <form id="perguntar">
-<button type="button" id="anexo" aria-label="Anexar ficheiro (futuro)" title="Anexos — futuro">📎</button>
-<button type="button" id="voz" aria-label="Perguntar por voz" title="Voz">🎙️</button>
+<button type="button" id="anexo" aria-label="Anexar ficheiro (futuro)" title="Anexos — futuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 12.5-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.8 1.8 0 0 1-2.6-2.6L15 8.2"/></svg></button>
+<button type="button" id="voz" aria-label="Perguntar por voz" title="Voz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
 <textarea id="texto" maxlength="500" rows="2" placeholder="Pergunte sobre cultura, história, povos, guinensi, geografia, Estado…" aria-label="A sua pergunta"></textarea>
-<button type="submit" id="enviar" aria-label="Enviar pergunta" title="Enviar">➤</button>
+<button type="submit" id="enviar" aria-label="Enviar pergunta" title="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
 </form>
-<p id="voz-estado" aria-live="polite"></p>
+<div class="compositor-meta"><span>Enter envia · Shift+Enter muda de linha</span><span id="contador">0/500</span></div><button type="button" id="descer" aria-label="Ir para a última mensagem" hidden>↓</button><p id="voz-estado" aria-live="polite"></p>
 </main>
 </div>
-<footer>Autor/dono: Suleimane Baldé · <a href="index.html">Abrir o Centro de Cultura Guinensi</a><br>Não escreva dados pessoais. Sem base nas fontes, a IA diz que não sabe.</footer>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<footer>Autor/dono: Suleimane Baldé · IA à total disposição do dono · <a class="voltar-centro" href="index.html">Voltar ao Centro de Cultura Guinensi</a><br>Não escreva dados pessoais. Sem base nas fontes, a IA diz que não sabe.</footer>
 <script>
 (function(){'use strict';
 var OWNER_EMAIL='gw.sb.pt@gmail.com';
 setTimeout(function(){document.getElementById('abertura').classList.add('sair')},700);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 var estado=document.getElementById('estado'),conversa=document.getElementById('conversa'),texto=document.getElementById('texto');
-function mostrarEstado(){estado.textContent=navigator.onLine?'Online: núcleo próprio com fontes; o motor usado aparece em cada resposta.':'Offline: motor local do Centro, sem empresa nem chave.';}
+function mostrarEstado(){var on=navigator.onLine;estado.textContent=on?'Online · IA GW pronta':'Offline · reserva local ativa';document.getElementById('estado-ponto').classList.toggle('offline',!on);document.getElementById('motor-estado').textContent=on?'Generativa com fontes quando disponível · reserva local automática':'Motor local no aparelho · última versão sincronizada';}
 mostrarEstado();addEventListener('online',mostrarEstado);addEventListener('offline',mostrarEstado);
 var deferred=null,btnInstalar=document.getElementById('instalar');
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btnInstalar.hidden=false;});
@@ -150,7 +238,19 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'
 function bolha(classe,conteudo,fontes){
  var d=document.createElement('div');d.className='msg '+classe;d.innerHTML=esc(conteudo);
  if(fontes&&fontes.length){var f=document.createElement('div');f.className='fontes';f.innerHTML='<strong>Evidência:</strong> '+fontes.map(function(x){return '<a href="index.html#'+esc(x.ancora||'ia-centro')+'">'+esc(x.titulo||'Secção')+'</a>'}).join(' · ');d.appendChild(f);}
- conversa.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});return d;
+ if(classe==='ia')acoesMensagem(d,conteudo);conversa.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});return d;
+}
+
+function acoesMensagem(d,textoMsg){
+ if(d.querySelector('.msg-acoes'))return;
+ var bar=document.createElement('div');bar.className='msg-acoes';bar.setAttribute('aria-label','Ações da resposta');
+ [['Copiar',function(){if(navigator.clipboard)navigator.clipboard.writeText(textoMsg);this.textContent='Copiado';}],
+  ['Ouvir',function(){if('speechSynthesis' in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(textoMsg).replace(/\[\d+\]/g,''));u.lang='pt-PT';speechSynthesis.speak(u);}}],
+  ['Explica melhor',function(){perguntar('Explica melhor, com fontes: '+textoMsg.slice(0,220));}],
+  ['Nova pergunta',function(){texto.focus();}]].forEach(function(item){
+   var b=document.createElement('button');b.type='button';b.textContent=item[0];b.addEventListener('click',item[1]);bar.appendChild(b);
+ });
+ d.appendChild(bar);
 }
 bolha('ia','Ikuma! Sou a IA GW do Centro de Cultura Guinensi. Pergunte sobre cultura, história, povos, língua guinensi, geografia, Estado ou educação cívica. Respondo com fontes do Centro; sem base, digo que não sei.');
 var indice=null;
@@ -163,24 +263,24 @@ async function local(pergunta){
  return{texto:res.slice(0,2).map(function(x){return x.d.texto.slice(0,420)}).join(' '),fontes:res.map(function(x){return{titulo:(x.d.menu?x.d.menu+' · ':'')+x.d.titulo,ancora:x.d.ancora}})};
 }
 async function perguntar(pergunta){
- pergunta=String(pergunta||'').trim();if(pergunta.length<3)return;
+ pergunta=String(pergunta||'').trim();if(pergunta.length<3)return;if(!document.body.classList.contains('acesso-aprovado')){document.getElementById('acesso-gate').scrollIntoView({behavior:'smooth'});return;}
  bolha('eu',pergunta);texto.value='';
- var espera=bolha('ia','A procurar nas fontes do Centro…');
+ var espera=bolha('ia','A procurar nas fontes do Centro');espera.innerHTML='A procurar nas fontes do Centro <span class="a-pensar" aria-label="A pensar"><i></i><i></i><i></i></span>';
  try{
   var out=null;
   if(navigator.onLine){
-   try{var ctrl=('AbortController' in window)?new AbortController():null;var timer=ctrl?setTimeout(function(){ctrl.abort();},40000):null;var r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pergunta:pergunta}),signal:ctrl?ctrl.signal:undefined});if(timer)clearTimeout(timer);if(r.ok)out=await r.json();}catch(e){if(timer)clearTimeout(timer);out={texto:'',estadoMotor:'Reserva local · ligação ao servidor falhou ou demorou demasiado'};}
+   try{var ctrl=('AbortController' in window)?new AbortController():null;var timer=ctrl?setTimeout(function(){ctrl.abort();},40000):null;var r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pergunta:pergunta,clerkToken:(window.__iaGwToken?await window.__iaGwToken():null)}),signal:ctrl?ctrl.signal:undefined});if(timer)clearTimeout(timer);if(r.ok)out=await r.json();}catch(e){if(timer)clearTimeout(timer);out={texto:'',estadoMotor:'Reserva local · ligação ao servidor falhou ou demorou demasiado'};}
   }
   if(!out||!out.texto){var estadoLocal=(out&&out.estadoMotor)||'Reserva local · sem ligação ao motor generativo';out=await local(pergunta);out.estadoMotor=estadoLocal;out.modo='fallback-excertos';out.motor='local';}
-  espera.innerHTML=esc(out.texto);if(out.estadoMotor){var meta=document.createElement('div');meta.className='fontes';meta.textContent=out.estadoMotor;espera.appendChild(meta);}
+  espera.innerHTML=esc(out.texto);if(out.estadoMotor){var meta=document.createElement('div');meta.className='meta';meta.innerHTML='<span class="motor">'+esc(out.estadoMotor)+'</span>';espera.appendChild(meta);document.getElementById('motor-estado').textContent=out.estadoMotor;}
   if(out.fontes&&out.fontes.length){var f=document.createElement('div');f.className='fontes';f.innerHTML='<strong>Evidência:</strong> '+out.fontes.map(function(x){return '<a href="index.html#'+esc(x.ancora||'ia-centro')+'">'+esc(x.titulo||'Secção')+'</a>'}).join(' · ');espera.appendChild(f);}
-  guardarHistorico(pergunta,out.texto);
+  acoesMensagem(espera,out.texto);guardarHistorico(pergunta,out.texto);
   if(document.getElementById('voz-estado').dataset.ler==='1'&&'speechSynthesis' in window){var u=new SpeechSynthesisUtterance(out.texto.replace(/\[\d+\]/g,''));u.lang='pt-PT';speechSynthesis.speak(u);}
  }catch(e){espera.textContent='Não consegui responder agora. Verifique a ligação ou tente outra pergunta.';}
 }
 document.getElementById('perguntar').addEventListener('submit',function(e){e.preventDefault();perguntar(texto.value)});
 document.querySelectorAll('.sugestoes button').forEach(function(b){b.addEventListener('click',function(){perguntar(b.textContent)})});
-var q=new URLSearchParams(location.search).get('pergunta');if(q)perguntar(q);
+var q=new URLSearchParams(location.search).get('pergunta');window.__iaGwPerguntaInicial=q||'';
 // Voz: reconhecimento quando o aparelho permite; leitura opcional. Futuro: voz guinensi validada.
 var vozEstado=document.getElementById('voz-estado');
 document.getElementById('voz').addEventListener('click',function(){
@@ -217,57 +317,280 @@ function renderHistorico(){
 renderHistorico();
 document.getElementById('historico-btn').addEventListener('click',function(){document.getElementById('historico').classList.toggle('aberto')});
 document.getElementById('nova-conversa').addEventListener('click',function(){conversa.innerHTML='';bolha('ia','Nova conversa. Ikuma! O que quer saber sobre a Guiné-Bissau?');texto.focus();document.getElementById('historico').classList.remove('aberto');});
-document.getElementById('limpar-historico').addEventListener('click',function(){try{localStorage.removeItem(HIST_KEY)}catch(e){}renderHistorico();});
+document.getElementById('limpar-historico').addEventListener('click',function(){try{localStorage.removeItem(HIST_KEY);localStorage.removeItem('ia-gw-conversa-atual-v354')}catch(e){}renderHistorico();});
 document.getElementById('anexo').addEventListener('click',function(){
  document.getElementById('voz-estado').textContent='Anexos ficam para o futuro: fotos/documentos só entram com privacidade, direitos de imagem e validação do dono. Agora, escreva ou fale a pergunta.';
 });
-// Conta + engrenagem só do dono
-var auth=null,utilizador=null;
-try{
- if(window.firebase&&window.firebase.initializeApp){
-  if(!window.firebase.apps.length){window.firebase.initializeApp({
-          apiKey: 'AIzaSyB-hxl3VASiWWpLt_EseWt6XW5utq0w33o',
-          authDomain: 'centro-de-cultura-guinensi.firebaseapp.com',
-          projectId: 'centro-de-cultura-guinensi',
-          storageBucket: 'centro-de-cultura-guinensi.firebasestorage.app',
-          messagingSenderId: '43522864831',
-          appId: '1:43522864831:web:ad35008097107a7671b80a'
-        });}
-  auth=window.firebase.auth();
- }
-}catch(e){}
-var painelConta=document.getElementById('painel-conta'),painelDono=document.getElementById('painel-dono'),engrenagem=document.getElementById('engrenagem');
-document.getElementById('conta').addEventListener('click',function(){painelConta.hidden=!painelConta.hidden;});
-engrenagem.addEventListener('click',function(){painelDono.hidden=!painelDono.hidden;if(!painelDono.hidden)estadoDono();});
-document.getElementById('conta-entrar').addEventListener('click',async function(){
- if(!auth){document.getElementById('conta-estado').textContent='Conta indisponível offline/neste navegador.';return;}
- try{await auth.signInWithEmailAndPassword(document.getElementById('conta-email').value.trim(),document.getElementById('conta-senha').value);}
- catch(e){document.getElementById('conta-estado').textContent='Não foi possível entrar. Verifique email e palavra-passe.';}
+
+document.querySelectorAll('[data-pergunta-rapida]').forEach(function(b){b.addEventListener('click',function(){perguntar(b.dataset.perguntaRapida)})});
+var contador=document.getElementById('contador'),enviarBtn=document.getElementById('enviar');
+function ajustarCompositor(){texto.style.height='auto';texto.style.height=Math.min(texto.scrollHeight,140)+'px';contador.textContent=texto.value.length+'/500';enviarBtn.disabled=texto.value.trim().length<3;}
+texto.addEventListener('input',ajustarCompositor);ajustarCompositor();
+texto.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(texto.value.trim().length>=3)perguntar(texto.value);}});
+var descer=document.getElementById('descer');
+addEventListener('scroll',function(){descer.hidden=(innerHeight+scrollY>document.body.scrollHeight-320);},{passive:true});
+descer.addEventListener('click',function(){conversa.lastElementChild&&conversa.lastElementChild.scrollIntoView({behavior:'smooth',block:'end'});});
+document.getElementById('historico-pesquisa').addEventListener('input',function(){
+ var termo=norm(this.value);document.querySelectorAll('#historico-lista button').forEach(function(b){b.hidden=termo&&norm(b.textContent).indexOf(termo)<0;});
 });
-document.getElementById('conta-sair').addEventListener('click',async function(){if(auth)await auth.signOut();});
+// Conta Clerk + engrenagem só do dono (v359)
+var painelConta=document.getElementById('painel-conta'),painelDono=document.getElementById('painel-dono'),engrenagem=document.getElementById('engrenagem');
+engrenagem.style.display='none';
+document.getElementById('conta').addEventListener('click',function(){painelConta.hidden=!painelConta.hidden;});
+document.getElementById('conta-ir-gate').addEventListener('click',function(){painelConta.hidden=true;document.getElementById('acesso-gate').scrollIntoView({behavior:'smooth'});document.getElementById('acesso-email').focus();});
+document.getElementById('conta-sair').addEventListener('click',function(){if(window.__iaGwSair)window.__iaGwSair();});
+engrenagem.addEventListener('click',function(){painelDono.hidden=!painelDono.hidden;if(!painelDono.hidden)estadoDono();});
+window.__iaGwDefinirDono=function(email){
+ var dono=String(email||'').toLowerCase()===OWNER_EMAIL;
+ engrenagem.style.display=dono?'block':'none'; if(!dono)painelDono.hidden=true;
+ document.getElementById('conta').textContent=email?'Conta':'Entrar';
+ document.getElementById('conta-sair').hidden=!email;
+ document.getElementById('conta-estado').textContent=email?(dono?'Entrou como dono via Clerk. A engrenagem está visível só para si.':'Entrou na sua conta Clerk da IA GW.'):'Entre com código de 6 dígitos enviado para o e-mail. A engrenagem só aparece ao dono.';
+};
 async function apiDono(action,extra){
- var token=utilizador?await utilizador.getIdToken():null;
- var r=await fetch('/api/owner',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({action:action,idToken:token},extra||{}))});
+ var token=window.__iaGwToken?await window.__iaGwToken():null;
+ var r=await fetch('/api/owner',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({action:action,clerkToken:token,idToken:token},extra||{}))});
  var d=await r.json().catch(function(){return{}});if(!r.ok)throw d;return d;
 }
 async function estadoDono(){
- try{var d=await apiDono('status');document.getElementById('dono-estado').textContent=d.unlocked?'Engrenagem desbloqueada nesta sessão.':'Engrenagem bloqueada. Introduza o seu código.';}
- catch(e){document.getElementById('dono-estado').textContent='Engrenagem indisponível agora (servidor/configuração).';}
+ try{var d=await apiDono('status');document.getElementById('dono-estado').textContent=d.unlocked?'Engrenagem desbloqueada nesta sessão.':(d.configured?'Engrenagem bloqueada. Introduza o seu código.':'Crie primeiro o código da engrenagem na página do Centro.');}
+ catch(e){document.getElementById('dono-estado').textContent='Engrenagem indisponível agora (Clerk/servidor/configuração).';}
 }
 document.getElementById('dono-desbloquear').addEventListener('click',async function(){
  try{await apiDono('unlock',{code:document.getElementById('dono-codigo').value});document.getElementById('dono-codigo').value='';estadoDono();}
  catch(e){document.getElementById('dono-estado').textContent='Código incorreto ou tentativas bloqueadas.';}
 });
 document.getElementById('dono-bloquear').addEventListener('click',async function(){try{await apiDono('lock')}catch(e){}estadoDono();});
-if(auth)auth.onAuthStateChanged(function(u){
- utilizador=u||null;
- var dono=!!(u&&String(u.email||'').toLowerCase()===OWNER_EMAIL);
- engrenagem.style.display=dono?'block':'none';
- if(!dono)painelDono.hidden=true;
- document.getElementById('conta').textContent=u?'Conta':'Entrar';
- document.getElementById('conta-sair').hidden=!u;
- document.getElementById('conta-estado').textContent=u?(dono?'Entrou como dono. A engrenagem está visível só para si.':'Entrou na sua conta do Centro.'):'Entre com a sua conta do Centro. A engrenagem só aparece ao dono.';
+})();
+</script>
+
+<style id="v354-voltar-centro-css">#voltar-centro{white-space:nowrap}@media(max-width:560px){header{gap:.45rem}header img{width:44px;height:44px}#voltar-centro{padding:.45rem .6rem}}</style>
+<script id="v354-lupa-visivel-circulo-amarelo">
+(function(){
+ 'use strict';
+ var CHAVE='ia-gw-transferencia-v354', ATUAL='ia-gw-conversa-atual-v354', VOLTAR_SCROLL='ia-gw-voltar-scroll-v354';
+ var params=new URLSearchParams(location.search);
+ var transferencia=null;
+ try{transferencia=JSON.parse(sessionStorage.getItem(CHAVE)||'null');sessionStorage.removeItem(CHAVE);}catch(e){}
+ function voltarSeguro(valor){
+  valor=String(valor||'');
+  if(!valor||valor.indexOf('//')===0||/^[a-z][a-z0-9+.-]*:/i.test(valor))return 'index.html';
+  try{
+   var u=new URL(valor,location.href);
+   if(u.origin!==location.origin)return 'index.html';
+   u.searchParams.delete('ia');u.searchParams.delete('pergunta');
+   return u.pathname+u.search+u.hash;
+  }catch(e){return 'index.html';}
+ }
+ var voltar=voltarSeguro(params.get('voltar')||(transferencia&&transferencia.voltar)||'index.html');
+ document.querySelectorAll('.voltar-centro,#voltar-centro').forEach(function(a){
+  a.href=voltar;
+  a.addEventListener('click',function(){
+   guardarAtual();
+   try{if(transferencia&&isFinite(transferencia.scrollY))sessionStorage.setItem(VOLTAR_SCROLL,String(transferencia.scrollY));}catch(e){}
+  });
+ });
+ function extrair(){
+  var mensagens=[];
+  conversa.querySelectorAll('.msg').forEach(function(no){
+   var copia=no.cloneNode(true);
+   copia.querySelectorAll('.fontes,.meta,.msg-acoes').forEach(function(n){n.remove();});
+   var texto=copia.textContent.replace(/\s+/g,' ').trim();
+   if(texto&&texto.indexOf('A procurar nas fontes do Centro')!==0)mensagens.push({autor:no.classList.contains('eu')?'eu':'ia',texto:texto.slice(0,3000)});
+  });
+  return mensagens.slice(-50);
+ }
+ var guardarTimer=null;
+ function guardarAtual(){
+  try{localStorage.setItem(ATUAL,JSON.stringify(extrair()));}catch(e){}
+ }
+ function agendarGuardar(){clearTimeout(guardarTimer);guardarTimer=setTimeout(guardarAtual,120);}
+ function restaurar(mensagens){
+  if(!Array.isArray(mensagens)||!mensagens.length)return false;
+  conversa.innerHTML='';
+  mensagens.slice(-50).forEach(function(m){
+   if(m&&m.texto)bolha(m.autor==='eu'?'eu':'ia',String(m.texto).slice(0,3000));
+  });
+  return conversa.children.length>0;
+ }
+ var restaurado=false;
+ if(transferencia&&Array.isArray(transferencia.conversa)&&transferencia.conversa.length)restaurado=restaurar(transferencia.conversa);
+ if(!restaurado){
+  try{restaurado=restaurar(JSON.parse(localStorage.getItem(ATUAL)||'[]'));}catch(e){}
+ }
+ if('MutationObserver' in window)new MutationObserver(agendarGuardar).observe(conversa,{childList:true,subtree:true,characterData:true});
+ addEventListener('pagehide',guardarAtual);
+ document.addEventListener('visibilitychange',function(){if(document.hidden)guardarAtual();});
+ var pergunta=String(window.__iaGwPerguntaInicial||params.get('pergunta')||(transferencia&&transferencia.pergunta)||'').trim().slice(0,500);
+ if(pergunta){
+  var mensagens=extrair(),ultima=mensagens[mensagens.length-1];
+  if(!(ultima&&ultima.autor==='eu'&&ultima.texto===pergunta))setTimeout(function(){perguntar(pergunta);},60);
+ }
+ guardarAtual();
+})();
+</script>
+<style id="v355-contraste-resposta-ia">
+/* v355: bolha IA legível em claro e escuro; evidência sem caixas pesadas */
+.msg.ia{background:#fffdf7!important;color:#102a43!important;border:1px solid #9fb3c8!important}
+.msg.ia p,.msg.ia div,.msg.ia span,.msg.ia strong{color:#102a43!important;text-shadow:none!important}
+.msg.ia .meta,.msg.ia .fontes{color:#243b53!important}
+.msg.ia .fontes a{display:inline!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#064f8a!important;text-decoration:underline!important;text-underline-offset:2px!important;font-weight:700!important}
+.msg-acoes button{color:#102a43!important;border-color:#9fb3c8!important;background:#fff!important}
+html[data-theme="dark"] .msg.ia{background:#142638!important;color:#eef6ff!important;border-color:#486581!important}
+html[data-theme="dark"] .msg.ia p,html[data-theme="dark"] .msg.ia div,html[data-theme="dark"] .msg.ia span,html[data-theme="dark"] .msg.ia strong{color:#eef6ff!important}
+html[data-theme="dark"] .msg.ia .meta,html[data-theme="dark"] .msg.ia .fontes{color:#d9e2ec!important}
+html[data-theme="dark"] .msg.ia .fontes a{color:#9fd8ff!important}
+html[data-theme="dark"] .msg-acoes button{color:#eef6ff!important;background:#1b334d!important;border-color:#486581!important}
+</style>
+
+<script id="v359-clerk-codigo-email">
+(function(){'use strict';
+var OWNER='gw.sb.pt@gmail.com',clerk=null,pendente=null,ultimoEnvio=0;
+function el(id){return document.getElementById(id)} function estado(t){el('acesso-estado').textContent=t}
+function emailAtual(){var u=clerk&&clerk.user;if(!u)return'';var e=u.primaryEmailAddress||(u.emailAddresses&&u.emailAddresses[0]);return String((e&&e.emailAddress)||'').toLowerCase();}
+function emailVerificado(){var u=clerk&&clerk.user;var e=u&&(u.primaryEmailAddress||(u.emailAddresses&&u.emailAddresses[0]));return !!(e&&e.verification&&e.verification.status==='verified');}
+window.__iaGwToken=async function(){try{return clerk&&clerk.session?await clerk.session.getToken():null;}catch(e){return null;}};
+window.__iaGwSair=async function(){try{if(clerk)await clerk.signOut();}catch(e){} atualizar();};
+function erroClerk(e,acao){
+ var err=e&&e.errors&&e.errors[0],c=String((err&&err.code)||(e&&e.code)||''),m=String((err&&(err.longMessage||err.message))||'');
+ var mapa={
+  form_identifier_exists:'Este e-mail já tem conta Clerk. Toque outra vez em “Enviar código” para entrar, ou use o código já enviado.',
+  form_identifier_not_found:'Ainda não há conta com este e-mail. Toque em “Enviar código” para criar.',
+  form_code_incorrect:'Código incorreto. Verifique os 6 dígitos do e-mail mais recente.',
+  verification_expired:'O código expirou. Toque em “Reenviar código”.',
+  form_password_pwned:'A Clerk recusou esta tentativa por segurança. Tente outra vez.',
+  captcha_invalid:'A verificação de segurança falhou. Recarregue a página e tente outra vez.',
+  captcha_unavailable:'A verificação de segurança da Clerk não carregou. Verifique a internet e recarregue.'
+ };
+ return mapa[c]||('Não foi possível '+acao+'. '+(m||c?'Clerk: '+(m||c)+'. ':'')+'Verifique o e-mail, a caixa de spam e tente outra vez.');
+}
+async function api(action,extra){
+ var token=await window.__iaGwToken(); if(!token)throw new Error('sem_conta');
+ var r=await fetch('/api/owner',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({action:action,clerkToken:token,idToken:token},extra||{}))});
+ var d=await r.json().catch(function(){return{}});if(!r.ok)throw d;return d;
+}
+function mostrar(){
+ var email=emailAtual(),dono=email===OWNER;
+ if(window.__iaGwDefinirDono)window.__iaGwDefinirDono(email);
+ el('acesso-sair').hidden=!email;
+ el('acesso-enviar-codigo').hidden=!!email;
+ el('acesso-pedir').hidden=!email||dono||!emailVerificado();
+ el('clerk-codigo-bloco').hidden=!pendente||!!email;
+}
+async function verificar(){
+ var email=emailAtual(); mostrar();
+ if(!email){document.body.classList.remove('acesso-aprovado');estado('Visitante: escreva o e-mail e receba um código Clerk de 6 dígitos. A conversa abre só depois da aprovação do dono.');return;}
+ if(email===OWNER){document.body.classList.add('acesso-aprovado');el('acesso-codigo-bloco').hidden=true;estado('Dono reconhecido via Clerk: acesso completo e engrenagem visível só para si.');return;}
+ if(!emailVerificado()){document.body.classList.remove('acesso-aprovado');estado('Conta Clerk ativa, mas o e-mail ainda não aparece verificado. Entre outra vez com código de e-mail.');return;}
+ try{
+  var d=await api('access-status'),e=d.acesso&&d.acesso.estado;
+  document.body.classList.toggle('acesso-aprovado',e==='aprovado');
+  el('acesso-codigo-bloco').hidden=e!=='codigo_emitido';
+  if(e==='aprovado')try{localStorage.setItem('ia-gw-acesso-aprovado','clerk:'+clerk.user.id)}catch(_){}
+  estado(e==='aprovado'?'Acesso aprovado pelo dono. Bem-vindo à IA GW.':e==='pendente'?'Pedido enviado. Aguarde a permissão de Suleimane Baldé; ele dar-lhe-á o código de aprovação se aprovar.':e==='codigo_emitido'?'O dono aprovou o pedido. Introduza abaixo o código de aprovação que ele lhe entregou.':e==='rejeitado'?'Pedido rejeitado pelo dono.':e==='revogado'?'Acesso revogado pelo dono.':'E-mail confirmado pela Clerk. Toque em “Pedir acesso ao dono”.');
+ }catch(e){
+  var cache=false;try{cache=localStorage.getItem('ia-gw-acesso-aprovado')==='clerk:'+clerk.user.id}catch(_){}
+  document.body.classList.toggle('acesso-aprovado',cache&&!navigator.onLine);
+  estado(cache&&!navigator.onLine?'Offline: acesso aprovado guardado neste aparelho; reserva local ativa.':'Não foi possível verificar o acesso agora. Verifique a internet e recarregue.');
+ }
+ mostrar();
+}
+function validarEmail(){
+ var email=el('acesso-email').value.trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){estado('Escreva um e-mail válido, por exemplo nome@exemplo.com.');el('acesso-email').focus();return null;}
+ return email;
+}
+async function enviarCodigo(reenviar){
+ if(!clerk)return estado('As contas Clerk ainda não estão configuradas/carregadas. Avise o dono.');
+ var email=pendente?pendente.email:validarEmail(); if(!email)return;
+ var agora=Date.now(); if(reenviar&&agora-ultimoEnvio<30000)return estado('Aguarde 30 segundos antes de reenviar. Verifique também spam/promoções.');
+ el('acesso-enviar-codigo').disabled=true; estado('A pedir à Clerk o envio do código para '+email+'…');
+ try{
+  if(pendente&&pendente.tipo==='signup'){
+   await clerk.client.signUp.prepareEmailAddressVerification({strategy:'email_code'});
+  }else if(pendente&&pendente.tipo==='signin'){
+   await clerk.client.signIn.prepareFirstFactor({strategy:'email_code',emailAddressId:pendente.emailAddressId});
+  }else{
+   var nome=el('acesso-nome').value.trim(),partes=nome.split(/\s+/).filter(Boolean);
+   try{
+    await clerk.client.signUp.create({emailAddress:email,firstName:partes[0]||undefined,lastName:partes.slice(1).join(' ')||undefined});
+    await clerk.client.signUp.prepareEmailAddressVerification({strategy:'email_code'});
+    pendente={tipo:'signup',email:email};
+   }catch(e1){
+    var codigo1=e1&&e1.errors&&e1.errors[0]&&e1.errors[0].code;
+    if(codigo1!=='form_identifier_exists')throw e1;
+    var entrada=await clerk.client.signIn.create({identifier:email});
+    var fator=(entrada.supportedFirstFactors||[]).find(function(f){return f.strategy==='email_code';});
+    if(!fator)throw new Error('email_code_indisponivel');
+    await clerk.client.signIn.prepareFirstFactor({strategy:'email_code',emailAddressId:fator.emailAddressId});
+    pendente={tipo:'signin',email:email,emailAddressId:fator.emailAddressId};
+   }
+  }
+  ultimoEnvio=Date.now(); mostrar(); el('clerk-codigo').focus();
+  estado('Código Clerk de 6 dígitos enviado para '+email+'. Abra o e-mail (verifique spam/promoções) e introduza o código aqui.');
+ }catch(e){estado(erroClerk(e,'enviar o código'));}
+ el('acesso-enviar-codigo').disabled=false; mostrar();
+}
+async function confirmarCodigo(){
+ var codigo=el('clerk-codigo').value.replace(/\D/g,'');
+ if(codigo.length!==6)return estado('Introduza os 6 dígitos recebidos por e-mail.');
+ if(!pendente)return estado('Peça primeiro o envio do código.');
+ el('clerk-confirmar').disabled=true; estado('A confirmar o código Clerk…');
+ try{
+  var resultado=pendente.tipo==='signup'
+   ? await clerk.client.signUp.attemptEmailAddressVerification({code:codigo})
+   : await clerk.client.signIn.attemptFirstFactor({strategy:'email_code',code:codigo});
+  if(resultado.status==='complete'&&resultado.createdSessionId){
+   await clerk.setActive({session:resultado.createdSessionId});
+   pendente=null; el('clerk-codigo').value=''; await verificar();
+  }else{
+   estado('A Clerk ainda pede outro passo ('+resultado.status+'). Complete os dados pedidos ou fale com o dono.');
+  }
+ }catch(e){estado(erroClerk(e,'confirmar o código'));}
+ el('clerk-confirmar').disabled=false; mostrar();
+}
+async function carregarClerk(){
+ var cfg;
+ try{
+  var r=await fetch('/api/owner',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'clerk-config'})});
+  cfg=await r.json();
+ }catch(e){estado('Não foi possível ler a configuração Clerk do servidor. Verifique a internet.');return;}
+ if(!cfg.configurado||!cfg.publishableKey||!cfg.frontendApi){
+  el('acesso-enviar-codigo').disabled=true;
+  estado('Clerk ainda não configurada pelo dono. Falta no Cloudflare: '+((cfg.emFalta||[]).join(', ')||'CLERK_PUBLISHABLE_KEY/CLERK_SECRET_KEY')+'. Siga CLERK-CONTAS-IA.md; sem valores no código nem no chat.');
+  return;
+ }
+ await new Promise(function(resolve,reject){
+  var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
+  s.dataset.clerkPublishableKey=cfg.publishableKey;
+  s.src=cfg.frontendApi+'/npm/@clerk/clerk-js@latest/dist/clerk.browser.js';
+  s.onload=resolve;s.onerror=reject;document.head.appendChild(s);
+ });
+ clerk=window.Clerk;
+ if(!clerk)throw new Error('clerk_sem_objeto');
+ await clerk.load();
+ if(clerk.addListener)clerk.addListener(function(){verificar();});
+ await verificar();
+}
+el('acesso-enviar-codigo').addEventListener('click',function(){enviarCodigo(false);});
+el('clerk-reenviar').addEventListener('click',function(){enviarCodigo(true);});
+el('clerk-confirmar').addEventListener('click',confirmarCodigo);
+el('clerk-codigo').addEventListener('keydown',function(e){if(e.key==='Enter')confirmarCodigo();});
+el('acesso-pedir').addEventListener('click',async function(){
+ try{await api('access-request',{nome:el('acesso-nome').value.trim()});await verificar();}
+ catch(e){estado('Não foi possível pedir acesso agora. Verifique a internet e tente outra vez.');}
 });
+el('acesso-confirmar').addEventListener('click',async function(){
+ var codigo=el('acesso-codigo').value.trim();
+ if(!codigo)return estado('Introduza o código de aprovação que Suleimane Baldé lhe entregou.');
+ try{await api('access-redeem',{codigo:codigo});el('acesso-codigo').value='';await verificar();}
+ catch(e){estado(e&&e.erro==='codigo_expirado'?'Código do dono expirado. Peça nova aprovação ao dono.':'Código do dono incorreto, já usado ou ainda não aprovado.');}
+});
+el('acesso-sair').addEventListener('click',function(){window.__iaGwSair();});
+async function apiDono(action,extra){return api(action,extra);}
+async function listar(){var box=el('pedidos-acesso');box.textContent='A carregar pedidos…';try{var d=await apiDono('access-list');box.innerHTML='';if(!d.pedidos.length){box.textContent='Sem pedidos de acesso.';return;}d.pedidos.forEach(function(p){var div=document.createElement('div');div.className='pedido-acesso';div.innerHTML='<strong></strong><br><span></span><br>';div.querySelector('strong').textContent=p.nome||'Sem nome';div.querySelector('span').textContent=p.email+' · '+(p.provider||'conta antiga')+' · '+p.estado;[['Aprovar e gerar código','access-approve'],['Rejeitar','access-reject'],['Revogar','access-revoke']].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];if(x[1]!=='access-approve')b.className='perigo';b.addEventListener('click',async function(){try{var r=await apiDono(x[1],{uid:p.uid});el('codigo-gerado').textContent=r.codigo?('Código para '+p.email+': '+r.codigo+' · válido até '+new Date(r.codigoExpiraEm).toLocaleString('pt-PT')+' · uso único. Entregue só a esta pessoa.'):'Decisão guardada.';listar();}catch(e){el('codigo-gerado').textContent='Desbloqueie a engrenagem primeiro.';}});div.appendChild(b);});box.appendChild(div);});}catch(e){box.textContent='Desbloqueie a engrenagem para ver pedidos.';}}
+el('acesso-listar').addEventListener('click',listar);
+carregarClerk().catch(function(e){estado(erroClerk(e,'carregar as contas Clerk'));});
 })();
 </script>
 </body>
