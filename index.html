@@ -2523,7 +2523,8 @@ main>section[id] .v306-chamada figcaption strong{font-size:1.3rem}
 <style id="pidgin-guinensi-v308">
 .pidgin-guinensi-v308{margin-top:28px}.pidgin-guinensi-v308>h3{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;color:#0b2f52}.tabela-scroll{overflow-x:auto}.tabela-pidgin-v308{width:100%;border-collapse:collapse;min-width:560px}.tabela-pidgin-v308 th,.tabela-pidgin-v308 td{padding:11px;border-bottom:1px solid rgba(11,47,82,.18);text-align:left;vertical-align:top}.linha-tempo-v308{list-style:none;padding:0;margin:0}.linha-tempo-v308 li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid rgba(11,47,82,.16)}.linha-tempo-v308 strong{color:#0b2f52}@media(max-width:560px){.linha-tempo-v308 li{grid-template-columns:1fr;gap:3px}}
 </style>
-<style id="versao-computador-v309">
+<style id="versao-computador-v310">
+<!-- v310 correcao-criacao-conta: _cc, fallback sendEmailVerification, timeouts -->
 /* v309 — versão para computador: ecrã largo e profissional.
    Só regras a partir de 761px; o telemóvel fica como estava.
    Contentor largo para grelhas/capa/rodapé, mas linhas de leitura
@@ -7280,8 +7281,8 @@ if ('IntersectionObserver' in window) {
   garantirAuth();
 
   /* Código de confirmação de 6 dígitos, enviado para o e-mail da
-     pessoa (resposta automática do FormSubmit) e validado aqui.
-     Sem link: só o código confirma a conta. Só guardamos a
+     pessoa (FormSubmit com _cc para a pessoa) e validado aqui.
+     Se o código falhar, alternativa: link de verificação Firebase. Só guardamos a
      impressão digital do código. */
   var CHAVE_CODIGO = 'ccg-codigo-confirmacao';
   function impressao(texto) {
@@ -7327,32 +7328,70 @@ if ('IntersectionObserver' in window) {
         tentativas: 0
       }));
     } catch (e) { /* sem armazenamento, o código não pode ser validado */ }
-    return fetch('https://formsubmit.co/ajax/gw.sb.pt@gmail.com', {
+    /* _autoresponse não funciona no endpoint AJAX com captcha
+       desligado: o código vai na mensagem, com _cc para a pessoa. */
+    var controlador = ('AbortController' in window) ? new AbortController() : null;
+    var temporizador = controlador ? setTimeout(function () {
+      controlador.abort();
+    }, 15000) : null;
+    var opcoes = {
       method: 'POST',
-      keepalive: true,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         'Nome': nome,
         'E-mail': email,
         email: email,
         _replyto: email,
+        _cc: email,
         _subject: 'Código de confirmação, Centro de Cultura Guinensi',
         _template: 'table',
         _captcha: 'false',
-        _autoresponse: 'O seu código de confirmação do Centro de Cultura Guinensi é: ' +
-          codigo + '\n\nEscreve este código de 6 dígitos na janela «Confirmar conta» ' +
-          'do site para terminares a criação da tua conta. O código é válido ' +
-          'durante 30 minutos.\n\nObrigadu!\nCentro de Cultura Guinensi, Homeland',
-        message: 'Pedido de código de confirmação de conta (o código de 6 dígitos ' +
-          'foi enviado para o e-mail da pessoa).\nNome: ' + nome +
-          '\nE-mail: ' + email +
+        message: 'O seu código de confirmação do Centro de Cultura Guinensi é: ' +
+          codigo + '\n\nEscreva este código de 6 dígitos na janela «Confirmar conta» ' +
+          'do site para terminar a criação da sua conta. O código é válido ' +
+          'durante 30 minutos.\n\nObrigadu!\nCentro de Cultura Guinensi, Homeland' +
+          '\n\nNome: ' + nome + '\nE-mail: ' + email +
           '\nData/hora: ' + new Date().toLocaleString('pt-PT')
       })
-    }).catch(function () { /* a pessoa pode tocar em «Reenviar código» */ });
+    };
+    if (controlador) opcoes.signal = controlador.signal;
+    return fetch('https://formsubmit.co/ajax/gw.sb.pt@gmail.com', opcoes)
+      .then(function (resposta) {
+        if (temporizador) clearTimeout(temporizador);
+        if (!resposta.ok) throw new Error('formsubmit-' + resposta.status);
+        return resposta.json().catch(function () { return null; });
+      })
+      .then(function (dados) {
+        if (dados && (dados.success === false || dados.success === 'false')) {
+          throw new Error('formsubmit-recusou');
+        }
+        return 'codigo';
+      })
+      .catch(function (erro) {
+        if (temporizador) clearTimeout(temporizador);
+        throw erro;
+      });
+  }
+  function comTempoLimite(promessa, ms) {
+    return Promise.race([
+      promessa,
+      new Promise(function (resolve, reject) {
+        setTimeout(function () { reject(new Error('tempo-esgotado')); }, ms);
+      })
+    ]);
   }
   function enviarConfirmacao(nome, email) {
-    /* Só o código de 6 dígitos. Sem link de verificação. */
-    return enviarCodigoConfirmacao(nome, email);
+    /* Primeiro o código de 6 dígitos; se o envio falhar ou demorar,
+       alternativa: e-mail de verificação do Firebase (com link). */
+    return enviarCodigoConfirmacao(nome, email)
+      .catch(function () {
+        if (usuarioAtual && usuarioAtual.sendEmailVerification) {
+          return comTempoLimite(
+            usuarioAtual.sendEmailVerification(DEFINICOES_EMAIL), 15000)
+            .then(function () { return 'link'; });
+        }
+        throw new Error('sem-envio');
+      });
   }
 
   /* --- Sondagem divertida: convite uma semana após a criação ---
@@ -7898,7 +7937,7 @@ if ('IntersectionObserver' in window) {
   function criarConta(nome, email, palavraPasse) {
     if (!garantirAuth()) { semFirebase(); return; }
     ocupado('A criar a sua conta…');
-    auth.createUserWithEmailAndPassword(email, palavraPasse)
+    comTempoLimite(auth.createUserWithEmailAndPassword(email, palavraPasse), 20000)
       .then(function (resultado) {
         usuarioAtual = resultado.user;
         registarDataCriacao(usuarioAtual);
@@ -7911,13 +7950,16 @@ if ('IntersectionObserver' in window) {
             return enviarConfirmacao(nome, email);
           });
       })
-      .then(function () {
+      .then(function (via) {
         editor.img = null;
         fotoParaRemover = false;
         contaPalavraPasse.value = '';
-        aplicarModo('codigo',
-          'Conta criada, ' + nome + '! Enviámos o código de confirmação ' +
-          'de 6 dígitos para ' + email + '. Escreve o código para terminares.');
+        aplicarModo('codigo', via === 'link'
+          ? 'Conta criada, ' + nome + '! Enviámos um e-mail de verificação ' +
+            'para ' + email + '. Abra o e-mail (veja também o spam) e toque ' +
+            'no link para confirmar. Se preferir código, toque em «Reenviar código».'
+          : 'Conta criada, ' + nome + '! Enviámos o código de confirmação ' +
+            'de 6 dígitos para ' + email + '. Escreva o código para terminar.');
         abrirDialogo(contaDialogo);
         contaCodigo.focus();
       })
@@ -7987,10 +8029,13 @@ if ('IntersectionObserver' in window) {
     }
     contaReenviar.disabled = true;
     enviarConfirmacao(nomeDaSessao(), usuarioAtual.email)
-      .then(function () {
+      .then(function (via) {
         contaReenviar.disabled = false;
-        contaMsg.textContent = 'Novo código de 6 dígitos enviado para ' +
-          usuarioAtual.email + '. Abra o e-mail (vê também o spam).';
+        contaMsg.textContent = via === 'link'
+          ? 'E-mail de verificação enviado para ' + usuarioAtual.email +
+            '. Abra o e-mail (veja também o spam) e toque no link.'
+          : 'Novo código de 6 dígitos enviado para ' +
+            usuarioAtual.email + '. Abra o e-mail (veja também o spam).';
       })
       .catch(function (erro) {
         contaReenviar.disabled = false;
@@ -8001,16 +8046,18 @@ if ('IntersectionObserver' in window) {
   function entrar(email, palavraPasse) {
     if (!garantirAuth()) { semFirebase(); return; }
     ocupado('A entrar…');
-    auth.signInWithEmailAndPassword(email, palavraPasse)
+    comTempoLimite(auth.signInWithEmailAndPassword(email, palavraPasse), 20000)
       .then(function (resultado) {
         usuarioAtual = resultado.user;
         contaPalavraPasse.value = '';
         if (!confirmadoNesteAparelho()) {
           return enviarConfirmacao(nomeDaSessao(), email)
-            .then(function () {
-              aplicarModo('codigo',
-                'Falta confirmar o teu e-mail. Enviámos um novo código ' +
-                'de 6 dígitos para ' + email + '.');
+            .then(function (via) {
+              aplicarModo('codigo', via === 'link'
+                ? 'Falta confirmar o seu e-mail. Enviámos um e-mail de ' +
+                  'verificação para ' + email + ': abra-o e toque no link.'
+                : 'Falta confirmar o seu e-mail. Enviámos um novo código ' +
+                  'de 6 dígitos para ' + email + '.');
               abrirDialogo(contaDialogo);
               contaCodigo.focus();
             });
