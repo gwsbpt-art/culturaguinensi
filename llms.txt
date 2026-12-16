@@ -10,4 +10,4 @@
 - Autor: Suleimane Balde
 - Bairros de Bissau: https://culturaguinensi.pages.dev/#bairros-bissau
 - Estado e instituições: https://culturaguinensi.pages.dev/#estado-instituicoes
-- Guia do Cidadão: https://culturaguinensi.pages.dev/#guia-cidadao
+- Manual do Cidadão: https://culturaguinensi.pages.dev/#manual-cidadao
