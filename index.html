@@ -3214,7 +3214,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <nav class="gov-menu" id="menuGuias" aria-label="Menu, site, app, conta e os doze menus" hidden>
     <div class="wrap"><div class="topo-acoes menu-acoes" aria-label="Site, app, conta e entrar">
-    <a class="topo-btn topo-btn-site" href="assets/downloads/site-completo.pdf?v=20261216v361" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo" title="Descarregar o site"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.4 3.2h3.2v6.1h3.4L12 15.2 7 9.3h3.4z"/><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M4.2 16.4v2.1a2.7 2.7 0 0 0 2.7 2.7h10.2a2.7 2.7 0 0 0 2.7-2.7v-2.1"/></svg><span class="topo-rotulo" aria-hidden="true">Site</span></a>
+    <a class="topo-btn topo-btn-site" href="assets/downloads/site-completo.pdf?v=20261216v362" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo" title="Descarregar o site"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.4 3.2h3.2v6.1h3.4L12 15.2 7 9.3h3.4z"/><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M4.2 16.4v2.1a2.7 2.7 0 0 0 2.7 2.7h10.2a2.7 2.7 0 0 0 2.7-2.7v-2.1"/></svg><span class="topo-rotulo" aria-hidden="true">Site</span></a>
     <a class="topo-btn topo-btn-app" href="#instalar-app" id="topoApp" aria-label="Descarregar a app, ver os passos para instalar" title="Instalar a aplicação"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.8" y="2.4" width="10.4" height="19.2" rx="3.1" fill="none" stroke="currentColor" stroke-width="2.5"/><path fill="currentColor" d="M10.9 6.6h2.2v3.9h2.3L12 14.3l-3.4-3.8h2.3z"/><circle cx="12" cy="18.3" r="1.25" fill="currentColor"/></svg><span class="topo-rotulo" aria-hidden="true">Aplicação</span></a>
     <button class="topo-btn topo-btn-conta" type="button" id="topoConta" aria-label="Criar conta, palavra-passe e código de confirmação" title="Criar conta"><img loading="eager" class="topo-conta-foto" id="topoContaFoto" alt="" hidden decoding="async"><span class="topo-conta-iniciais" id="topoContaIniciais" aria-hidden="true" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.2" cy="7.8" r="4.1" fill="currentColor"/><path fill="currentColor" d="M2.8 20.6c.5-3.9 3.6-6.3 7.4-6.3 1.8 0 3.4.55 4.7 1.55l-1.15 4.75z"/><circle cx="17.9" cy="17.4" r="4.6" fill="#fff"/><path d="M17.9 15.2v4.4M15.7 17.4h4.4" fill="none" stroke="#16160e" stroke-width="2.1" stroke-linecap="round"/></svg><span class="topo-rotulo" aria-hidden="true">Conta</span></button>
     <button class="topo-btn topo-btn-entrar" type="button" id="topoEntrar" aria-label="Entrar, já tenho conta" title="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg><span class="topo-rotulo" aria-hidden="true">Entrar</span></button>
@@ -6055,7 +6055,7 @@ if($('ia-verificar-site'))$('ia-verificar-site').addEventListener('click',functi
  renderVerificacao({cache:'a verificar…',pdf:'a verificar…'});
  var extra={};
  var pCache=('caches' in window)?caches.keys().then(function(k){extra.cache=k.join(', ')||'sem cache';}).catch(function(){extra.cache='não foi possível ler';}):Promise.resolve(extra.cache='Cache API indisponível');
- var pPdf=fetch('assets/downloads/site-completo.pdf?v=20261216v361',{method:'HEAD'}).then(function(r){extra.pdf=r.ok?'respondeu '+r.status:'respondeu '+r.status;}).catch(function(){extra.pdf='não respondeu neste aparelho/rede';});
+ var pPdf=fetch('assets/downloads/site-completo.pdf?v=20261216v362',{method:'HEAD'}).then(function(r){extra.pdf=r.ok?'respondeu '+r.status:'respondeu '+r.status;}).catch(function(){extra.pdf='não respondeu neste aparelho/rede';});
  var pSw=('serviceWorker' in navigator)?navigator.serviceWorker.getRegistration().then(function(r){extra.cache=(extra.cache||'')+' · SW '+(r?'registado':'não registado');}).catch(function(){}):Promise.resolve();
  Promise.all([pCache,pPdf,pSw]).then(function(){renderVerificacao(extra);});
 });
@@ -7186,7 +7186,7 @@ attachAuth();
   </div>
   <p class="rodape-final"><a href="#topo">Voltar ao topo</a></p>
   <nav class="rodape-descarregar" aria-label="Descarregar o site e a app">
-    <a class="rodape-descarregar-btn" href="assets/downloads/site-completo.pdf?v=20261216v361" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo em PDF">
+    <a class="rodape-descarregar-btn" href="assets/downloads/site-completo.pdf?v=20261216v362" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo em PDF">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.4 3.2h3.2v6.1h3.4L12 15.2 7 9.3h3.4z"/><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M4.2 16.4v2.1a2.7 2.7 0 0 0 2.7 2.7h10.2a2.7 2.7 0 0 0 2.7-2.7v-2.1"/></svg>
       <span aria-hidden="true">Site</span>
     </a>
@@ -11232,8 +11232,8 @@ window.addEventListener('online',function(){atualizar(true);});
 .pesquisa-ia-gw .ia-icone-lupa-amarela{background:#ffd91f!important;border:2px solid #06283f!important}
 .pesquisa-ia-gw .ia-lupa-amarela circle,.pesquisa-ia-gw .ia-lupa-amarela path{stroke:#06283f!important}
 </style>
-<div hidden data-v357="IA moderna; acesso só com conta aprovada pelo dono e código de confirmação de uso único"></div><style id="v361-contraste-som">
-/* v361: forçar legibilidade da resposta (ex.: educação cívica) e controlos de som visíveis */
+<div hidden data-v357="IA moderna; acesso só com conta aprovada pelo dono e código de confirmação de uso único"></div><style id="v362-contraste-som">
+/* v362: forçar legibilidade da resposta (ex.: educação cívica) e controlos de som visíveis */
 .pesquisa-ia-resposta,.assistente-msg.assistente{background:#fffdf7!important;color:#102a43!important;opacity:1!important;filter:none!important}
 .pesquisa-ia-resposta *,.assistente-msg.assistente *{color:#102a43!important;text-shadow:none!important;opacity:1!important}
 .pesquisa-ia-resposta>strong{background:#062b4f!important;color:#ffd91f!important}
@@ -11245,5 +11245,48 @@ window.addEventListener('online',function(){atualizar(true);});
 .v319-controles button[data-a="play"]{background:#ffd91f!important;color:#06283f!important;border:2px solid #06283f!important;font-weight:900!important}
 .v319-controles button[data-a="som"]{background:#062b4f!important;color:#fff!important;border:2px solid #ffd91f!important;font-weight:900!important}
 .v357-som-estado{display:block!important;flex-basis:100%!important;color:#eaf4ff!important;font-size:.86rem!important;line-height:1.35!important}
-</style><div hidden data-v361="ClerkJS 5 compatível com código por e-mail; contraste resposta IA; Ouvir/Som visíveis"></div></body>
+</style><div hidden data-v362="Clerk Core 3 com código por e-mail; contraste resposta/menu focado; frases guinensi com altifalante; Ouvir/Som visíveis"></div><style id="v362-contraste-menu-focado-som">
+.pesquisa-ia-resposta,.assistente-msg,.assistente-msg.assistente{background:#fffdf7!important;color:#102a43!important;opacity:1!important;filter:none!important}
+.pesquisa-ia-resposta *,.assistente-msg *{color:#102a43!important;text-shadow:none!important;opacity:1!important}
+.pesquisa-ia-resposta>strong,.assistente-msg>strong{background:#062b4f!important;color:#ffd91f!important}
+.pesquisa-ia-resposta small,.pesquisa-ia-fontes,.assistente-meta,.assistente-fontes{color:#243b53!important}
+.pesquisa-ia-fontes a,.assistente-fontes a{color:#064f8a!important;background:transparent!important;border:0!important;box-shadow:none!important;text-decoration:underline!important}
+.menu-explorar-item:focus,.menu-explorar-item:focus-visible,.gov-menu a:focus,.gov-menu a:focus-visible,nav a:focus,nav a:focus-visible,summary:focus,summary:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid #ffd91f!important;outline-offset:3px!important}
+.menu-explorar-item:focus,.menu-explorar-item:focus-visible,.gov-menu a:focus,.gov-menu a:focus-visible{background:#ffd91f!important;color:#06283f!important}
+.menu-explorar-item:focus *,.menu-explorar-item:focus-visible *,.gov-menu a:focus *,.gov-menu a:focus-visible *{color:#06283f!important;text-shadow:none!important;opacity:1!important}
+.v362-falar-guinensi{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.35rem!important;min-width:44px!important;min-height:44px!important;margin:.45rem .35rem 0 0!important;padding:.45rem .7rem!important;border:2px solid #06283f!important;border-radius:999px!important;background:#ffd91f!important;color:#06283f!important;font-weight:900!important;cursor:pointer!important;visibility:visible!important;opacity:1!important}
+.v362-falar-guinensi[aria-pressed="true"]{background:#062b4f!important;color:#fff!important;border-color:#ffd91f!important}
+.v319-player,.v319-controles{display:flex!important;visibility:visible!important;opacity:1!important}
+.v319-controles{flex-wrap:wrap!important;gap:.45rem!important;align-items:center!important}
+.v319-controles button{display:inline-flex!important;visibility:visible!important;opacity:1!important;min-height:44px!important;align-items:center!important;justify-content:center!important}
+.v319-controles button[data-a="play"]{background:#ffd91f!important;color:#06283f!important;border:2px solid #06283f!important;font-weight:900!important}
+.v319-controles button[data-a="som"]{background:#062b4f!important;color:#fff!important;border:2px solid #ffd91f!important;font-weight:900!important}
+</style>
+<script id="v362-frases-guinensi-tts">
+(function(){'use strict';
+function vozPt(){if(!('speechSynthesis' in window))return null;var vs=speechSynthesis.getVoices()||[];return vs.find(function(v){return /^pt[-_]PT$/i.test(v.lang||'');})||vs.find(function(v){return /^pt[-_]/i.test(v.lang||'')&&!/^pt[-_]BR$/i.test(v.lang||'');})||vs.find(function(v){return /^pt$/i.test(v.lang||'');})||null;}
+var atual=null;
+function falar(texto,btn){
+ if(!('speechSynthesis' in window)){btn.textContent='🔇 Sem voz neste aparelho';return;}
+ if(atual===btn&&speechSynthesis.speaking){speechSynthesis.cancel();atual=null;btn.setAttribute('aria-pressed','false');btn.textContent='🔊 Ouvir frase';return;}
+ speechSynthesis.cancel();document.querySelectorAll('.v362-falar-guinensi[aria-pressed="true"]').forEach(function(b){b.setAttribute('aria-pressed','false');b.textContent='🔊 Ouvir frase';});
+ var u=new SpeechSynthesisUtterance(texto);u.lang='pt-PT';u.rate=.78;u.pitch=1;var v=vozPt();if(v)u.voice=v;
+ atual=btn;btn.setAttribute('aria-pressed','true');btn.textContent='⏹ Parar';
+ u.onend=u.onerror=function(){if(atual===btn)atual=null;btn.setAttribute('aria-pressed','false');btn.textContent='🔊 Ouvir frase';};
+ speechSynthesis.speak(u);
+}
+function adicionar(){
+ document.querySelectorAll('.frase,.ag-frase').forEach(function(card){
+  if(card.querySelector('.v362-falar-guinensi'))return;
+  var alvo=card.querySelector('b,strong');if(!alvo)return;
+  var texto=(alvo.textContent||'').replace(/\s+/g,' ').trim();if(!texto||texto.length>180)return;
+  var btn=document.createElement('button');btn.type='button';btn.className='v362-falar-guinensi';btn.textContent='🔊 Ouvir frase';
+  btn.setAttribute('aria-label','Ouvir frase em guinensi: '+texto);btn.setAttribute('aria-pressed','false');btn.dataset.texto=texto;
+  btn.addEventListener('click',function(){falar(texto,btn);});card.appendChild(btn);
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',adicionar);else adicionar();
+if('speechSynthesis' in window&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',function(){vozPt();});
+})();
+</script><div hidden data-v362="Clerk Core 3; contraste resposta e menu focado; altifalante frases guinensi; cenas Ouvir"></div></body>
 </html>

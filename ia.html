@@ -333,7 +333,7 @@ descer.addEventListener('click',function(){conversa.lastElementChild&&conversa.l
 document.getElementById('historico-pesquisa').addEventListener('input',function(){
  var termo=norm(this.value);document.querySelectorAll('#historico-lista button').forEach(function(b){b.hidden=termo&&norm(b.textContent).indexOf(termo)<0;});
 });
-// Conta Clerk + engrenagem só do dono (v359)
+// Conta Clerk Core 3 + engrenagem só do dono (v362)
 var painelConta=document.getElementById('painel-conta'),painelDono=document.getElementById('painel-dono'),engrenagem=document.getElementById('engrenagem');
 engrenagem.style.display='none';
 document.getElementById('conta').addEventListener('click',function(){painelConta.hidden=!painelConta.hidden;});
@@ -443,9 +443,13 @@ html[data-theme="dark"] .msg.ia .fontes a{color:#9fd8ff!important}
 html[data-theme="dark"] .msg-acoes button{color:#eef6ff!important;background:#1b334d!important;border-color:#486581!important}
 </style>
 
-<script id="v359-clerk-codigo-email">
+<script id="v362-clerk-core3-codigo-email">
 (function(){'use strict';
 var OWNER='gw.sb.pt@gmail.com',clerk=null,pendente=null,ultimoEnvio=0;
+function futuroSignIn(){return clerk&&clerk.client&&clerk.client.signIn&&clerk.client.signIn.__internal_future;}
+function futuroSignUp(){return clerk&&clerk.client&&clerk.client.signUp&&clerk.client.signUp.__internal_future;}
+function semErro(r){if(r&&r.error)throw r.error;return r;}
+function codigoErro(e){var x=e&&e.errors&&e.errors[0];return String((x&&x.code)||(e&&e.code)||'');}
 function el(id){return document.getElementById(id)} function estado(t){el('acesso-estado').textContent=t}
 function emailAtual(){var u=clerk&&clerk.user;if(!u)return'';var e=u.primaryEmailAddress||(u.emailAddresses&&u.emailAddresses[0]);return String((e&&e.emailAddress)||'').toLowerCase();}
 function emailVerificado(){var u=clerk&&clerk.user;var e=u&&(u.primaryEmailAddress||(u.emailAddresses&&u.emailAddresses[0]));return !!(e&&e.verification&&e.verification.status==='verified');}
@@ -461,7 +465,11 @@ function erroClerk(e,acao){
   form_password_pwned:'A Clerk recusou esta tentativa por segurança. Tente outra vez.',
   captcha_invalid:'A verificação de segurança falhou. Recarregue a página e tente outra vez.',
   captcha_unavailable:'A verificação de segurança da Clerk não carregou. Verifique a internet e recarregue.',
-  clerk_sdk_incompativel:'A versão das contas Clerk não é compatível com códigos por e-mail. Recarregue a página; se continuar, avise o dono.'
+  clerk_sdk_incompativel:'A versão das contas Clerk (Core 3) não carregou os métodos de código por e-mail. Recarregue a página; se continuar, avise o dono.',
+  email_code_indisponivel:'O código por e-mail não está ativo nesta app Clerk. O dono deve ativar Email verification code no Clerk Dashboard.',
+  form_identifier_exists:'Este e-mail já tem conta Clerk. A enviar código para entrar.',
+  too_many_requests:'Muitos pedidos de código. Aguarde alguns minutos e tente outra vez.',
+  verification_failed:'Não foi possível confirmar o código. Peça um código novo.'
  };
  return mapa[c]||('Não foi possível '+acao+'. '+(m||c?'Clerk: '+(m||c)+'. ':'')+'Verifique o e-mail, a caixa de spam e tente outra vez.');
 }
@@ -505,26 +513,23 @@ async function enviarCodigo(reenviar){
  if(!clerk)return estado('As contas Clerk ainda não estão configuradas/carregadas. Avise o dono.');
  var email=pendente?pendente.email:validarEmail(); if(!email)return;
  var agora=Date.now(); if(reenviar&&agora-ultimoEnvio<30000)return estado('Aguarde 30 segundos antes de reenviar. Verifique também spam/promoções.');
- el('acesso-enviar-codigo').disabled=true; estado('A pedir à Clerk o envio do código para '+email+'…');
+ el('acesso-enviar-codigo').disabled=true; estado('A pedir à Clerk Core 3 o envio do código para '+email+'…');
  try{
+  var signUp=futuroSignUp(),signIn=futuroSignIn();
   if(pendente&&pendente.tipo==='signup'){
-   await clerk.client.signUp.prepareEmailAddressVerification({strategy:'email_code'});
+   semErro(await signUp.verifications.sendEmailCode());
   }else if(pendente&&pendente.tipo==='signin'){
-   await clerk.client.signIn.prepareFirstFactor({strategy:'email_code',emailAddressId:pendente.emailAddressId});
+   semErro(await signIn.emailCode.sendCode({emailAddress:email}));
   }else{
    var nome=el('acesso-nome').value.trim(),partes=nome.split(/\s+/).filter(Boolean);
-   try{
-    await clerk.client.signUp.create({emailAddress:email,firstName:partes[0]||undefined,lastName:partes.slice(1).join(' ')||undefined});
-    await clerk.client.signUp.prepareEmailAddressVerification({strategy:'email_code'});
+   var criado=await signUp.create({emailAddress:email,firstName:partes[0]||undefined,lastName:partes.slice(1).join(' ')||undefined});
+   if(criado&&criado.error){
+    if(codigoErro(criado.error)!=='form_identifier_exists')throw criado.error;
+    semErro(await signIn.emailCode.sendCode({emailAddress:email}));
+    pendente={tipo:'signin',email:email};
+   }else{
+    semErro(await signUp.verifications.sendEmailCode());
     pendente={tipo:'signup',email:email};
-   }catch(e1){
-    var codigo1=e1&&e1.errors&&e1.errors[0]&&e1.errors[0].code;
-    if(codigo1!=='form_identifier_exists')throw e1;
-    var entrada=await clerk.client.signIn.create({identifier:email});
-    var fator=(entrada.supportedFirstFactors||[]).find(function(f){return f.strategy==='email_code';});
-    if(!fator)throw new Error('email_code_indisponivel');
-    await clerk.client.signIn.prepareFirstFactor({strategy:'email_code',emailAddressId:fator.emailAddressId});
-    pendente={tipo:'signin',email:email,emailAddressId:fator.emailAddressId};
    }
   }
   ultimoEnvio=Date.now(); mostrar(); el('clerk-codigo').focus();
@@ -538,14 +543,17 @@ async function confirmarCodigo(){
  if(!pendente)return estado('Peça primeiro o envio do código.');
  el('clerk-confirmar').disabled=true; estado('A confirmar o código Clerk…');
  try{
-  var resultado=pendente.tipo==='signup'
-   ? await clerk.client.signUp.attemptEmailAddressVerification({code:codigo})
-   : await clerk.client.signIn.attemptFirstFactor({strategy:'email_code',code:codigo});
-  if(resultado.status==='complete'&&resultado.createdSessionId){
-   await clerk.setActive({session:resultado.createdSessionId});
+  var fluxo=pendente.tipo==='signup'?futuroSignUp():futuroSignIn();
+  if(pendente.tipo==='signup')semErro(await fluxo.verifications.verifyEmailCode({code:codigo}));
+  else semErro(await fluxo.emailCode.verifyCode({code:codigo}));
+  if(fluxo.status==='complete'){
+   semErro(await fluxo.finalize({navigate:async function(){}}));
+   pendente=null; el('clerk-codigo').value=''; await verificar();
+  }else if(fluxo.existingSession&&fluxo.existingSession.sessionId){
+   await clerk.setActive({session:fluxo.existingSession.sessionId,navigate:async function(){}});
    pendente=null; el('clerk-codigo').value=''; await verificar();
   }else{
-   estado('A Clerk ainda pede outro passo ('+resultado.status+'). Complete os dados pedidos ou fale com o dono.');
+   estado('A Clerk ainda pede outro passo ('+(fluxo.status||'desconhecido')+'). Complete os dados pedidos ou fale com o dono.');
   }
  }catch(e){estado(erroClerk(e,'confirmar o código'));}
  el('clerk-confirmar').disabled=false; mostrar();
@@ -564,13 +572,13 @@ async function carregarClerk(){
  await new Promise(function(resolve,reject){
   var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
   s.dataset.clerkPublishableKey=cfg.publishableKey;
-  s.src=cfg.frontendApi+'/npm/@clerk/clerk-js@5/dist/clerk.browser.js'; /* v361: @latest/Core 3 removeu prepareFirstFactor; fixar linha 5 compatível com email_code. */
+  s.src=cfg.frontendApi+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js'; /* v362: Clerk Core 3 atual (clerk-js 6), métodos emailCode/verifications + finalize. */
   s.onload=resolve;s.onerror=reject;document.head.appendChild(s);
  });
  clerk=window.Clerk;
  if(!clerk)throw new Error('clerk_sem_objeto');
  await clerk.load();
- if(!clerk.client||!clerk.client.signUp||!clerk.client.signIn||typeof clerk.client.signUp.prepareEmailAddressVerification!=='function'||typeof clerk.client.signIn.prepareFirstFactor!=='function')throw new Error('clerk_sdk_incompativel');
+ var su=futuroSignUp(),si=futuroSignIn();if(!su||!si||typeof su.create!=='function'||!su.verifications||typeof su.verifications.sendEmailCode!=='function'||typeof su.verifications.verifyEmailCode!=='function'||!si.emailCode||typeof si.emailCode.sendCode!=='function'||typeof si.emailCode.verifyCode!=='function'||typeof su.finalize!=='function'||typeof si.finalize!=='function')throw new Error('clerk_sdk_incompativel');
  if(clerk.addListener)clerk.addListener(function(){verificar();});
  await verificar();
 }
@@ -595,5 +603,5 @@ el('acesso-listar').addEventListener('click',listar);
 carregarClerk().catch(function(e){estado(erroClerk(e,'carregar as contas Clerk'));});
 })();
 </script>
-<style id="v361-contraste">.msg.ia{background:#fffdf7!important;color:#102a43!important}.msg.ia *{color:#102a43!important;text-shadow:none!important;opacity:1!important}.msg.ia .meta,.msg.ia .fontes{color:#243b53!important}.msg.ia .fontes a{color:#064f8a!important;background:transparent!important;border:0!important;box-shadow:none!important}html[data-theme="dark"] .msg.ia{background:#102a43!important;color:#eef6ff!important}html[data-theme="dark"] .msg.ia *{color:#eef6ff!important}html[data-theme="dark"] .msg.ia .fontes a{color:#9fd8ff!important}</style></body>
+<style id="v362-contraste">.msg.ia{background:#fffdf7!important;color:#102a43!important}.msg.ia *{color:#102a43!important;text-shadow:none!important;opacity:1!important}.msg.ia .meta,.msg.ia .fontes{color:#243b53!important}.msg.ia .fontes a{color:#064f8a!important;background:transparent!important;border:0!important;box-shadow:none!important}html[data-theme="dark"] .msg.ia{background:#102a43!important;color:#eef6ff!important}html[data-theme="dark"] .msg.ia *{color:#eef6ff!important}html[data-theme="dark"] .msg.ia .fontes a{color:#9fd8ff!important}</style><style id="v362-menu-focado">.menu-explorar-item:focus,.menu-explorar-item:focus-visible,.gov-menu a:focus,.gov-menu a:focus-visible,nav a:focus,nav a:focus-visible,summary:focus,summary:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid #ffd91f!important;outline-offset:3px!important}.menu-explorar-item:focus,.menu-explorar-item:focus-visible,.gov-menu a:focus,.gov-menu a:focus-visible{background:#ffd91f!important;color:#06283f!important}.menu-explorar-item:focus *,.menu-explorar-item:focus-visible *,.gov-menu a:focus *,.gov-menu a:focus-visible *{color:#06283f!important;text-shadow:none!important;opacity:1!important}.msg.ia,.msg.ia p,.msg.ia li,.msg.ia span,.msg.ia div{opacity:1!important;text-shadow:none!important}</style></body>
 </html>

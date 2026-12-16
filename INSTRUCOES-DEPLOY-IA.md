@@ -77,3 +77,81 @@ Depois de alterar conteúdo aprovado: `python3 worker/gerar-indice.py index.html
 - **Estado visível:** cada resposta traz `estadoMotor` (ex.: “IA generativa confirmada · Cloudflare Workers AI · gemma-4-26b-a4b-it” ou “Reserva local · quota/tecto gratuito atingido”), `modo`, `motor`, `modelo`, `tentativas` e `motivoFallback` quando aplicável. O cabeçalho já não promete generativa antes da resposta.
 - **Verificação após publicar (com permissão do dono):** perguntar no site e em `ia.html` “O que faz a ARN?” e “Como nasceu o guinensi?”; confirmar texto conclusivo com `[1]`, fontes ligadas e estado “IA generativa confirmada”. Repetir uma pergunta-armadilha (Bitcoin) e confirmar recusa. Se aparecer reserva local, registar o `motivoFallback`/`tentativas` da resposta JSON de `POST /api/ask` (mesma origem) antes de mudar bindings; não ativar Workers Paid nem cartão.
 - Notícias (`/api/noticias`, agora `versao:"v346"`), engrenagem do dono e ícone do chatbot robô preservados. Regenerar `_worker.js` com `node worker/gerar-worker.mjs` sempre que `worker/ia-core.js` mudar.
+
+## v347 — sem robô na barra de pesquisa
+
+- A barra da capa “Perguntar à IA GW” fica só com texto e a lupa normal azul e branca; o ícone do chatbot robô foi retirado apenas dessa barra.
+- O robô mantém-se no botão flutuante, no menu IA, no painel do assistente e na app IA GW (`ia.html`).
+- Cache v347 nos dois service workers; notícias `/api/noticias` com `versao:"v347"`; PDF completo v347. Publicar preservando `AI`, `OWNER_KV` e `FIREBASE_WEB_API_KEY`, sem plano pago.
+
+## v348 — chatbot sem bola branca, balão com bandeira
+
+- Botão flutuante do chatbot sem bola/círculo branco: fundo transparente, sem borda nem sombra de botão; só o robô, com sombra suave própria para leitura sobre fundos claros e escuros.
+- O pequeno balão de mensagem do robô está pintado com a bandeira da Guiné-Bissau: faixa vermelha vertical à esquerda com estrela preta, amarelo em cima à direita e verde em baixo à direita. Ícones da app IA GW (regulares transparentes, maskable/apple sobre azul-escuro, favicons) regenerados do mesmo robô.
+- Barra de pesquisa da capa continua sem robô (v347). Cache v348 nos dois service workers; notícias `/api/noticias` com `versao:"v348"`; PDF completo v348. Publicar preservando `AI`, `OWNER_KV` e `FIREBASE_WEB_API_KEY`, sem plano pago.
+
+## v349 — lupa amarela na capa
+
+- Lupa grossa amarela na barra “Perguntar à IA GW”, sem robô; chatbot sem bola branca e balão com bandeira preservados. Cache v349; notícias `versao:"v349"`; PDF completo v349. Publicar preservando `AI`, `OWNER_KV` e `FIREBASE_WEB_API_KEY`, sem plano pago.
+
+## v350 — capa sem frase acima da pesquisa
+
+- Retirada a frase visível imediatamente acima da barra “Perguntar à IA GW”; campo e lupa amarela preservados. Cache v350; notícias `versao:"v350"`; PDF completo v350. Publicar preservando `AI`, `OWNER_KV` e `FIREBASE_WEB_API_KEY`, sem plano pago.
+
+## v351 — IA à total disposição do dono
+
+- Dono: **Suleimane Baldé**. Código, núcleo, dados aprovados, regras, fontes, avaliação, definições e cópias sob controlo do dono, sem depender de Cabral.
+- Documentos no pacote: `PROPRIEDADE-E-CONTROLO-IA.md`, `LICENCAS-TERCEIROS.md`, `COPIA-RESTAURO-MIGRACAO-IA.md`, `assets/ia-propriedade.json`.
+- Engrenagem: estado das ligações sem valores secretos, ritmo de cópia, SHA-256 opcional, **Exportar cópia completa** (`backup-export`) e **Restaurar cópia** (`backup-restore`, confirmação + validação no servidor). Cópia inclui definições/decisões/propostas; guardar também ZIP/repositório do código.
+- Nunca exportar código/hash da engrenagem, sessões, tokens, chaves, segredos ou dados de visitantes. Migração: mesmo pacote, recriar `AI`/`OWNER_KV`/`FIREBASE_WEB_API_KEY` nas contas do dono, criar código novo, restaurar e testar antes de desligar o antigo.
+- Modelos/plataformas/obras de terceiros mantêm licenças/termos próprios; ícone do robô fornecido pelo dono deve ter licença original confirmada antes de uso comercial/marca/lojas.
+- Cache v351; notícias `versao:"v351"`; PDF completo v351. Publicar só com permissão do dono, preservando bindings, sem plano pago.
+
+## v352 — Layout super interativo da IA GW
+
+- App `ia.html` em conversa de ecrã inteiro, histórico pesquisável, ações rápidas, fontes em cartões, estado do motor, copiar/ouvir/explicar melhor, voz/anexos preparados, tema e animações leves acessíveis.
+- Chatbot com balão em formato de chat pintado com a bandeira da Guiné-Bissau, sem bola branca.
+- Cache v352; notícias `versao:"v352"`; PDF completo v352. Não publicar sem permissão do dono; preservar bindings e plano gratuito.
+
+## v355 — chatbot abre a app completa
+
+- Tocar no chatbot flutuante, enviar a barra da capa ou usar o botão/perguntas do menu IA abre `ia.html` em ecrã inteiro; a janela pequena do assistente já não é apresentada.
+- A pergunta e a conversa existente são transferidas no mesmo separador e a conversa atual da app fica guardada só no aparelho. O botão **← Centro** volta ao ponto de origem do site.
+- Ligações antigas `?ia=1` e `?pergunta=...` no site redirecionam para a app completa. Lupa amarela e balão-bandeira preservados.
+- Cache v355; notícias `versao:"v355"`; PDF completo v355. Não publicar sem permissão do dono; preservar `AI`, `OWNER_KV`, `FIREBASE_WEB_API_KEY` e plano gratuito.
+
+## v356 — som nas cenas animadas
+
+- Nas cenas interativas, tocar em **Ouvir** lê cada diálogo em voz **pt-PT** sincronizada com balão/legenda; sem toque não há som automático.
+- Cada cena tem **🔊 Som/🔇 Sem som** (preferência guardada no aparelho), **Pausar/Continuar**, anterior/seguinte/repetir e paragem ao mudar de separador/app.
+- No iPhone/iPad, a voz é desbloqueada pelo próprio toque em Ouvir; se o aparelho não tiver voz pt-PT instalada, usa a melhor voz portuguesa disponível sem pt-BR quando possível.
+- Cache v356; notícias `versao:"v356"`; PDF completo v356. Não publicar sem permissão do dono; preservar `AI`, `OWNER_KV`, `FIREBASE_WEB_API_KEY` e plano gratuito.
+
+## v357 — IA moderna e acesso aprovado
+
+- App IA GW com layout moderno/sofisticado. Visitante sem conversa: criar conta Firebase, confirmar e-mail, pedir acesso; dono aprova/rejeita/revoga na engrenagem e gera código de uso único válido 7 dias (servidor guarda só salt+hash). Utente confirma código para entrar. `/api/ask` exige conta aprovada/dono.
+- Cache v357; notícias `versao:"v357"`; PDF completo v357. Não publicar sem permissão do dono; preservar `AI`, `OWNER_KV`, `FIREBASE_WEB_API_KEY` e plano gratuito.
+
+## v358 — conta e código de confirmação
+
+- Diagnóstico do erro da captura: a app escondia o erro real do Firebase e mostrava logo o campo do código do dono. Agora cada erro tem mensagem específica (e-mail já registado, e-mail inválido, palavra-passe fraca, método desativado, domínio não autorizado, rede, muitas tentativas).
+- Fluxo claro em 4 passos: criar conta → abrir a **ligação** de confirmação enviada pelo Firebase para o e-mail (não é código numérico; verificar spam/promoções) → pedir acesso → introduzir o **código do dono**, que só aparece depois de Suleimane Baldé aprovar na engrenagem.
+- Botões novos: **Reenviar confirmação do e-mail** (intervalo mínimo de 1 minuto), **Já confirmei o e-mail** e **Esqueci a palavra-passe**.
+- Configuração Firebase a confirmar pelo dono: Authentication → Sign-in method → **Email/Password ativado**; Authentication → Settings → Authorized domains deve incluir `culturaguinensi.pages.dev`, `gwsbpt-art.github.io` e `centro-de-cultura-guinensi.firebaseapp.com`. Sem isto, criar conta/confirmar e-mail pode falhar com `auth/operation-not-allowed` ou `auth/unauthorized-domain`.
+- Cache v358; notícias `versao:"v358"`; PDF completo v358. Não publicar sem permissão do dono; preservar `AI`, `OWNER_KV`, `FIREBASE_WEB_API_KEY` e plano gratuito.
+
+## v359 — contas IA Clerk com código por e-mail
+
+- Contas novas da app IA GW usam **Clerk**: nome/e-mail → código de **6 dígitos** enviado para o e-mail → pedir acesso → aprovação/código do dono na engrenagem. Sem palavra-passe na IA.
+- Servidor valida JWT Clerk por JWKS (RS256, emissor, exp/nbf, sessão e `azp`) e confirma e-mail/nome na Backend API com `CLERK_SECRET_KEY`. Pedidos ficam `clerk:<user_id>` no `OWNER_KV`.
+- Configurar no Cloudflare Production: `CLERK_PUBLISHABLE_KEY` (variável pública), `CLERK_SECRET_KEY` (**secret**), opcionais `CLERK_FRONTEND_API` e `CLERK_AUTHORIZED_PARTIES`. Preservar `AI`, `OWNER_KV` e `FIREBASE_WEB_API_KEY` como reserva das contas antigas.
+- Criar app gratuita e ativar Email + Email verification code seguindo `CLERK-CONTAS-IA.md`. Nunca escrever valores reais no pacote/chat/repositório.
+- Cache v359; notícias `versao:"v359"`; PDF completo v359. Não publicar sem permissão do dono; sem plano pago.
+
+
+## v362 — Clerk Core 3, contraste e som
+
+- ClerkJS 6/Core 3: `signUp.verifications.sendEmailCode/verifyEmailCode`, `signIn.emailCode.sendCode/verifyCode` e `finalize()`; erros `{ error }` traduzidos em mensagens claras.
+- Contraste forçado da resposta da IA e do menu focado (fundo amarelo, texto azul-escuro, contorno visível).
+- Frases guinensi com botão altifalante “Ouvir frase” (TTS pt-PT lento, parar ao tocar outra vez); cenas animadas mantêm Ouvir/Som visíveis.
+- Não publicar sem autorização do dono; confirmar código Clerk real após publicação autorizada.
