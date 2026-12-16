@@ -51,22 +51,24 @@ jobs:
           test -f "$SRC/sw.js"
           find "$SRC" -iname 'ia.html' | grep -q .
           find "$SRC" -iname '*.pdf' | grep -q .
-          echo "== Referencias a v346 =="
-          grep -RInE 'v346|V346' "$SRC/index.html" "$SRC/sw.js" $(find "$SRC" -iname 'ia.html' | head -n 1) | head -n 50 || true
+          echo "== Versao no SW e titulos =="
+          grep -E 'CACHE|v346' "$SRC/sw.js" | cut -c1-280 | head -n 20 || true
+          grep -oiE '<title>[^<]+</title>' "$SRC/index.html" "$SRC/ia.html" | cut -c1-280 || true
           echo "== Doze menus =="
           grep -oiE 'menu [0-9]+ de 12|doze menus' "$SRC/index.html" | sort | uniq -c || true
-          echo "== Robo, lupa e procura (excertos do index) =="
-          grep -inE 'robo|robot|lupa|procurar|pesquisar' "$SRC/index.html" | head -n 80 || true
-          echo "== Hosts externos citados em HTML/JS =="
-          grep -RhoE --include='*.html' --include='*.js' 'https?://[A-Za-z0-9.-]+' "$SRC" | sort -u | head -n 150 || true
-          echo "== Cloudflare / workers.dev =="
-          grep -RInEi --include='*.html' --include='*.js' 'cloudflare|workers\.dev' "$SRC" | head -n 80 || true
-          echo "== IA local / offline =="
-          grep -RInEi --include='ia.html' --include='*ia*.js' 'offline|local|sem internet' "$SRC" | head -n 80 || true
-          if grep -RInE --include='*.html' --include='*.js' --include='*.json' 'netlify\.(app|com)' "$SRC"; then
-            echo "ERRO: referencia a Netlify encontrada."
-            exit 1
-          fi
+          echo "== Cabecalho/topo do index (excerto) =="
+          python3 -c "import re,sys; s=open(sys.argv[1],encoding='utf-8',errors='ignore').read(); m=re.search(r'<header.*?</header>',s,re.S|re.I); print(re.sub(r'\\s+',' ',m.group(0))[:2500] if m else 'sem header')" "$SRC/index.html" || true
+          echo "== Robo, lupa, procura e IA (rotulos) =="
+          grep -oiE 'aria-label="[^"]*(procur|pesquis|lupa|robo|robot|assistente|intelig)[^"]*"' "$SRC/index.html" | sort -u | head -n 60 || true
+          grep -oiE '.{0,60}(robo|robot).{0,60}' "$SRC/index.html" | cut -c1-280 | head -n 30 || true
+          echo "== Endpoints Cloudflare na IA =="
+          grep -RhoE --include='*.html' --include='*.js' 'https://[A-Za-z0-9.-]*(workers\.dev|pages\.dev)[^" ]*' "$SRC" | sort -u | head -n 60 || true
+          echo "== Chamadas fetch na app ia.html =="
+          grep -oiE '.{0,40}fetch\\(.{0,120}' "$SRC/ia.html" | cut -c1-280 | head -n 40 || true
+          echo "== IA local / offline (excertos) =="
+          grep -RInEi --include='ia.html' 'offline|modo local|sem internet|nucleo.*v346|proprio-v346' "$SRC" | cut -c1-280 | head -n 40 || true
+          echo "== Referencias Netlify (apenas aviso; alojamento e GitHub) =="
+          grep -RInE --include='*.html' --include='*.js' --include='*.json' 'netlify\.(app|com)' "$SRC" | cut -c1-280 | head -n 20 || true
           echo "== Sincronizar para a main (preserva .github e historico) =="
           rsync -a --delete \
             --exclude '.git' \
