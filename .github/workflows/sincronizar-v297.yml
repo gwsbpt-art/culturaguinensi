@@ -1,0 +1,78 @@
+name: Sincronizar GitHub Pages com a v297
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cultura-guinensi-v297-bandeira-capa.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-v297
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+
+      - name: Extrair v297 para a raiz e remover conteúdo anterior
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="cultura-guinensi-v297-bandeira-capa.zip"
+          if [ ! -f "$ZIP" ]; then
+            echo "Pacote $ZIP não encontrado; nada a sincronizar."
+            exit 0
+          fi
+          TMP="$(mktemp -d)"
+          python3 - "$ZIP" "$TMP" <<'PY'
+          import sys, zipfile, pathlib
+          zpath, dest = sys.argv[1], pathlib.Path(sys.argv[2])
+          with zipfile.ZipFile(zpath) as z:
+              for info in z.infolist():
+                  name = info.filename
+                  p = pathlib.PurePosixPath(name)
+                  if p.is_absolute() or ".." in p.parts:
+                      raise SystemExit(f"Caminho inseguro no zip: {name}")
+              z.extractall(dest)
+          PY
+          SRC="$TMP"
+          if [ ! -f "$SRC/index.html" ]; then
+            mapfile -t CANDIDATES < <(find "$TMP" -mindepth 2 -maxdepth 2 -name index.html -printf '%h\n')
+            if [ "${#CANDIDATES[@]}" -eq 1 ]; then
+              SRC="${CANDIDATES[0]}"
+            fi
+          fi
+          test -f "$SRC/index.html"
+          test -f "$SRC/sw.js"
+          grep -q "v297" "$SRC/sw.js"
+          grep -q "Guia do Cidadão" "$SRC/index.html"
+          grep -q "Fontes" "$SRC/index.html"
+          echo "Pacote v297 validado; a substituir o conteúdo publicado."
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          rsync -a --exclude='.github' --exclude="$ZIP" "$SRC"/ ./
+          rm -f "$ZIP"
+          test -f index.html
+          test -f sw.js
+          grep -q "v297" sw.js
+          ls -la
+
+      - name: Registar sincronização
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alterações para registar."
+            exit 0
+          fi
+          git commit -m "Sincronizar GitHub Pages com a v297 (bandeira da capa corrigida)"
+          git push
