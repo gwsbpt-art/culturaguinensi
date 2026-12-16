@@ -3214,7 +3214,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <nav class="gov-menu" id="menuGuias" aria-label="Menu, site, app, conta e os doze menus" hidden>
     <div class="wrap"><div class="topo-acoes menu-acoes" aria-label="Site, app, conta e entrar">
-    <a class="topo-btn topo-btn-site" href="assets/downloads/site-completo.pdf?v=20261216v363" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo" title="Descarregar o site"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.4 3.2h3.2v6.1h3.4L12 15.2 7 9.3h3.4z"/><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M4.2 16.4v2.1a2.7 2.7 0 0 0 2.7 2.7h10.2a2.7 2.7 0 0 0 2.7-2.7v-2.1"/></svg><span class="topo-rotulo" aria-hidden="true">Site</span></a>
+    <a class="topo-btn topo-btn-site" href="assets/downloads/site-completo.pdf?v=20261216v365" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo" title="Descarregar o site"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.4 3.2h3.2v6.1h3.4L12 15.2 7 9.3h3.4z"/><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M4.2 16.4v2.1a2.7 2.7 0 0 0 2.7 2.7h10.2a2.7 2.7 0 0 0 2.7-2.7v-2.1"/></svg><span class="topo-rotulo" aria-hidden="true">Site</span></a>
     <a class="topo-btn topo-btn-app" href="#instalar-app" id="topoApp" aria-label="Descarregar a app, ver os passos para instalar" title="Instalar a aplicação"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.8" y="2.4" width="10.4" height="19.2" rx="3.1" fill="none" stroke="currentColor" stroke-width="2.5"/><path fill="currentColor" d="M10.9 6.6h2.2v3.9h2.3L12 14.3l-3.4-3.8h2.3z"/><circle cx="12" cy="18.3" r="1.25" fill="currentColor"/></svg><span class="topo-rotulo" aria-hidden="true">Aplicação</span></a>
     <button class="topo-btn topo-btn-conta" type="button" id="topoConta" aria-label="Criar conta, palavra-passe e código de confirmação" title="Criar conta"><img loading="eager" class="topo-conta-foto" id="topoContaFoto" alt="" hidden decoding="async"><span class="topo-conta-iniciais" id="topoContaIniciais" aria-hidden="true" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.2" cy="7.8" r="4.1" fill="currentColor"/><path fill="currentColor" d="M2.8 20.6c.5-3.9 3.6-6.3 7.4-6.3 1.8 0 3.4.55 4.7 1.55l-1.15 4.75z"/><circle cx="17.9" cy="17.4" r="4.6" fill="#fff"/><path d="M17.9 15.2v4.4M15.7 17.4h4.4" fill="none" stroke="#16160e" stroke-width="2.1" stroke-linecap="round"/></svg><span class="topo-rotulo" aria-hidden="true">Conta</span></button>
     <button class="topo-btn topo-btn-entrar" type="button" id="topoEntrar" aria-label="Entrar, já tenho conta" title="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg><span class="topo-rotulo" aria-hidden="true">Entrar</span></button>
@@ -3329,13 +3329,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button class="btn btn-ghost conta-senha-ver" type="button" id="contaSenhaVer" aria-pressed="false">Mostrar</button>
       </span>
     </label>
-    <label class="comentarios-campo" id="contaCodigoCampo" hidden><span>Código de confirmação</span>
-      <input type="text" id="contaCodigo" autocomplete="one-time-code" inputmode="numeric" maxlength="6" placeholder="Código de 6 dígitos">
-      <small>O código de 6 dígitos consta do e-mail de confirmação (verifique também a pasta de spam).</small>
-    </label>
     <div class="instalar-form-acoes">
-      <button class="btn btn-solid" type="submit" id="contaSubmit"><svg class="lucide" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg><span id="contaSubmitTxt">Criar conta e enviar código</span></button>
-      <button class="btn btn-ghost" type="button" id="contaReenviar" hidden>Reenviar código</button>
+      <button class="btn btn-solid" type="submit" id="contaSubmit"><svg class="lucide" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg><span id="contaSubmitTxt">Criar conta</span></button>
+      
       <button class="btn btn-ghost" type="button" id="contaRecuperar" hidden>Esqueci a palavra-passe</button>
       <button class="btn btn-ghost" type="button" id="contaSair" hidden><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Sair</button>
       <span class="instalar-form-msg" id="contaMsg" aria-live="polite"></span>
@@ -5613,6 +5609,7 @@ conj();
 <p class="sec-intro">Pergunte sobre os povos, a língua guinensi, a história, a geografia, o Estado, o Manual do Cidadão ou a educação cívica. O assistente indexa menus, submenus, fichas, dicionário, verbos, quiz e Fontes; responde só com evidência, indica secção, fonte, estado (confirmado, datado, estimado ou por validar) e confiança. Se não houver base suficiente, recusa sem inventar. Não é perfeito nem conhece tudo: confirme sempre na secção e nas Fontes.</p>
 <figure class="v324-video" data-v324-menu="IA"><video controls playsinline muted loop preload="none" poster="assets/videos/ia.jpg" aria-label="IA — vídeo animado profissional: perguntar com fontes"><source src="assets/videos/ia.webm" type="video/webm"><source src="assets/videos/ia.mp4" type="video/mp4">O seu navegador não reproduz vídeo. <a href="assets/videos/ia.mp4">Abrir o vídeo do menu IA</a>.</video></figure>
 <p><button type="button" class="btn btn-solid ia-abrir-grande" data-abrir-assistente aria-haspopup="dialog" aria-controls="assistente-centro-painel"><img class="chatbot-robo-menu" src="assets/chatbot-robo.png" alt="" width="30" height="30"> Perguntar ao Centro</button></p>
+<p><strong>No site, a conversa é livre, sem criar conta.</strong> Conta só com e-mail e código enviado para esse e-mail, sem aprovação do dono, é só para quem descarregar/instalar a <a href="ia.html">app IA GW</a>.</p>
 <h3>Perguntas para começar</h3>
 <div class="ia-sugestoes-menu">
 <button type="button" data-pergunta-assistente="Quem são os povos da Guiné-Bissau?">Quem são os povos da Guiné-Bissau?</button>
@@ -6055,7 +6052,7 @@ if($('ia-verificar-site'))$('ia-verificar-site').addEventListener('click',functi
  renderVerificacao({cache:'a verificar…',pdf:'a verificar…'});
  var extra={};
  var pCache=('caches' in window)?caches.keys().then(function(k){extra.cache=k.join(', ')||'sem cache';}).catch(function(){extra.cache='não foi possível ler';}):Promise.resolve(extra.cache='Cache API indisponível');
- var pPdf=fetch('assets/downloads/site-completo.pdf?v=20261216v363',{method:'HEAD'}).then(function(r){extra.pdf=r.ok?'respondeu '+r.status:'respondeu '+r.status;}).catch(function(){extra.pdf='não respondeu neste aparelho/rede';});
+ var pPdf=fetch('assets/downloads/site-completo.pdf?v=20261216v365',{method:'HEAD'}).then(function(r){extra.pdf=r.ok?'respondeu '+r.status:'respondeu '+r.status;}).catch(function(){extra.pdf='não respondeu neste aparelho/rede';});
  var pSw=('serviceWorker' in navigator)?navigator.serviceWorker.getRegistration().then(function(r){extra.cache=(extra.cache||'')+' · SW '+(r?'registado':'não registado');}).catch(function(){}):Promise.resolve();
  Promise.all([pCache,pPdf,pSw]).then(function(){renderVerificacao(extra);});
 });
@@ -6127,7 +6124,8 @@ window.CentroDonoIA={autor:AUTOR,auditar:auditar,verificar:renderVerificacao,rel
 <div id="v336-licenca-resultado" aria-live="polite"></div>
 
 <h4>Correções visíveis</h4>
-<ul class="v336-correcoes"> <li><strong>16-12-2026 · v360:</strong> vídeos/cenas animadas mais divertidos e educativos: vozes por personagem (ajudante de toca-toca com voz de homem em pt-PT), efeitos sonoros leves ao tocar, balão e desenho animados; em guinensi, saudação confirmada com sotaque aproximado e legenda educativa, sem inventar diálogos por validar.</li>
+<ul class="v336-correcoes"> <li><strong>16-12-2026 · v365:</strong> na app IA GW basta criar conta e confirmar o código enviado para o e-mail, sem aprovação do dono nem código do dono; no site a IA continua livre sem conta; instalar o site é conta separada só com e-mail e palavra-passe, sem código; a engrenagem do dono continua separada e segura.</li><li><strong>16-12-2026 · v364:</strong> para ter acesso à IA no site não é preciso criar conta: menu IA, barra da capa e chatbot conversam aqui mesmo, livres; só quem descarregar/instalar a app IA GW cria conta com o e-mail, confirma o código do e-mail e entra logo, sem aprovação do dono.</li>
+<li><strong>16-12-2026 · v360:</strong> vídeos/cenas animadas mais divertidos e educativos: vozes por personagem (ajudante de toca-toca com voz de homem em pt-PT), efeitos sonoros leves ao tocar, balão e desenho animados; em guinensi, saudação confirmada com sotaque aproximado e legenda educativa, sem inventar diálogos por validar.</li>
 <li><strong>16-12-2026 · v357:</strong> som nas cenas animadas: ao tocar em Ouvir, os diálogos são lidos em voz pt-PT sincronizados com as legendas; botão 🔊 Som/🔇 Sem som em cada cena, pausa e continuação, desbloqueio por toque no iPhone/iPad e nenhum som automático sem tocar.</li><li><strong>16-12-2026 · v355:</strong> contraste da resposta da IA corrigido: texto, estado e confiança escuros e legíveis sobre fundo claro no site e na app; evidência sem caixas pesadas, só ligações sublinhadas; lupa escura visível no círculo amarelo da capa.</li><li><strong>16-12-2026 · v354:</strong> a lupa da barra de pesquisa da capa fica visível: círculo amarelo com lupa grossa azul-escura centrada, legível, sem amarelo sobre amarelo. O chatbot continua a abrir a app IA GW completa em ecrã inteiro, sem bola branca e com o balão em formato de chat pintado com a bandeira da Guiné-Bissau.</li><li><strong>16-12-2026 · v353:</strong> ao tocar no chatbot flutuante, na barra da capa ou no menu IA, abre-se a app IA GW completa em ecrã inteiro (ia.html), sem janela pequena; a conversa é preservada e há botão para voltar ao Centro.</li><li><strong>16-12-2026 · v352:</strong> layout e aspeto da IA GW super interativos, em conversa de ecrã inteiro: histórico pesquisável, ações rápidas, sugestões, bolhas com fontes em cartões, estado do motor, copiar/ouvir/explicar melhor, voz e anexos preparados, tema claro/escuro e animações leves acessíveis no telemóvel e no computador; chatbot com balão em formato de chat pintado com a bandeira da Guiné-Bissau.</li>
 <li><strong>16-12-2026 · v351:</strong> IA à total disposição do dono Suleimane Baldé: manifesto de propriedade, exportação de código/dados/definições, cópia completa e restauro validado na engrenagem, instruções de migração/reversão e registo de licenças de terceiros, sem depender de Cabral; segredos e código da engrenagem nunca são exportados.</li>
 <li><strong>16-12-2026 · v350:</strong> retirada a frase visível imediatamente acima da barra de pesquisa da capa; a barra “Perguntar à IA GW” fica só com o campo e a lupa amarela.</li>
@@ -7186,7 +7184,7 @@ attachAuth();
   </div>
   <p class="rodape-final"><a href="#topo">Voltar ao topo</a></p>
   <nav class="rodape-descarregar" aria-label="Descarregar o site e a app">
-    <a class="rodape-descarregar-btn" href="assets/downloads/site-completo.pdf?v=20261216v363" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo em PDF">
+    <a class="rodape-descarregar-btn" href="assets/downloads/site-completo.pdf?v=20261216v365" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo em PDF">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.4 3.2h3.2v6.1h3.4L12 15.2 7 9.3h3.4z"/><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M4.2 16.4v2.1a2.7 2.7 0 0 0 2.7 2.7h10.2a2.7 2.7 0 0 0 2.7-2.7v-2.1"/></svg>
       <span aria-hidden="true">Site</span>
     </a>
@@ -8809,8 +8807,9 @@ if ('IntersectionObserver' in window) {
     return ('000000' + n).slice(-6);
   }
   function confirmadoNesteAparelho() {
+    /* v365: conta só com e-mail + palavra-passe, sem código de confirmação. */
     if (!usuarioAtual) return false;
-    if (usuarioAtual.emailVerified) return true;
+    return true;
     try {
       return localStorage.getItem('ccg-confirmado-' + usuarioAtual.uid) ===
         (usuarioAtual.email || '');
@@ -8859,8 +8858,8 @@ if ('IntersectionObserver' in window) {
     }).catch(function () { /* a pessoa pode tocar em «Reenviar código» */ });
   }
   function enviarConfirmacao(nome, email) {
-    /* Só o código de 6 dígitos. Sem link de verificação. */
-    return enviarCodigoConfirmacao(nome, email);
+    /* v365: sem código de confirmação — e-mail + palavra-passe bastam. */
+    return Promise.resolve();
   }
 
   /* --- Sondagem divertida: convite uma semana após a criação ---
@@ -9201,7 +9200,7 @@ if ('IntersectionObserver' in window) {
       if (email) contaEmail.value = email;
       contaEstado.textContent = 'Sessão iniciada: ' +
         (nome ? nome + ' (' + email + ')' : email) +
-        (confirmadoNesteAparelho() ? '.' : ', e-mail por confirmar.');
+        '.';
     } else {
       contaEstado.textContent = '';
     }
@@ -9215,14 +9214,14 @@ if ('IntersectionObserver' in window) {
   function aplicarModo(modo, mensagem) {
     modoConta = modo;
     if (contaSubmit) { contaSubmit.hidden = false; contaSubmit.disabled = false; }
-    mostrar(contaReenviar, modo === 'codigo');
+    mostrar(contaReenviar, false); /* v365 sem código */
     mostrar(contaRecuperar, modo === 'entrar');
     mostrar(contaSair, modo === 'sessao' || modo === 'codigo');
     mostrar(fotoBloco, modo === 'criar' || modo === 'sessao');
     mostrar(campoNome, modo === 'criar' || modo === 'sessao');
     mostrar(campoEmail, modo !== 'codigo' && modo !== 'repor');
     mostrar(campoSenha, modo === 'criar' || modo === 'entrar' || modo === 'repor');
-    mostrar(campoCodigo, modo === 'codigo');
+    mostrar(campoCodigo, false); /* v365 sem código */
     contaNome.disabled = false;
     contaEmail.disabled = (modo === 'sessao');
     if (rotuloSenha) {
@@ -9234,24 +9233,22 @@ if ('IntersectionObserver' in window) {
 
     if (modo === 'criar') {
       if (contaTitulo) contaTitulo.textContent = 'Criar conta';
-      if (contaSubmitTxt) contaSubmitTxt.textContent = 'Criar conta e enviar código';
+      if (contaSubmitTxt) contaSubmitTxt.textContent = 'Criar conta';
       if (contaIntro) contaIntro.innerHTML =
-        'Nome, e-mail e <strong>palavra-passe</strong>. Depois enviamos um ' +
-        '<strong>código de confirmação de 6 dígitos</strong> para o teu e-mail: ' +
-        'escreve o código e a ' +
-        'conta fica criada. A foto é opcional e podes editá-la.';
+        'Nome, e-mail e <strong>palavra-passe</strong> — sem código de ' +
+        'confirmação. A conta fica criada logo. A foto é opcional e ' +
+        'podes editá-la.';
     } else if (modo === 'entrar') {
       if (contaTitulo) contaTitulo.textContent = 'Entrar';
       if (contaSubmitTxt) contaSubmitTxt.textContent = 'Entrar';
       if (contaIntro) contaIntro.innerHTML =
         'E-mail e <strong>palavra-passe</strong> da sua conta, sem ligação.';
     } else if (modo === 'codigo') {
-      if (contaTitulo) contaTitulo.textContent = 'Confirmar conta';
-      if (contaSubmitTxt) contaSubmitTxt.textContent = 'Confirmar código';
+      /* v365: já não há passo de código; trata como sessão. */
+      if (contaTitulo) contaTitulo.textContent = 'A minha conta';
+      if (contaSubmitTxt) contaSubmitTxt.textContent = 'Guardar alterações';
       if (contaIntro) contaIntro.innerHTML =
-        'Enviámos um <strong>código de confirmação de 6 dígitos</strong> para <strong>' +
-        (usuarioAtual && usuarioAtual.email ? usuarioAtual.email : contaEmail.value.trim()) +
-        '</strong>. Abra o e-mail (verifique também a pasta de spam) e escreva aqui o código.';
+        'Conta ativa só com <strong>e-mail e palavra-passe</strong>, sem código.';
     } else if (modo === 'sessao') {
       if (contaTitulo) contaTitulo.textContent = 'A minha conta';
       if (contaSubmitTxt) contaSubmitTxt.textContent = 'Guardar alterações';
@@ -9271,14 +9268,12 @@ if ('IntersectionObserver' in window) {
 
   function abrirConta() {
     if (usuarioAtual) {
-      aplicarModo(confirmadoNesteAparelho() ? 'sessao' : 'codigo',
-        confirmadoNesteAparelho() ? '' :
-          'Falta confirmar o teu e-mail com o código que te enviámos.');
+      aplicarModo('sessao', '');
     } else {
       aplicarModo('criar');
     }
     abrirDialogo(contaDialogo);
-    (modoConta === 'codigo' ? contaCodigo : contaNome).focus();
+    contaNome.focus();
   }
   botaoConta.addEventListener('click', function () { abrirConta(); });
 
@@ -9423,11 +9418,9 @@ if ('IntersectionObserver' in window) {
         editor.img = null;
         fotoParaRemover = false;
         contaPalavraPasse.value = '';
-        aplicarModo('codigo',
-          'Conta criada, ' + nome + '! Enviámos o código de confirmação ' +
-          'de 6 dígitos para ' + email + '. Escreve o código para terminares.');
+        marcarConfirmadoNesteAparelho();
+        contaConfirmada();
         abrirDialogo(contaDialogo);
-        contaCodigo.focus();
       })
       .catch(function (erro) {
         livre();
@@ -9445,7 +9438,7 @@ if ('IntersectionObserver' in window) {
   function contaConfirmada() {
     var nome = nomeDaSessao();
     notificarAutor(nome, usuarioAtual.email || contaEmail.value.trim(), true);
-    abrirSessao('A conta foi confirmada. Obrigado' + (nome ? ', ' + nome : '') + '!');
+    abrirSessao('Conta criada e ativa, sem código. Obrigado' + (nome ? ', ' + nome : '') + '!');
     verificarConviteSondagem();
   }
 
@@ -9516,9 +9509,7 @@ if ('IntersectionObserver' in window) {
         if (!confirmadoNesteAparelho()) {
           return enviarConfirmacao(nomeDaSessao(), email)
             .then(function () {
-              aplicarModo('codigo',
-                'Falta confirmar o teu e-mail. Enviámos um novo código ' +
-                'de 6 dígitos para ' + email + '.');
+              aplicarModo('sessao', 'Sessão iniciada, sem código.');
               abrirDialogo(contaDialogo);
               contaCodigo.focus();
             });
@@ -10805,7 +10796,7 @@ document.querySelectorAll('figure.civica-anim,figure.v314-fig').forEach(function
 <button id="assistente-centro-botao" class="ia-icone-bandeira ia-icone-chatbot" type="button" aria-haspopup="dialog" aria-controls="assistente-centro-painel" aria-expanded="false" aria-label="Perguntar ao Centro" title="Perguntar ao Centro"><img class="chatbot-robo-flutuante" src="assets/chatbot-robo.png" alt="" width="64" height="64"></button>
 <section id="assistente-centro-painel" role="dialog" aria-modal="false" aria-labelledby="assistente-centro-titulo" aria-hidden="true">
   <div class="assistente-cabeca">
-    <div class="assistente-cabeca-robo"><img class="chatbot-robo-painel" src="assets/chatbot-robo.png" alt="" width="52" height="52"><div><h2 id="assistente-centro-titulo">Assistente do Centro</h2><p>Cultura e história · só com fontes do site</p><p id="ia-estado-ligacao" aria-live="polite">A verificar ligação…</p></div></div>
+    <div class="assistente-cabeca-robo"><img class="chatbot-robo-painel" src="assets/chatbot-robo.png" alt="" width="52" height="52"><div><h2 id="assistente-centro-titulo">Assistente do Centro</h2><p>Cultura e história · só com fontes do site · <strong>no site, sem conta</strong> (conta só na app descarregada)</p><p id="ia-estado-ligacao" aria-live="polite">A verificar ligação…</p></div></div>
     <button id="assistente-centro-fechar" type="button" aria-label="Fechar assistente">×</button>
   </div>
   <div id="assistente-centro-mensagens" aria-live="polite" aria-label="Conversa com o assistente"></div>
@@ -10924,7 +10915,7 @@ function mostrarResposta(texto,r,espera){espera.remove();var divResposta=adicion
 function perguntar(texto){texto=(texto||'').trim();if(!texto)return;adicionar(texto,'utilizador');var espera=adicionar(navigator.onLine?'A procurar evidência e gerar resposta com fontes…':'Offline: a responder com a IA local sincronizada…','assistente');
  if(!navigator.onLine){setTimeout(function(){mostrarResposta(texto,responder(texto),espera);},30);return;}
  var ctrl=('AbortController' in window)?new AbortController():null;var timer=ctrl?setTimeout(function(){ctrl.abort();},40000):null;
- fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pergunta:texto}),signal:ctrl?ctrl.signal:undefined}).then(function(resp){if(timer)clearTimeout(timer);if(!resp.ok)throw new Error('api');return resp.json();}).then(function(r){if(!r||!r.texto)throw new Error('api');r.estado=(r.estado||'Com evidência no site')+' · '+(r.estadoMotor||(r.modo==='generativa'?'IA generativa confirmada':'Reserva local'));mostrarResposta(texto,r,espera);}).catch(function(){if(timer)clearTimeout(timer);var local=responder(texto);local.estado=(local.estado||'Com evidência no site')+' · Reserva local · ligação ao servidor falhou ou demorou demasiado';mostrarResposta(texto,local,espera);});}
+ fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json','x-ccg-origem':'site'},body:JSON.stringify({pergunta:texto,origem:'site'}),signal:ctrl?ctrl.signal:undefined}).then(function(resp){if(timer)clearTimeout(timer);if(!resp.ok)throw new Error('api');return resp.json();}).then(function(r){if(!r||!r.texto)throw new Error('api');r.estado=(r.estado||'Com evidência no site')+' · '+(r.estadoMotor||(r.modo==='generativa'?'IA generativa confirmada':'Reserva local'));mostrarResposta(texto,r,espera);}).catch(function(){if(timer)clearTimeout(timer);var local=responder(texto);local.estado=(local.estado||'Com evidência no site')+' · Reserva local · ligação ao servidor falhou ou demorou demasiado';mostrarResposta(texto,local,espera);});}
 function abrir(){painel.classList.add('aberto');painel.setAttribute('aria-hidden','false');botao.setAttribute('aria-expanded','true');if(!mensagens.children.length){try{var h=sessionStorage.getItem('centro-assistente-historico');if(h)mensagens.innerHTML=h;}catch(e){}}if(!mensagens.children.length)adicionar('Ikuma! Pergunte-me sobre povos, língua guinensi, história, geografia, Estado ou educação cívica. Respondo só com evidência deste site, indico estado e confiança, e recuso quando não houver base. Não sou perfeito: confirme sempre na secção e nas Fontes.','assistente');input.focus();}
 function fechar(){painel.classList.remove('aberto');painel.setAttribute('aria-hidden','true');botao.setAttribute('aria-expanded','false');botao.focus();}
 botao.addEventListener('click',function(){painel.classList.contains('aberto')?fechar():abrir();});
@@ -11148,75 +11139,59 @@ window.addEventListener('online',function(){atualizar(true);});
 </script>
 <style id="v348-chatbot-sem-bola-bandeira">.chatbot-robo-menu{width:30px;height:30px;vertical-align:-8px;background:transparent}.assistente-cabeca-robo{display:flex;gap:.6rem;align-items:center}.chatbot-robo-painel{width:52px;height:52px;flex:0 0 52px;background:transparent}#assistente-centro-botao.ia-icone-chatbot{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;width:64px!important;height:64px!important;min-width:64px!important;min-height:64px!important}#assistente-centro-botao .chatbot-robo-flutuante{display:block;width:100%;height:100%;object-fit:contain;background:transparent;filter:drop-shadow(0 3px 5px rgba(6,43,79,.45))}#assistente-centro-botao.ia-icone-chatbot:focus-visible{outline:3px solid #f2c94c;outline-offset:3px;border-radius:14px!important}</style><style id="v354-lupa-visivel-circulo-amarelo">.pesquisa-ia-gw .ia-icone-lupa-amarela{background:#ffd91f!important;border:2px solid #06283f!important;border-radius:50%!important;width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;flex:0 0 46px!important;padding:5px!important;overflow:hidden!important;box-shadow:0 3px 10px rgba(0,0,0,.35)!important}.pesquisa-ia-gw .ia-lupa-amarela{display:block!important;width:100%!important;height:100%!important}.pesquisa-ia-gw .ia-icone-lupa-amarela:focus-visible{outline:3px solid #06283f!important;outline-offset:3px!important}</style>
 <style id="v354-chat-acesso-completo-css">#assistente-centro-painel{display:none!important}</style>
-<script id="v354-chat-acesso-completo-js">
+<style id="v364-ia-site-livre-css">
+/* v364: conversa da IA no site, livre e sem conta, em painel grande;
+   a conta com código por e-mail, sem aprovação do dono, fica só para a app (ia.html); instalar o site é conta separada e-mail + palavra-passe sem código. */
+#assistente-centro-painel.aberto{display:flex!important}
+#assistente-centro-painel{width:min(560px,calc(100vw - 1rem))!important;height:min(760px,calc(100dvh - 1.5rem))!important;max-height:calc(100dvh - 1.5rem)!important;right:.5rem!important;bottom:.75rem!important}
+@media(max-width:600px){#assistente-centro-painel{width:calc(100vw - .6rem)!important;height:calc(100dvh - .8rem)!important;max-height:calc(100dvh - .8rem)!important;right:.3rem!important;bottom:.4rem!important;border-radius:16px!important}}
+</style>
+<script id="v364-ia-site-livre-js">
 (function(){
  'use strict';
- var CHAVE='ia-gw-transferencia-v354', VOLTAR_SCROLL='ia-gw-voltar-scroll-v354';
- function textoMensagem(no){
-  var copia=no.cloneNode(true);
-  copia.querySelectorAll('.assistente-meta,.assistente-fontes,.msg-acoes,.fontes,.meta').forEach(function(n){n.remove();});
-  return copia.textContent.replace(/\s+/g,' ').trim().slice(0,3000);
- }
- function conversaAtual(){
-  var mensagens=[];
-  var caixa=document.getElementById('assistente-centro-mensagens');
-  var nos=caixa?caixa.querySelectorAll('.assistente-msg'):[];
-  if(!nos.length){
-   try{
-    var guardado=sessionStorage.getItem('centro-assistente-historico');
-    if(guardado){var temp=document.createElement('div');temp.innerHTML=guardado;nos=temp.querySelectorAll('.assistente-msg');}
-   }catch(e){}
-  }
-  Array.prototype.forEach.call(nos,function(no){
-   var texto=textoMensagem(no);
-   if(texto)mensagens.push({autor:no.classList.contains('eu')?'eu':'ia',texto:texto});
-  });
-  return mensagens.slice(-50);
- }
- function origemLimpa(){
-  var origem=new URL(location.href);
-  origem.searchParams.delete('ia');origem.searchParams.delete('pergunta');
-  return origem.pathname+origem.search+origem.hash;
- }
- function abrirCompleto(pergunta,substituir){
-  pergunta=String(pergunta||'').trim().slice(0,500);
-  var voltar=origemLimpa();
-  try{sessionStorage.setItem(CHAVE,JSON.stringify({versao:'v354',em:Date.now(),pergunta:pergunta,conversa:conversaAtual(),voltar:voltar,scrollY:window.scrollY||0}));}catch(e){}
-  var destino=new URL('ia.html',location.href);
-  destino.searchParams.set('voltar',voltar);
-  if(pergunta)destino.searchParams.set('pergunta',pergunta);
-  if(substituir)location.replace(destino.href);else location.assign(destino.href);
- }
+ /* v364: no site (menu IA, barra da capa e chatbot flutuante) a conversa
+    abre aqui mesmo, livre e sem conta — nunca redireciona para a app.
+    Só quem descarregar/instalar a app IA GW (ia.html) cria conta Clerk,
+    pede acesso e entra com a aprovação/código do dono. */
+ var VOLTAR_SCROLL='ia-gw-voltar-scroll-v354';
  function prepararRotulos(){
   var flutuante=document.getElementById('assistente-centro-botao');
-  if(flutuante){flutuante.removeAttribute('aria-haspopup');flutuante.removeAttribute('aria-controls');flutuante.removeAttribute('aria-expanded');flutuante.setAttribute('aria-label','Abrir app IA GW em ecrã inteiro');flutuante.title='Abrir app IA GW em ecrã inteiro';}
-  document.querySelectorAll('[data-abrir-assistente]').forEach(function(b){b.removeAttribute('aria-haspopup');b.removeAttribute('aria-controls');b.title='Abrir app IA GW em ecrã inteiro';});
+  if(flutuante){flutuante.setAttribute('aria-haspopup','dialog');flutuante.setAttribute('aria-controls','assistente-centro-painel');flutuante.setAttribute('aria-label','Perguntar à IA GW no site, sem conta');flutuante.title='Perguntar à IA GW no site, sem conta';}
+  document.querySelectorAll('[data-abrir-assistente]').forEach(function(b){b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','assistente-centro-painel');b.title='Perguntar à IA GW no site, sem conta';});
  }
  prepararRotulos();
- document.addEventListener('click',function(ev){
-  var alvo=ev.target.closest?ev.target.closest('#assistente-centro-botao,[data-abrir-assistente],[data-pergunta-assistente]'):null;
-  if(!alvo)return;
-  ev.preventDefault();ev.stopImmediatePropagation();
-  abrirCompleto(alvo.getAttribute('data-pergunta-assistente')||'');
- },true);
+ function abrirSite(pergunta){
+  pergunta=String(pergunta||'').trim().slice(0,500);
+  if(window.CentroAssistente&&window.CentroAssistente.abrir){
+   window.CentroAssistente.abrir();
+   if(pergunta&&window.CentroAssistente.perguntar)window.CentroAssistente.perguntar(pergunta);
+  }
+ }
+ /* Barra da capa "Perguntar à IA GW": conversa no site, sem conta. */
  document.addEventListener('submit',function(ev){
   if(!ev.target||ev.target.id!=='pesquisaSite')return;
   ev.preventDefault();ev.stopImmediatePropagation();
   var input=document.getElementById('pesquisaInput');
-  abrirCompleto(input?input.value:'');
+  abrirSite(input?input.value:'');
  },true);
  try{
   var params=new URLSearchParams(location.search);
   if(params.get('ia')==='1'||params.get('pergunta')){
-   abrirCompleto(params.get('pergunta')||'',true);return;
-  }
-  var scroll=sessionStorage.getItem(VOLTAR_SCROLL);
-  if(scroll!==null){
-   sessionStorage.removeItem(VOLTAR_SCROLL);
-   var y=parseFloat(scroll);
-   if(isFinite(y))setTimeout(function(){window.scrollTo(0,y);},80);
+   var pergunta=params.get('pergunta')||'';
+   params.delete('ia');params.delete('pergunta');
+   var limpo=location.pathname+(params.toString()?'?'+params.toString():'')+location.hash;
+   try{history.replaceState(null,'',limpo);}catch(e){}
+   setTimeout(function(){abrirSite(pergunta);},60);
+  }else{
+   var scroll=sessionStorage.getItem(VOLTAR_SCROLL);
+   if(scroll!==null){
+    sessionStorage.removeItem(VOLTAR_SCROLL);
+    var y=parseFloat(scroll);
+    if(isFinite(y))setTimeout(function(){window.scrollTo(0,y);},80);
+   }
   }
  }catch(e){}
+ window.CentroIaSiteLivre={abrir:abrirSite,versao:'v364'};
 })();
 </script>
 <style id="v355-contraste-resposta-ia">

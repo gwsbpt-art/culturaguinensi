@@ -1,4 +1,4 @@
-// Centro de Cultura Guinensi — notícias com fonte e data (v346).
+// Centro de Cultura Guinensi — notícias com fonte e data (v360).
 // Recolhe feeds RSS nacionais/internacionais, filtra Guiné-Bissau,
 // devolve só título/fonte/data/ligação. Itens automáticos ficam
 // "em verificação" (ANG: fonte estatal, atribuir). Cache 15 minutos.
@@ -96,7 +96,7 @@ async function recolherFonte(fonte) {
 export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const cache = (typeof caches !== 'undefined' && caches.default) ? caches.default : null;
-  const chaveCache = new Request(url.origin + '/api/noticias?cache=v346', { method: 'GET' });
+  const chaveCache = new Request(url.origin + '/api/noticias?cache=v360', { method: 'GET' });
   if (cache && url.searchParams.get('forcar') !== '1') {
     const guardado = await cache.match(chaveCache).catch(() => null);
     if (guardado) return guardado;
@@ -117,7 +117,7 @@ export async function onRequestGet(context) {
 
   const agora = new Date();
   const corpo = {
-    versao: 'v346',
+    versao: 'v365',
     recolhidoEm: agora.toISOString(),
     proximaAtualizacao: new Date(agora.getTime() + 15 * 60 * 1000).toISOString(),
     intervaloMinutos: 15,
@@ -131,7 +131,7 @@ export async function onRequestGet(context) {
     headers: {
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'public, max-age=900, stale-while-revalidate=3600',
-      'x-centro-noticias': 'v346'
+      'x-centro-noticias': 'v365'
     }
   });
   if (cache && resposta.status === 200) {

@@ -169,18 +169,16 @@ body.acesso-aprovado #acesso-gate{display:none}
 <section class="boas-vindas" aria-labelledby="boas-vindas-titulo"><h2 id="boas-vindas-titulo">Ikuma! Vamos conversar?</h2><p>Pergunte por texto ou voz. A IA GW responde com evidência do Centro, mostra o motor usado e diz quando não tem base suficiente.</p></section>
 
 <section id="acesso-gate" aria-labelledby="acesso-titulo">
-<p><strong>🔐 Acesso com permissão do dono</strong></p><h2 id="acesso-titulo">Entre na IA GW</h2>
-<p>As contas da IA usam <strong>Clerk</strong> e enviam um <strong>código de 6 dígitos para o e-mail</strong>, sem palavra-passe. Depois, peça acesso: a conversa só abre com a permissão de Suleimane Baldé e o código de aprovação que ele entregar.</p>
-<div class="acesso-passos"><div><strong>1 · E-mail</strong><br>Escreva nome e e-mail.</div><div><strong>2 · Código Clerk</strong><br>Receba e confirme 6 dígitos.</div><div><strong>3 · Pedido</strong><br>Peça acesso ao dono.</div><div><strong>4 · Aprovação</strong><br>Introduza o código do dono.</div></div>
+<p><strong>🔐 Conta da app IA GW</strong></p><h2 id="acesso-titulo">Entre na IA GW</h2>
+<p><strong>Esta é a app IA GW:</strong> aqui é preciso conta. No <a href="index.html#ia-centro">site do Centro</a>, a conversa com a IA é livre, sem conta.</p><p>Na app basta <strong>criar conta com o e-mail e confirmar o código enviado para esse e-mail</strong>: <strong>sem aprovação do dono e sem código do dono</strong>. Confirmado o código, a conversa abre logo.</p>
+<div class="acesso-passos"><div><strong>1 · E-mail</strong><br>Escreva o seu e-mail.</div><div><strong>2 · Código</strong><br>Receba o código de 6 dígitos no e-mail.</div><div><strong>3 · Entrar</strong><br>Confirme o código e converse logo.</div></div>
 <div class="acesso-form">
-<label>Nome <input id="acesso-nome" autocomplete="name" placeholder="O seu nome"></label>
 <label>E-mail <input id="acesso-email" type="email" autocomplete="email" placeholder="nome@exemplo.com"></label>
 <div id="clerk-captcha"></div>
-<div class="acesso-acoes"><button type="button" id="acesso-enviar-codigo">Enviar código de 6 dígitos</button><button type="button" class="secundario" id="acesso-pedir" hidden>Pedir acesso ao dono</button><button type="button" class="secundario" id="acesso-sair" hidden>Sair</button></div>
-<div class="acesso-codigo" id="clerk-codigo-bloco" hidden><label>Código Clerk recebido por e-mail <input id="clerk-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label><button type="button" id="clerk-confirmar">Confirmar código</button><button type="button" class="secundario" id="clerk-reenviar">Reenviar código</button></div>
-<p id="acesso-estado" aria-live="polite">A preparar as contas Clerk…</p>
-<div class="acesso-codigo" id="acesso-codigo-bloco" hidden><p><strong>Código de aprovação do dono</strong><br><small>Este é outro código: só aparece depois de Suleimane Baldé aprovar o pedido na engrenagem.</small></p><label class="sr-only" for="acesso-codigo">Código de aprovação do dono</label><input id="acesso-codigo" autocomplete="one-time-code" placeholder="CÓDIGO DO DONO"><button type="button" id="acesso-confirmar">Confirmar código do dono</button></div>
-<p><small>Firebase fica apenas como reserva das contas antigas do site; as contas novas da IA são Clerk.</small></p>
+<div class="acesso-acoes"><button type="button" id="acesso-enviar-codigo">Enviar código de 6 dígitos</button><button type="button" class="secundario" id="acesso-sair" hidden>Sair</button></div>
+<div class="acesso-codigo" id="clerk-codigo-bloco" hidden><label>Código recebido por e-mail <input id="clerk-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label><button type="button" id="clerk-confirmar">Confirmar código</button><button type="button" class="secundario" id="clerk-reenviar">Reenviar código</button></div>
+<p id="acesso-estado" aria-live="polite">A preparar a conta com código por e-mail…</p>
+<p><small>Instalar o site é outra conta, separada: só e-mail + palavra-passe, sem código. A engrenagem do dono continua separada e segura: só aparece ao dono e pede o código próprio da engrenagem.</small></p>
 </div></section>
 <nav class="acoes-rapidas" aria-label="Ações rápidas">
 <button type="button" data-pergunta-rapida="Quais são as notícias mais recentes da Guiné-Bissau?"><strong>Notícias</strong><small>Atualizações com fonte e data</small></button>
@@ -197,7 +195,7 @@ body.acesso-aprovado #acesso-gate{display:none}
 </div>
 <section id="conversa" aria-live="polite" aria-label="Conversa com a IA GW"></section>
 <section class="painel" id="painel-conta" hidden>
-<h2>Conta Clerk</h2><p id="conta-estado">Entre com código de 6 dígitos enviado para o e-mail. A engrenagem só aparece ao dono.</p>
+<h2>Conta da app</h2><p id="conta-estado">Crie conta com o e-mail e confirme o código enviado para esse e-mail. Sem aprovação do dono. A engrenagem só aparece ao dono.</p>
 <button type="button" id="conta-ir-gate">Entrar / criar conta</button><button type="button" id="conta-sair" hidden>Sair</button>
 </section>
 <section class="painel" id="painel-dono" hidden>
@@ -205,8 +203,8 @@ body.acesso-aprovado #acesso-gate{display:none}
 <p id="dono-estado">A verificar…</p>
 <label>Código da engrenagem <input id="dono-codigo" type="password" autocomplete="off"></label>
 <button type="button" id="dono-desbloquear">Desbloquear</button>
-<button type="button" id="dono-bloquear">Bloquear</button><h3>Pedidos de acesso à IA</h3><p>Aprove para gerar um código de uso único (válido 7 dias), rejeite ou revogue acessos.</p><button type="button" id="acesso-listar">Atualizar pedidos</button><div id="pedidos-acesso"></div><p id="codigo-gerado" aria-live="polite"></p>
-<p><a href="index.html#ia-centro">Abrir definições completas no Centro</a> · fornecedores, custos, privacidade, aprendizagem, edição, <strong>propriedade, cópia completa, restauro e migração</strong>.</p><p><a href="CLERK-CONTAS-IA.md">Contas Clerk e códigos</a> · <a href="PROPRIEDADE-E-CONTROLO-IA.md">Propriedade e controlo</a> · <a href="COPIA-RESTAURO-MIGRACAO-IA.md">Cópia/restauro/migração</a> · <a href="LICENCAS-TERCEIROS.md">Licenças de terceiros</a></p>
+<button type="button" id="dono-bloquear">Bloquear</button><p>As contas da app são só e-mail + código do e-mail, sem aprovação sua nem código seu. Esta engrenagem continua só sua, com o código próprio da engrenagem.</p>
+<p><a href="index.html#ia-centro">Abrir definições completas no Centro</a> · fornecedores, custos, privacidade, aprendizagem, edição, <strong>propriedade, cópia completa, restauro e migração</strong>.</p><p><a href="CLERK-CONTAS-IA.md">Conta da app com código por e-mail</a> · <a href="PROPRIEDADE-E-CONTROLO-IA.md">Propriedade e controlo</a> · <a href="COPIA-RESTAURO-MIGRACAO-IA.md">Cópia/restauro/migração</a> · <a href="LICENCAS-TERCEIROS.md">Licenças de terceiros</a></p>
 </section>
 <details class="painel" id="instalar-ajuda"><summary>Instalar a app IA GW</summary><div class="instalar-corpo">
 <p><strong>Android/Chrome:</strong> toque em <em>Instalar</em> ou ⋮ → <em>Instalar aplicação</em>. <strong>iPhone/iPad:</strong> Safari → Partilhar → <em>Adicionar ao ecrã principal</em>. <strong>Computador:</strong> ícone de instalar na barra de endereço.</p>
@@ -269,7 +267,7 @@ async function perguntar(pergunta){
  try{
   var out=null;
   if(navigator.onLine){
-   try{var ctrl=('AbortController' in window)?new AbortController():null;var timer=ctrl?setTimeout(function(){ctrl.abort();},40000):null;var r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pergunta:pergunta,clerkToken:(window.__iaGwToken?await window.__iaGwToken():null)}),signal:ctrl?ctrl.signal:undefined});if(timer)clearTimeout(timer);if(r.ok)out=await r.json();}catch(e){if(timer)clearTimeout(timer);out={texto:'',estadoMotor:'Reserva local · ligação ao servidor falhou ou demorou demasiado'};}
+   try{var ctrl=('AbortController' in window)?new AbortController():null;var timer=ctrl?setTimeout(function(){ctrl.abort();},40000):null;var r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json','x-ccg-origem':'app'},body:JSON.stringify({pergunta:pergunta,origem:'app',clerkToken:(window.__iaGwToken?await window.__iaGwToken():null)}),signal:ctrl?ctrl.signal:undefined});if(timer)clearTimeout(timer);if(r.ok)out=await r.json();}catch(e){if(timer)clearTimeout(timer);out={texto:'',estadoMotor:'Reserva local · ligação ao servidor falhou ou demorou demasiado'};}
   }
   if(!out||!out.texto){var estadoLocal=(out&&out.estadoMotor)||'Reserva local · sem ligação ao motor generativo';out=await local(pergunta);out.estadoMotor=estadoLocal;out.modo='fallback-excertos';out.motor='local';}
   espera.innerHTML=esc(out.texto);if(out.estadoMotor){var meta=document.createElement('div');meta.className='meta';meta.innerHTML='<span class="motor">'+esc(out.estadoMotor)+'</span>';espera.appendChild(meta);document.getElementById('motor-estado').textContent=out.estadoMotor;}
@@ -345,7 +343,7 @@ window.__iaGwDefinirDono=function(email){
  engrenagem.style.display=dono?'block':'none'; if(!dono)painelDono.hidden=true;
  document.getElementById('conta').textContent=email?'Conta':'Entrar';
  document.getElementById('conta-sair').hidden=!email;
- document.getElementById('conta-estado').textContent=email?(dono?'Entrou como dono via Clerk. A engrenagem está visível só para si.':'Entrou na sua conta Clerk da IA GW.'):'Entre com código de 6 dígitos enviado para o e-mail. A engrenagem só aparece ao dono.';
+ document.getElementById('conta-estado').textContent=email?(dono?'Entrou como dono. A engrenagem está visível só para si.':'Entrou na sua conta da IA GW.'):'Crie conta com o e-mail e confirme o código do e-mail. A engrenagem só aparece ao dono.';
 };
 async function apiDono(action,extra){
  var token=window.__iaGwToken?await window.__iaGwToken():null;
@@ -354,7 +352,7 @@ async function apiDono(action,extra){
 }
 async function estadoDono(){
  try{var d=await apiDono('status');document.getElementById('dono-estado').textContent=d.unlocked?'Engrenagem desbloqueada nesta sessão.':(d.configured?'Engrenagem bloqueada. Introduza o seu código.':'Crie primeiro o código da engrenagem na página do Centro.');}
- catch(e){document.getElementById('dono-estado').textContent='Engrenagem indisponível agora (Clerk/servidor/configuração).';}
+ catch(e){document.getElementById('dono-estado').textContent='Engrenagem indisponível agora (conta/servidor/configuração).';}
 }
 document.getElementById('dono-desbloquear').addEventListener('click',async function(){
  try{await apiDono('unlock',{code:document.getElementById('dono-codigo').value});document.getElementById('dono-codigo').value='';estadoDono();}
@@ -443,8 +441,12 @@ html[data-theme="dark"] .msg.ia .fontes a{color:#9fd8ff!important}
 html[data-theme="dark"] .msg-acoes button{color:#eef6ff!important;background:#1b334d!important;border-color:#486581!important}
 </style>
 
-<script id="v362-clerk-core3-codigo-email">
+<script id="v365-app-conta-codigo-email">
 (function(){'use strict';
+/* v365: conta da app só criar conta + código por e-mail (Clerk Core 3).
+   Sem aprovação do dono e sem código do dono: confirmado o código do
+   e-mail, a conversa abre logo. Site livre; instalar o site é conta
+   separada e-mail + palavra-passe sem código. Engrenagem do dono separada. */
 var OWNER='gw.sb.pt@gmail.com',clerk=null,pendente=null,ultimoEnvio=0;
 function futuroSignIn(){return clerk&&clerk.client&&clerk.client.signIn&&clerk.client.signIn.__internal_future;}
 function futuroSignUp(){return clerk&&clerk.client&&clerk.client.signUp&&clerk.client.signUp.__internal_future;}
@@ -452,56 +454,42 @@ function semErro(r){if(r&&r.error)throw r.error;return r;}
 function codigoErro(e){var x=e&&e.errors&&e.errors[0];return String((x&&x.code)||(e&&e.code)||'');}
 function el(id){return document.getElementById(id)} function estado(t){el('acesso-estado').textContent=t}
 function emailAtual(){var u=clerk&&clerk.user;if(!u)return'';var e=u.primaryEmailAddress||(u.emailAddresses&&u.emailAddresses[0]);return String((e&&e.emailAddress)||'').toLowerCase();}
-function emailVerificado(){var u=clerk&&clerk.user;var e=u&&(u.primaryEmailAddress||(u.emailAddresses&&u.emailAddresses[0]));return !!(e&&e.verification&&e.verification.status==='verified');}
 window.__iaGwToken=async function(){try{return clerk&&clerk.session?await clerk.session.getToken():null;}catch(e){return null;}};
-window.__iaGwSair=async function(){try{if(clerk)await clerk.signOut();}catch(e){} atualizar();};
+window.__iaGwSair=async function(){try{if(clerk)await clerk.signOut();}catch(e){} try{localStorage.removeItem('ia-gw-conta-app')}catch(_){} verificar();};
 function erroClerk(e,acao){
  var err=e&&e.errors&&e.errors[0],c=String((err&&err.code)||(e&&e.code)||(e&&e.message)||''),m=String((err&&(err.longMessage||err.message))||'');
  var mapa={
-  form_identifier_exists:'Este e-mail já tem conta Clerk. Toque outra vez em “Enviar código” para entrar, ou use o código já enviado.',
+  form_identifier_exists:'Este e-mail já tem conta. A enviar código para entrar.',
   form_identifier_not_found:'Ainda não há conta com este e-mail. Toque em “Enviar código” para criar.',
   form_code_incorrect:'Código incorreto. Verifique os 6 dígitos do e-mail mais recente.',
   verification_expired:'O código expirou. Toque em “Reenviar código”.',
-  form_password_pwned:'A Clerk recusou esta tentativa por segurança. Tente outra vez.',
   captcha_invalid:'A verificação de segurança falhou. Recarregue a página e tente outra vez.',
-  captcha_unavailable:'A verificação de segurança da Clerk não carregou. Verifique a internet e recarregue.',
-  clerk_sdk_incompativel:'A versão das contas Clerk (Core 3) não carregou os métodos de código por e-mail. Recarregue a página; se continuar, avise o dono.',
+  captcha_unavailable:'A verificação de segurança não carregou. Verifique a internet e recarregue.',
+  clerk_sdk_incompativel:'A versão das contas (Core 3) não carregou os métodos de código por e-mail. Recarregue a página; se continuar, avise o dono.',
   email_code_indisponivel:'O código por e-mail não está ativo nesta app Clerk. O dono deve ativar Email verification code no Clerk Dashboard.',
-  form_identifier_exists:'Este e-mail já tem conta Clerk. A enviar código para entrar.',
   too_many_requests:'Muitos pedidos de código. Aguarde alguns minutos e tente outra vez.',
   verification_failed:'Não foi possível confirmar o código. Peça um código novo.'
  };
  return mapa[c]||('Não foi possível '+acao+'. '+(m||c?'Clerk: '+(m||c)+'. ':'')+'Verifique o e-mail, a caixa de spam e tente outra vez.');
 }
-async function api(action,extra){
- var token=await window.__iaGwToken(); if(!token)throw new Error('sem_conta');
- var r=await fetch('/api/owner',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({action:action,clerkToken:token,idToken:token},extra||{}))});
- var d=await r.json().catch(function(){return{}});if(!r.ok)throw d;return d;
-}
 function mostrar(){
- var email=emailAtual(),dono=email===OWNER;
+ var email=emailAtual();
  if(window.__iaGwDefinirDono)window.__iaGwDefinirDono(email);
  el('acesso-sair').hidden=!email;
  el('acesso-enviar-codigo').hidden=!!email;
- el('acesso-pedir').hidden=!email||dono||!emailVerificado();
  el('clerk-codigo-bloco').hidden=!pendente||!!email;
 }
-async function verificar(){
+function verificar(){
  var email=emailAtual(); mostrar();
- if(!email){document.body.classList.remove('acesso-aprovado');estado('Visitante: escreva o e-mail e receba um código Clerk de 6 dígitos. A conversa abre só depois da aprovação do dono.');return;}
- if(email===OWNER){document.body.classList.add('acesso-aprovado');el('acesso-codigo-bloco').hidden=true;estado('Dono reconhecido via Clerk: acesso completo e engrenagem visível só para si.');return;}
- if(!emailVerificado()){document.body.classList.remove('acesso-aprovado');estado('Conta Clerk ativa, mas o e-mail ainda não aparece verificado. Entre outra vez com código de e-mail.');return;}
- try{
-  var d=await api('access-status'),e=d.acesso&&d.acesso.estado;
-  document.body.classList.toggle('acesso-aprovado',e==='aprovado');
-  el('acesso-codigo-bloco').hidden=e!=='codigo_emitido';
-  if(e==='aprovado')try{localStorage.setItem('ia-gw-acesso-aprovado','clerk:'+clerk.user.id)}catch(_){}
-  estado(e==='aprovado'?'Acesso aprovado pelo dono. Bem-vindo à IA GW.':e==='pendente'?'Pedido enviado. Aguarde a permissão de Suleimane Baldé; ele dar-lhe-á o código de aprovação se aprovar.':e==='codigo_emitido'?'O dono aprovou o pedido. Introduza abaixo o código de aprovação que ele lhe entregou.':e==='rejeitado'?'Pedido rejeitado pelo dono.':e==='revogado'?'Acesso revogado pelo dono.':'E-mail confirmado pela Clerk. Toque em “Pedir acesso ao dono”.');
- }catch(e){
-  var cache=false;try{cache=localStorage.getItem('ia-gw-acesso-aprovado')==='clerk:'+clerk.user.id}catch(_){}
-  document.body.classList.toggle('acesso-aprovado',cache&&!navigator.onLine);
-  estado(cache&&!navigator.onLine?'Offline: acesso aprovado guardado neste aparelho; reserva local ativa.':'Não foi possível verificar o acesso agora. Verifique a internet e recarregue.');
+ if(email){
+  document.body.classList.add('acesso-aprovado');
+  try{localStorage.setItem('ia-gw-conta-app','clerk:'+clerk.user.id)}catch(_){}
+  estado(email===OWNER?'Dono reconhecido: acesso completo e engrenagem visível só para si.':'Conta ativa. Bem-vindo à IA GW — sem aprovação do dono.');
+  return;
  }
+ var cache=false;try{cache=!!localStorage.getItem('ia-gw-conta-app')}catch(_){}
+ document.body.classList.toggle('acesso-aprovado',cache&&!navigator.onLine);
+ estado(cache&&!navigator.onLine?'Offline: conta guardada neste aparelho; reserva local ativa.':'Visitante: escreva o e-mail e receba o código de 6 dígitos. Sem aprovação do dono.');
  mostrar();
 }
 function validarEmail(){
@@ -510,10 +498,10 @@ function validarEmail(){
  return email;
 }
 async function enviarCodigo(reenviar){
- if(!clerk)return estado('As contas Clerk ainda não estão configuradas/carregadas. Avise o dono.');
+ if(!clerk)return estado('A conta ainda não está configurada/carregada. Avise o dono.');
  var email=pendente?pendente.email:validarEmail(); if(!email)return;
  var agora=Date.now(); if(reenviar&&agora-ultimoEnvio<30000)return estado('Aguarde 30 segundos antes de reenviar. Verifique também spam/promoções.');
- el('acesso-enviar-codigo').disabled=true; estado('A pedir à Clerk Core 3 o envio do código para '+email+'…');
+ el('acesso-enviar-codigo').disabled=true; estado('A enviar o código de 6 dígitos para '+email+'…');
  try{
   var signUp=futuroSignUp(),signIn=futuroSignIn();
   if(pendente&&pendente.tipo==='signup'){
@@ -521,8 +509,7 @@ async function enviarCodigo(reenviar){
   }else if(pendente&&pendente.tipo==='signin'){
    semErro(await signIn.emailCode.sendCode({emailAddress:email}));
   }else{
-   var nome=el('acesso-nome').value.trim(),partes=nome.split(/\s+/).filter(Boolean);
-   var criado=await signUp.create({emailAddress:email,firstName:partes[0]||undefined,lastName:partes.slice(1).join(' ')||undefined});
+   var criado=await signUp.create({emailAddress:email});
    if(criado&&criado.error){
     if(codigoErro(criado.error)!=='form_identifier_exists')throw criado.error;
     semErro(await signIn.emailCode.sendCode({emailAddress:email}));
@@ -533,7 +520,7 @@ async function enviarCodigo(reenviar){
    }
   }
   ultimoEnvio=Date.now(); mostrar(); el('clerk-codigo').focus();
-  estado('Código Clerk de 6 dígitos enviado para '+email+'. Abra o e-mail (verifique spam/promoções) e introduza o código aqui.');
+  estado('Código de 6 dígitos enviado para '+email+'. Abra o e-mail (verifique spam/promoções) e introduza o código aqui.');
  }catch(e){estado(erroClerk(e,'enviar o código'));}
  el('acesso-enviar-codigo').disabled=false; mostrar();
 }
@@ -541,19 +528,19 @@ async function confirmarCodigo(){
  var codigo=el('clerk-codigo').value.replace(/\D/g,'');
  if(codigo.length!==6)return estado('Introduza os 6 dígitos recebidos por e-mail.');
  if(!pendente)return estado('Peça primeiro o envio do código.');
- el('clerk-confirmar').disabled=true; estado('A confirmar o código Clerk…');
+ el('clerk-confirmar').disabled=true; estado('A confirmar o código…');
  try{
   var fluxo=pendente.tipo==='signup'?futuroSignUp():futuroSignIn();
   if(pendente.tipo==='signup')semErro(await fluxo.verifications.verifyEmailCode({code:codigo}));
   else semErro(await fluxo.emailCode.verifyCode({code:codigo}));
   if(fluxo.status==='complete'){
    semErro(await fluxo.finalize({navigate:async function(){}}));
-   pendente=null; el('clerk-codigo').value=''; await verificar();
+   pendente=null; el('clerk-codigo').value=''; verificar();
   }else if(fluxo.existingSession&&fluxo.existingSession.sessionId){
    await clerk.setActive({session:fluxo.existingSession.sessionId,navigate:async function(){}});
-   pendente=null; el('clerk-codigo').value=''; await verificar();
+   pendente=null; el('clerk-codigo').value=''; verificar();
   }else{
-   estado('A Clerk ainda pede outro passo ('+(fluxo.status||'desconhecido')+'). Complete os dados pedidos ou fale com o dono.');
+   estado('A conta ainda pede outro passo ('+(fluxo.status||'desconhecido')+'). Complete os dados pedidos ou fale com o dono.');
   }
  }catch(e){estado(erroClerk(e,'confirmar o código'));}
  el('clerk-confirmar').disabled=false; mostrar();
@@ -563,44 +550,32 @@ async function carregarClerk(){
  try{
   var r=await fetch('/api/owner',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'clerk-config'})});
   cfg=await r.json();
- }catch(e){estado('Não foi possível ler a configuração Clerk do servidor. Verifique a internet.');return;}
+ }catch(e){estado('Não foi possível ler a configuração da conta no servidor. Verifique a internet.');return;}
  if(!cfg.configurado||!cfg.publishableKey||!cfg.frontendApi){
   el('acesso-enviar-codigo').disabled=true;
-  estado('Clerk ainda não configurada pelo dono. Falta no Cloudflare: '+((cfg.emFalta||[]).join(', ')||'CLERK_PUBLISHABLE_KEY/CLERK_SECRET_KEY')+'. Siga CLERK-CONTAS-IA.md; sem valores no código nem no chat.');
+  estado('Conta ainda não configurada pelo dono. Falta no Cloudflare: '+((cfg.emFalta||[]).join(', ')||'CLERK_PUBLISHABLE_KEY/CLERK_SECRET_KEY')+'. Siga CLERK-CONTAS-IA.md; sem valores no código nem no chat.');
   return;
  }
  await new Promise(function(resolve,reject){
   var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
   s.dataset.clerkPublishableKey=cfg.publishableKey;
-  s.src=cfg.frontendApi+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js'; /* v362: Clerk Core 3 atual (clerk-js 6), métodos emailCode/verifications + finalize. */
+  s.src=cfg.frontendApi+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js'; /* v365: Clerk Core 3, código por e-mail + finalize, sem aprovação do dono. */
   s.onload=resolve;s.onerror=reject;document.head.appendChild(s);
  });
  clerk=window.Clerk;
  if(!clerk)throw new Error('clerk_sem_objeto');
  await clerk.load();
- var su=futuroSignUp(),si=futuroSignIn();if(!su||!si||typeof su.create!=='function'||!su.verifications||typeof su.verifications.sendEmailCode!=='function'||typeof su.verifications.verifyEmailCode!=='function'||!si.emailCode||typeof si.emailCode.sendCode!=='function'||typeof si.emailCode.verifyCode!=='function'||typeof su.finalize!=='function'||typeof si.finalize!=='function')throw new Error('clerk_sdk_incompativel');
+ var su=futuroSignUp(),si=futuroSignIn();
+ if(!su||!si||typeof su.create!=='function'||!su.verifications||typeof su.verifications.sendEmailCode!=='function'||typeof su.verifications.verifyEmailCode!=='function'||!si.emailCode||typeof si.emailCode.sendCode!=='function'||typeof si.emailCode.verifyCode!=='function'||typeof su.finalize!=='function'||typeof si.finalize!=='function')throw new Error('clerk_sdk_incompativel');
  if(clerk.addListener)clerk.addListener(function(){verificar();});
- await verificar();
+ verificar();
 }
 el('acesso-enviar-codigo').addEventListener('click',function(){enviarCodigo(false);});
 el('clerk-reenviar').addEventListener('click',function(){enviarCodigo(true);});
 el('clerk-confirmar').addEventListener('click',confirmarCodigo);
 el('clerk-codigo').addEventListener('keydown',function(e){if(e.key==='Enter')confirmarCodigo();});
-el('acesso-pedir').addEventListener('click',async function(){
- try{await api('access-request',{nome:el('acesso-nome').value.trim()});await verificar();}
- catch(e){estado('Não foi possível pedir acesso agora. Verifique a internet e tente outra vez.');}
-});
-el('acesso-confirmar').addEventListener('click',async function(){
- var codigo=el('acesso-codigo').value.trim();
- if(!codigo)return estado('Introduza o código de aprovação que Suleimane Baldé lhe entregou.');
- try{await api('access-redeem',{codigo:codigo});el('acesso-codigo').value='';await verificar();}
- catch(e){estado(e&&e.erro==='codigo_expirado'?'Código do dono expirado. Peça nova aprovação ao dono.':'Código do dono incorreto, já usado ou ainda não aprovado.');}
-});
 el('acesso-sair').addEventListener('click',function(){window.__iaGwSair();});
-async function apiDono(action,extra){return api(action,extra);}
-async function listar(){var box=el('pedidos-acesso');box.textContent='A carregar pedidos…';try{var d=await apiDono('access-list');box.innerHTML='';if(!d.pedidos.length){box.textContent='Sem pedidos de acesso.';return;}d.pedidos.forEach(function(p){var div=document.createElement('div');div.className='pedido-acesso';div.innerHTML='<strong></strong><br><span></span><br>';div.querySelector('strong').textContent=p.nome||'Sem nome';div.querySelector('span').textContent=p.email+' · '+(p.provider||'conta antiga')+' · '+p.estado;[['Aprovar e gerar código','access-approve'],['Rejeitar','access-reject'],['Revogar','access-revoke']].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];if(x[1]!=='access-approve')b.className='perigo';b.addEventListener('click',async function(){try{var r=await apiDono(x[1],{uid:p.uid});el('codigo-gerado').textContent=r.codigo?('Código para '+p.email+': '+r.codigo+' · válido até '+new Date(r.codigoExpiraEm).toLocaleString('pt-PT')+' · uso único. Entregue só a esta pessoa.'):'Decisão guardada.';listar();}catch(e){el('codigo-gerado').textContent='Desbloqueie a engrenagem primeiro.';}});div.appendChild(b);});box.appendChild(div);});}catch(e){box.textContent='Desbloqueie a engrenagem para ver pedidos.';}}
-el('acesso-listar').addEventListener('click',listar);
-carregarClerk().catch(function(e){estado(erroClerk(e,'carregar as contas Clerk'));});
+carregarClerk().catch(function(e){estado(erroClerk(e,'carregar a conta'));});
 })();
 </script>
 <style id="v362-contraste">.msg.ia{background:#fffdf7!important;color:#102a43!important}.msg.ia *{color:#102a43!important;text-shadow:none!important;opacity:1!important}.msg.ia .meta,.msg.ia .fontes{color:#243b53!important}.msg.ia .fontes a{color:#064f8a!important;background:transparent!important;border:0!important;box-shadow:none!important}html[data-theme="dark"] .msg.ia{background:#102a43!important;color:#eef6ff!important}html[data-theme="dark"] .msg.ia *{color:#eef6ff!important}html[data-theme="dark"] .msg.ia .fontes a{color:#9fd8ff!important}</style><style id="v362-menu-focado">.menu-explorar-item:focus,.menu-explorar-item:focus-visible,.gov-menu a:focus,.gov-menu a:focus-visible,nav a:focus,nav a:focus-visible,summary:focus,summary:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid #ffd91f!important;outline-offset:3px!important}.menu-explorar-item:focus,.menu-explorar-item:focus-visible,.gov-menu a:focus,.gov-menu a:focus-visible{background:#ffd91f!important;color:#06283f!important}.menu-explorar-item:focus *,.menu-explorar-item:focus-visible *,.gov-menu a:focus *,.gov-menu a:focus-visible *{color:#06283f!important;text-shadow:none!important;opacity:1!important}.msg.ia,.msg.ia p,.msg.ia li,.msg.ia span,.msg.ia div{opacity:1!important;text-shadow:none!important}</style>
@@ -699,5 +674,5 @@ if('speechSynthesis' in window&&speechSynthesis.addEventListener)speechSynthesis
 if('MutationObserver' in window){var pendente=false;new MutationObserver(function(muts){if(pendente)return;pendente=true;requestAnimationFrame(function(){pendente=false;muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){corrigirRespostas(n);adicionarBotoes(n);}});});corrigirMenuAtivo();});}).observe(document.documentElement,{childList:true,subtree:true});}
 })();
 </script>
-<div hidden data-v363="Contraste final resposta/menu ativo; altifalante frases TTS iOS; Clerk Core 3 preservado"></div></body>
+<div hidden data-v365="Site livre sem conta; app ia.html só criar conta + código por e-mail, sem aprovação/código do dono; instalar site conta separada e-mail + palavra-passe sem código; engrenagem do dono separada"></div></body>
 </html>

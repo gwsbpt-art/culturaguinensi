@@ -1,4 +1,4 @@
-// Centro de Cultura Guinensi — engrenagem privada do dono (v342: autonomia + aprendizagem + IA independente híbrida + capacidades completas por fases)
+// Centro de Cultura Guinensi — engrenagem privada do dono (v365: conta da app só criar conta + código por e-mail, sem aprovação/código do dono; engrenagem separada com código próprio; Firebase reserva)
 // O código de acesso nunca fica no código-fonte nem no navegador:
 // no servidor guarda-se apenas salt + hash PBKDF2 no Cloudflare KV (OWNER_KV).
 const OWNER_EMAIL = 'gw.sb.pt@gmail.com';
@@ -19,6 +19,7 @@ const DEFAULT_SETTINGS = {
   edicao: { site:true, conteudo:true, design:true, pdf:true, traducoes:true, ferramentasExternas:false },
   hibrida: { modo:'auto', ordem:['cloudflare','generico','local'], cloudflare:true, generico:false, enviarExcertosExternos:false, apenasGratuito:true, custoMaximoEUR:0, privacidade:'minima' },
   capacidadesCompletas: { memoriaAutorizada:false, documentosImagensAudio:false, tarefasLembretes:true, proatividade:false, voz:false, conectores:false, faseMaxima:0 },
+  propriedade: { ritmoCopia:'manual', verificarIntegridade:true, guardarCodigoFonte:true },
   permissoes: { publicar: 'dono', alojamento: 'dono', pagar: 'dono' },
   decisoes: []
 };
@@ -57,7 +58,88 @@ function validCode(code) {
 function decodeJwtPayload(token) {
   try { return JSON.parse(new TextDecoder().decode(fromB64url(String(token).split('.')[1] || ''))); } catch { return {}; }
 }
+
+// --- v365 Clerk Core 3 (código por e-mail): JWT de sessão verificado no servidor (JWKS + azp/exp/nbf) ---
+let clerkJwksCache = { url:'', exp:0, keys:[] };
+function clerkFrontendApi(env) {
+  const direct = String(env.CLERK_FRONTEND_API || '').trim().replace(/\/$/, '');
+  if (/^https:\/\/[a-z0-9.-]+$/i.test(direct)) return direct;
+  const pk = String(env.CLERK_PUBLISHABLE_KEY || '').trim();
+  const part = pk.split('_')[2] || '';
+  if (!part) return '';
+  try {
+    const host = new TextDecoder().decode(fromB64url(part)).replace(/\$$/, '');
+    return /^[a-z0-9.-]+$/i.test(host) ? 'https://' + host : '';
+  } catch { return ''; }
+}
+function clerkConfigured(env) { return !!(env.CLERK_PUBLISHABLE_KEY && env.CLERK_SECRET_KEY && clerkFrontendApi(env)); }
+function looksClerkToken(token) {
+  const c = decodeJwtPayload(token);
+  return String(c.sub || '').startsWith('user_') || /clerk/i.test(String(c.iss || ''));
+}
+async function clerkJwks(env) {
+  const url = clerkFrontendApi(env) + '/.well-known/jwks.json';
+  if (clerkJwksCache.url === url && clerkJwksCache.exp > Date.now() && clerkJwksCache.keys.length) return clerkJwksCache.keys;
+  const r = await fetch(url, { headers:{ accept:'application/json' } });
+  if (!r.ok) throw new Error('clerk_jwks');
+  const d = await r.json().catch(() => ({}));
+  const keys = Array.isArray(d.keys) ? d.keys : [];
+  if (!keys.length) throw new Error('clerk_jwks_vazio');
+  clerkJwksCache = { url, exp: Date.now() + 60 * 60 * 1000, keys };
+  return keys;
+}
+async function verifyClerk(env, token) {
+  if (!clerkConfigured(env)) return { error:'clerk_nao_configurado', status:503 };
+  if (!token || typeof token !== 'string') return { error:'autenticacao_necessaria', status:401 };
+  const parts = token.split('.');
+  if (parts.length !== 3) return { error:'autenticacao_invalida', status:401 };
+  let header, claims;
+  try {
+    header = JSON.parse(new TextDecoder().decode(fromB64url(parts[0])));
+    claims = JSON.parse(new TextDecoder().decode(fromB64url(parts[1])));
+  } catch { return { error:'autenticacao_invalida', status:401 }; }
+  const now = Math.floor(Date.now() / 1000), skew = 60;
+  const frontend = clerkFrontendApi(env);
+  if (header.alg !== 'RS256' || claims.iss !== frontend || !claims.sub || !claims.sid) return { error:'autenticacao_invalida', status:401 };
+  if (!claims.exp || claims.exp < now - skew || (claims.nbf && claims.nbf > now + skew)) return { error:'autenticacao_expirada', status:401 };
+  const allowed = String(env.CLERK_AUTHORIZED_PARTIES || 'https://culturaguinensi.pages.dev,https://gwsbpt-art.github.io')
+    .split(',').map(s => s.trim()).filter(Boolean);
+  if (!claims.azp || !allowed.includes(claims.azp)) return { error:'origem_token_nao_autorizada', status:401 };
+  let keys;
+  try { keys = await clerkJwks(env); } catch { return { error:'clerk_indisponivel', status:503 }; }
+  const jwk = keys.find(k => !header.kid || k.kid === header.kid);
+  if (!jwk) return { error:'autenticacao_invalida', status:401 };
+  let valid = false;
+  try {
+    const key = await crypto.subtle.importKey('jwk', jwk, { name:'RSASSA-PKCS1-v1_5', hash:'SHA-256' }, false, ['verify']);
+    valid = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, fromB64url(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
+  } catch { valid = false; }
+  if (!valid) return { error:'autenticacao_invalida', status:401 };
+  // E-mail/nome vêm da Backend API com a secret key (nunca do frontend).
+  const r = await fetch('https://api.clerk.com/v1/users/' + encodeURIComponent(claims.sub), {
+    headers:{ authorization:'Bearer ' + env.CLERK_SECRET_KEY, accept:'application/json' }
+  });
+  if (!r.ok) return { error:'clerk_utilizador_indisponivel', status:503 };
+  const user = await r.json().catch(() => ({}));
+  const emails = Array.isArray(user.email_addresses) ? user.email_addresses : [];
+  const primary = emails.find(e => e.id === user.primary_email_address_id) || emails[0] || {};
+  const email = String(primary.email_address || '').toLowerCase();
+  if (!email || user.banned || user.locked) return { error:'autenticacao_invalida', status:401 };
+  return {
+    provider:'clerk', uid:'clerk:' + claims.sub, clerkUserId:claims.sub, email,
+    nome:[user.first_name, user.last_name].filter(Boolean).join(' '),
+    emailVerified: primary.verification?.status === 'verified',
+    authTime: Number(claims.iat || 0) * 1000, claims, user
+  };
+}
+
 async function verifyOwner(env, idToken) {
+  if (looksClerkToken(idToken)) {
+    const c = await verifyClerk(env, idToken);
+    if (c.error) return c;
+    if (c.email !== OWNER_EMAIL) return { error: 'apenas_dono', status: 403 };
+    return c;
+  }
   if (!env.FIREBASE_WEB_API_KEY) return { error: 'firebase_nao_configurado', status: 503 };
   if (!idToken || typeof idToken !== 'string') return { error: 'autenticacao_necessaria', status: 401 };
   const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=' + encodeURIComponent(env.FIREBASE_WEB_API_KEY), {
@@ -68,7 +150,7 @@ async function verifyOwner(env, idToken) {
   const user = data.users && data.users[0];
   const claims = decodeJwtPayload(idToken);
   if (!user || String(user.email || '').toLowerCase() !== OWNER_EMAIL || user.disabled) return { error: 'apenas_dono', status: 403 };
-  return { user, claims, emailVerified: user.emailVerified === true || claims.email_verified === true, authTime: Number(claims.auth_time || 0) * 1000 };
+  return { provider:'firebase-reserva', user, claims, emailVerified: user.emailVerified === true || claims.email_verified === true, authTime: Number(claims.auth_time || 0) * 1000 };
 }
 function cookieValue(request, name) {
   const raw = request.headers.get('cookie') || '';
@@ -163,8 +245,21 @@ function cleanSettings(input, previous) {
         privacidade: ['minima','equilibrada'].includes(h.privacidade) ? h.privacidade : 'minima'
       };
     })(),
-    capacidadesCompletas: { memoriaAutorizada:false, documentosImagensAudio:false, tarefasLembretes:true, proatividade:false, voz:false, conectores:false, faseMaxima:0 },
-  permissoes: { publicar: 'dono', alojamento: 'dono', pagar: 'dono' },
+    capacidadesCompletas: {
+      memoriaAutorizada: base.capacidadesCompletas?.memoriaAutorizada === true,
+      documentosImagensAudio: base.capacidadesCompletas?.documentosImagensAudio === true,
+      tarefasLembretes: base.capacidadesCompletas?.tarefasLembretes !== false,
+      proatividade: base.capacidadesCompletas?.proatividade === true,
+      voz: base.capacidadesCompletas?.voz === true,
+      conectores: base.capacidadesCompletas?.conectores === true,
+      faseMaxima: Math.max(0, Math.min(4, Number.isFinite(Number(base.capacidadesCompletas?.faseMaxima)) ? Math.trunc(Number(base.capacidadesCompletas.faseMaxima)) : 0))
+    },
+    propriedade: {
+      ritmoCopia: ['manual','semanal','mensal'].includes(base.propriedade?.ritmoCopia) ? base.propriedade.ritmoCopia : 'manual',
+      verificarIntegridade: base.propriedade?.verificarIntegridade !== false,
+      guardarCodigoFonte: base.propriedade?.guardarCodigoFonte !== false
+    },
+    permissoes: { publicar: 'dono', alojamento: 'dono', pagar: 'dono' },
     decisoes: Array.isArray(base.decisoes) ? base.decisoes.slice(-50) : []
   };
 }
@@ -191,20 +286,81 @@ async function revokeSessions(env) {
     cursor = page.list_complete ? null : page.cursor;
   } while (cursor);
 }
+
+function cleanEdits(input) {
+  if (!Array.isArray(input)) return [];
+  return input.slice(-100).map((e, i) => ({
+    id: String(e?.id || ('EDT-RESTAURADA-' + (i + 1))).slice(0, 80),
+    at: String(e?.at || new Date().toISOString()).slice(0, 40),
+    pedido: String(e?.pedido || '').slice(0, 2000),
+    interpretacao: String(e?.interpretacao || '').slice(0, 1000),
+    area: String(e?.area || 'site').slice(0, 80),
+    diferencas: String(e?.diferencas || '').slice(0, 4000),
+    estado: String(e?.estado || 'proposta — aguarda aprovação do dono').slice(0, 240),
+    ...(e?.decidedAt ? { decidedAt: String(e.decidedAt).slice(0, 40) } : {})
+  })).filter(e => e.pedido.length >= 8);
+}
+function ownershipStatus(env) {
+  return {
+    dono: 'Suleimane Baldé', versao: 'v360',
+    bindings: { AI: !!env.AI, OWNER_KV: !!env.OWNER_KV, CLERK_PUBLISHABLE_KEY: !!env.CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY: !!env.CLERK_SECRET_KEY, CLERK_FRONTEND_API: !!clerkFrontendApi(env), FIREBASE_WEB_API_KEY_reserva: !!env.FIREBASE_WEB_API_KEY, recuperacaoEmail: !!(env.RESEND_API_KEY && env.OWNER_EMAIL_FROM) },
+    documentos: ['PROPRIEDADE-E-CONTROLO-IA.md','LICENCAS-TERCEIROS.md','COPIA-RESTAURO-MIGRACAO-IA.md','assets/ia-propriedade.json'],
+    nuncaExportar: ['código da engrenagem/hash','sessões','tokens de recuperação','chaves/segredos','dados pessoais de visitantes']
+  };
+}
+
+const ACCESS_CODE_MS = 7 * 24 * 60 * 60 * 1000;
+async function verifyUser(env, idToken) {
+  if (looksClerkToken(idToken)) return verifyClerk(env, idToken);
+  // Reserva: contas antigas Firebase do site continuam a ser aceites no servidor.
+  if (!env.FIREBASE_WEB_API_KEY) return { error: clerkConfigured(env) ? 'autenticacao_invalida' : 'clerk_nao_configurado', status: clerkConfigured(env) ? 401 : 503 };
+  if (!idToken || typeof idToken !== 'string') return { error: 'autenticacao_necessaria', status: 401 };
+  const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=' + encodeURIComponent(env.FIREBASE_WEB_API_KEY), {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken})});
+  if (!r.ok) return { error: 'autenticacao_invalida', status: 401 };
+  const data = await r.json().catch(() => ({})); const user = data.users && data.users[0];
+  if (!user || !user.localId || user.disabled) return { error: 'autenticacao_invalida', status: 401 };
+  return { provider:'firebase-reserva', user, uid:String(user.localId), email:String(user.email||'').toLowerCase(), nome:String(user.displayName||''), emailVerified:user.emailVerified===true };
+}
+function accessKey(uid){return 'access:user:'+uid;}
+async function getAccess(env,uid){const raw=await env.OWNER_KV.get(accessKey(uid));return raw?JSON.parse(raw):null;}
+async function saveAccess(env,rec){rec.updatedAt=new Date().toISOString();await env.OWNER_KV.put(accessKey(rec.uid),JSON.stringify(rec));return rec;}
+function publicAccess(rec,auth){
+ if(auth.email===OWNER_EMAIL)return {estado:'aprovado',dono:true};
+ if(!rec)return {estado:'sem_pedido'};
+ return {estado:rec.estado||'pendente',pedidoEm:rec.requestedAt||null,aprovadoEm:rec.approvedAt||null,codigoExpiraEm:rec.codeExpiresAt||null};
+}
+function accessCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const b=crypto.getRandomValues(new Uint8Array(8));return [...b].map(x=>a[x%a.length]).join('');}
+async function listAccess(env){let cursor,out=[];do{const page=await env.OWNER_KV.list({prefix:'access:user:',cursor});for(const k of page.keys){const raw=await env.OWNER_KV.get(k.name);if(raw){const r=JSON.parse(raw);out.push({uid:r.uid,provider:r.provider||'firebase-reserva',nome:r.nome||'',email:r.email||'',estado:r.estado,requestedAt:r.requestedAt||null,approvedAt:r.approvedAt||null,codeExpiresAt:r.codeExpiresAt||null,updatedAt:r.updatedAt||null});}}cursor=page.list_complete?null:page.cursor;}while(cursor);return out.sort((a,b)=>String(b.requestedAt||'').localeCompare(String(a.requestedAt||'')));}
 export async function onRequestPost(context) {
   const { request, env } = context;
   let body = {};
   try { body = await request.json(); } catch { return json({ erro: 'json_invalido' }, 400); }
   const action = String(body.action || '');
+  if (action === 'clerk-config') {
+    return json({ ok:true, versao:'v365', configurado:clerkConfigured(env),
+      publishableKey: env.CLERK_PUBLISHABLE_KEY || null,
+      frontendApi: clerkFrontendApi(env) || null,
+      emFalta: [!env.CLERK_PUBLISHABLE_KEY && 'CLERK_PUBLISHABLE_KEY', !env.CLERK_SECRET_KEY && 'CLERK_SECRET_KEY'].filter(Boolean),
+      firebaseReserva: !!env.FIREBASE_WEB_API_KEY });
+  }
   if (!env.OWNER_KV) return json({ erro: 'servidor_nao_configurado', detalhe: 'Falta binding OWNER_KV no Cloudflare Pages.' }, 503);
 
   if (action === 'public-settings') {
     const s = await getSettings(env);
-    const { decisoes, hibrida, capacidadesCompletas, ...publico } = s; // fornecedores/custos só na engrenagem do dono
+    const { decisoes, hibrida, capacidadesCompletas, propriedade, ...publico } = s; // fornecedores/custos/propriedade só na engrenagem do dono
     return json({ settings: publico });
   }
 
-  const auth = await verifyOwner(env, body.idToken);
+
+  if (['access-status','access-request','access-redeem'].includes(action)) {
+    // v365: compatibilidade — conta válida entra logo. Sem pedido,
+    // sem aprovação do dono e sem código do dono.
+    const userAuth = await verifyUser(env, body.clerkToken || body.idToken);
+    if (userAuth.error) return json({ erro: userAuth.error }, userAuth.status);
+    return json({ ok:true, acesso:{ estado:'aprovado', semCodigo:true } });
+  }
+
+  const auth = await verifyOwner(env, body.clerkToken || body.idToken);
   if (auth.error) return json({ erro: auth.error }, auth.status);
   const codeRaw = await env.OWNER_KV.get('owner:code');
   const configured = !!codeRaw;
@@ -282,6 +438,34 @@ export async function onRequestPost(context) {
     const settings = await saveSettings(env, body.settings, body.decision || 'Definições de autonomia guardadas pelo dono');
     return json({ ok: true, settings, sessionExpires: session.expires });
   }
+  if (action === 'ownership-status') {
+    return json({ ok: true, propriedade: ownershipStatus(env), sessionExpires: session.expires });
+  }
+  if (action === 'backup-export') {
+    const rawEdits = await env.OWNER_KV.get('owner:edits');
+    const backup = {
+      schema: 'centro-cultura-guinensi/ia-copia-dono/v1', versao: 'v360',
+      exportadoEm: new Date().toISOString(), dono: 'Suleimane Baldé',
+      definicoes: await getSettings(env), propostasEdicao: cleanEdits(rawEdits ? JSON.parse(rawEdits) : []),
+      codigoFonte: 'Guardar também o ZIP da versão e/ou o repositório GitHub do dono; esta cópia não contém código-fonte.',
+      nucleo: ['assets/ia-nucleo.json','assets/ia-index.json','assets/ia-capacidades.json','assets/ia-propriedade.json'],
+      documentos: ownershipStatus(env).documentos,
+      nota: 'Sem código da engrenagem, hash/salt, sessões, tokens, chaves, segredos nem dados pessoais de visitantes. Numa migração, recriar bindings/secrets e código novo.'
+    };
+    await saveSettings(env, await getSettings(env), 'Cópia completa exportada pelo dono (sem segredos)');
+    return json({ ok: true, backup, sessionExpires: session.expires });
+  }
+  if (action === 'backup-restore') {
+    const backup = body.backup;
+    if (!backup || backup.schema !== 'centro-cultura-guinensi/ia-copia-dono/v1' || backup.dono !== 'Suleimane Baldé') {
+      return json({ erro: 'copia_invalida', detalhe: 'Use uma cópia completa exportada da engrenagem do dono.' }, 400);
+    }
+    if (body.confirmacao !== 'RESTAURAR') return json({ erro: 'confirmacao_necessaria', detalhe: 'Confirme o restauro na engrenagem.' }, 400);
+    const settings = await saveSettings(env, backup.definicoes || {}, 'Cópia completa restaurada pelo dono (validada; nada publicado)');
+    const edits = cleanEdits(backup.propostasEdicao || backup.edits || []);
+    await env.OWNER_KV.put('owner:edits', JSON.stringify(edits));
+    return json({ ok: true, settings, propostasEdicao: edits.length, sessionExpires: session.expires });
+  }
   if (action === 'edit-list') {
     const raw = await env.OWNER_KV.get('owner:edits');
     return json({ edits: raw ? JSON.parse(raw) : [], sessionExpires: session.expires });
@@ -319,6 +503,8 @@ export async function onRequestPost(context) {
     await saveSettings(env, await getSettings(env), 'Edição ' + edit.id + ': ' + decisao + ' pelo dono');
     return json({ ok: true, edit, sessionExpires: session.expires });
   }
+
+  // v365: sem pedidos/aprovações de acesso — conta + código por e-mail basta.
   if (action === 'lock') {
     await env.OWNER_KV.delete('owner:session:' + session.hash);
     return json({ ok: true }, 200, { 'set-cookie': sessionCookie('', 0) });
