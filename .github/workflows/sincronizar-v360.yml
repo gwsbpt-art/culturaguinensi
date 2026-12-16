@@ -1,8 +1,5 @@
 name: Sincronizar v360 videos divertidos vozes
 on:
-  push:
-    branches: [main]
-    paths: ['v360-videos-divertidos-vozes.zip']
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,12 +10,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Descompactar v360
+      - name: Espelhar v360 do Cloudflare
         run: |
           set -e
-          mkdir -p /tmp/site
-          unzip -q v360-videos-divertidos-vozes.zip -d /tmp/site
-          rsync -a --delete --exclude='.github/' --exclude='74db2b136373da1a4d2fdf632128bb05.txt' --exclude='CNAME' /tmp/site/ ./
+          BASE=https://culturaguinensi.pages.dev
+          curl -fsSL $BASE/sw.js?v=360 -o sw.js
+          grep -oE "'\./[^']+'" sw.js | tr -d "'" | sed 's|^\./||' | sort -u > /tmp/list.txt
+          echo index.html >> /tmp/list.txt
+          echo ia.html >> /tmp/list.txt
+          sort -u /tmp/list.txt -o /tmp/list.txt
+          while read f; do [ -z "$f" ] && continue; mkdir -p "$(dirname "$f")"; curl -fsSL "$BASE/$f?v=360" -o "$f" || echo "falhou $f"; done < /tmp/list.txt
+          grep -rhoE 'assets/[A-Za-z0-9_./-]+' index.html ia.html | sort -u > /tmp/assets.txt || true
+          while read f; do mkdir -p "$(dirname "$f")"; curl -fsSL "$BASE/$f?v=360" -o "$f" || echo "falhou $f"; done < /tmp/assets.txt
           rm -f ./*.zip
       - name: Registar
         run: |
