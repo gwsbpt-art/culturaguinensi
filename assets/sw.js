@@ -5,7 +5,7 @@
    a partir de assets/sw.js. */
 'use strict';
 
-var CACHE = 'centro-cultura-guinensi-v314-unidade-diversidade-arn-20261216';
+var CACHE = 'centro-cultura-guinensi-v328-ia-centro-desafios-pdf-20261216';
 
 /* Raiz da app: se este ficheiro estiver em assets/, a raiz é um nível acima. */
 var SCOPE = self.registration.scope;
