@@ -1,0 +1,46 @@
+name: Sincronizar v363 do Cloudflare
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sincronizar-v363.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Baixar v363 do Cloudflare Pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://culturaguinensi.pages.dev"
+          baixar(){
+            local caminho="$1"
+            mkdir -p "$(dirname "$caminho")"
+            curl -fsSL --retry 4 --retry-delay 2 "$BASE/$caminho?sync=v363" -o "$caminho.tmp"
+            test -s "$caminho.tmp"
+            mv "$caminho.tmp" "$caminho"
+          }
+          for f in index.html ia.html _worker.js _routes.json wrangler.toml sw.js robots.txt sitemap.xml llms.txt INSTRUCOES-DEPLOY-IA.md 74db2b136373da1a4d2fdf632128bb05.txt; do baixar "$f"; done
+          mkdir -p functions/api worker
+          find assets -type f | sort > /tmp/assets-v363.txt
+          while IFS= read -r f; do baixar "$f"; done < /tmp/assets-v363.txt
+          baixar "assets/downloads/site-completo.pdf"
+          grep -q "v363" index.html
+          grep -q "v363" sw.js
+      - name: Commit e push
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Sem alterações"; exit 0; fi
+          git commit -m "Sincronizar v363 contraste final som frases do Cloudflare"
+          git push
