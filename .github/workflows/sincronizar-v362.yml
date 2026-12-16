@@ -1,0 +1,62 @@
+name: Sincronizar v362 do Cloudflare
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v362.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar v362 publicada no Cloudflare
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://culturaguinensi.pages.dev"
+          mkdir -p assets/downloads assets/css assets/js assets/fonts assets/vozes functions/api worker
+          curl -fL "$base/index.html" -o index.html
+          curl -fL "$base/ia.html" -o ia.html
+          curl -fL "$base/sw.js" -o sw.js
+          curl -fL "$base/_worker.js" -o _worker.js
+          curl -fL "$base/_routes.json" -o _routes.json
+          curl -fL "$base/wrangler.toml" -o wrangler.toml
+          curl -fL "$base/robots.txt" -o robots.txt
+          curl -fL "$base/sitemap.xml" -o sitemap.xml
+          curl -fL "$base/llms.txt" -o llms.txt
+          curl -fL "$base/INSTRUCOES-DEPLOY-IA.md" -o INSTRUCOES-DEPLOY-IA.md
+          curl -fL "$base/assets/css/site.css" -o assets/css/site.css
+          curl -fL "$base/assets/js/site.js" -o assets/js/site.js
+          curl -fL "$base/assets/js/ia-gw.js" -o assets/js/ia-gw.js
+          curl -fL "$base/assets/js/clerk-auth.js" -o assets/js/clerk-auth.js
+          curl -fL "$base/assets/downloads/site-completo.pdf?v=20261216v362" -o assets/downloads/site-completo.pdf
+          curl -fL "$base/assets/downloads/menu-01-guia.pdf" -o assets/downloads/menu-01-guia.pdf
+          curl -fL "$base/assets/downloads/menu-02-natureza.pdf" -o assets/downloads/menu-02-natureza.pdf
+          curl -fL "$base/assets/downloads/menu-03-lingua.pdf" -o assets/downloads/menu-03-lingua.pdf
+          curl -fL "$base/assets/downloads/menu-04-literatura.pdf" -o assets/downloads/menu-04-literatura.pdf
+          curl -fL "$base/assets/downloads/menu-05-cultura.pdf" -o assets/downloads/menu-05-cultura.pdf
+          curl -fL "$base/assets/downloads/menu-06-geografia.pdf" -o assets/downloads/menu-06-geografia.pdf
+          curl -fL "$base/assets/downloads/menu-07-estado.pdf" -o assets/downloads/menu-07-estado.pdf
+          curl -fL "$base/assets/downloads/menu-08-aprender.pdf" -o assets/downloads/menu-08-aprender.pdf
+          curl -fL "$base/assets/downloads/menu-09-manual-cidadao.pdf" -o assets/downloads/menu-09-manual-cidadao.pdf
+          curl -fL "$base/assets/downloads/menu-10-quiz.pdf" -o assets/downloads/menu-10-quiz.pdf
+          curl -fL "$base/assets/downloads/menu-11-ia.pdf" -o assets/downloads/menu-11-ia.pdf
+          curl -fL "$base/assets/downloads/menu-12-fontes.pdf" -o assets/downloads/menu-12-fontes.pdf
+          for f in assets/*.webp assets/*.png assets/*.svg assets/*.ico assets/*.json; do [ -e "$f" ] || continue; curl -fL "$base/$f" -o "$f"; done
+          for f in assets/fonts/* assets/vozes/*; do [ -e "$f" ] || continue; curl -fL "$base/$f" -o "$f"; done
+          grep -q "v362" index.html
+          grep -q "v362" sw.js
+          test -s assets/downloads/site-completo.pdf
+      - name: Guardar no GitHub
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "Sem alterações" && exit 0
+          git commit -m "Sincronizar v362 clerk core3 contraste som do Cloudflare"
+          git push
