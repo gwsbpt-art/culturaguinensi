@@ -1,0 +1,37 @@
+name: Sincronizar v365 do Cloudflare
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sincronizar-v365.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarregar v365 publicada no Cloudflare
+        run: |
+          set -euo pipefail
+          BASE="https://culturaguinensi.pages.dev"
+          FILES="index.html ia.html _worker.js _routes.json sw.js wrangler.toml INSTRUCOES-DEPLOY-IA.md functions/api/ask.js functions/api/noticias.js functions/api/owner.js functions/api/clerk-config.js functions/api/account.js functions/api/site-account.js worker/README.md worker/owner-api.js assets/centro-cultura-guinensi-completo.pdf assets/ia-capacidades.json assets/ia-nucleo.json assets/ia-indice-evidencia.json assets/favicon-ia.svg assets/favicon-ia.png assets/ia-gw-192.png assets/ia-gw-512.png assets/manifest-ia.webmanifest assets/manifest.webmanifest assets/qr-ia.png assets/logo-centro.png assets/centro-cultura-guinensi-192.png assets/centro-cultura-guinensi-512.png assets/hero-animado.mp4 assets/hero-animado.webm assets/hero-bissau.webp assets/hero-orango.webp assets/hipopotamo-orango.webp assets/cenas/cena-natureza.mp4 assets/cenas/cena-lingua.mp4 assets/cenas/cena-cultura.mp4 assets/cenas/cena-estado.mp4 assets/cenas/cena-aprender.mp4 assets/cenas/cena-ia.mp4"
+          for f in $FILES; do
+            mkdir -p "$(dirname "$f")"
+            curl -fsSL "$BASE/$f" -o "$f.tmp"
+            test -s "$f.tmp"
+            mv "$f.tmp" "$f"
+          done
+          grep -q "v365" index.html
+          grep -q "v365" sw.js
+          grep -q "ia.html" assets/manifest-ia.webmanifest
+      - name: Guardar no GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Sincronizar v365 publicada no Cloudflare"
+          git push
