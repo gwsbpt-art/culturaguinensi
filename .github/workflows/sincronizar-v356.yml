@@ -1,0 +1,43 @@
+name: Sincronizar v356 som cenas animadas
+on:
+  push:
+    paths:
+      - v356-som-cenas-animadas.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Descompactar e sincronizar v356
+        shell: bash
+        run: |
+          set -xeuo pipefail
+          test -f v356-som-cenas-animadas.zip
+          mkdir -p /tmp/v356
+          unzip -q v356-som-cenas-animadas.zip -d /tmp/v356
+          SRC=/tmp/v356
+          if [ ! -f "$SRC/index.html" ]; then
+            INNER=$(find /tmp/v356 -maxdepth 2 -name index.html -printf '%h\n' | head -1)
+            test -n "$INNER"
+            SRC="$INNER"
+          fi
+          test -f "$SRC/index.html"
+          rsync -a --delete --exclude '.github/' --exclude '*.zip' --exclude '74db2b136373da1a4d2fdf632128bb05.txt' --exclude 'CNAME' "$SRC/" ./
+          rm -f ./*.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B main
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para sincronizar."
+            exit 0
+          fi
+          git commit -m "Sincronizar v356 som cenas animadas com o Cloudflare"
+          git push origin main
