@@ -89,6 +89,19 @@
   "short_name": "Cultura Guinensi",
   "shortcuts": [
     {
+      "description": "Perguntar à IA do Centro, com fontes",
+      "icons": [
+        {
+          "src": "icon-ia-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ],
+      "name": "Perguntar à IA",
+      "short_name": "IA GW",
+      "url": "../ia.html"
+    },
+    {
       "description": "Gramática, dicionário e ortografia do guinensi",
       "icons": [
         {

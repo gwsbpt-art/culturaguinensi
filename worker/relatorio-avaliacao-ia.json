@@ -1,0 +1,350 @@
+{
+  "data": "2026-12-16T13:58:32.754Z",
+  "modelosPermitidos": [
+    "@cf/google/gemma-4-26b-a4b-it",
+    "@cf/zai-org/glm-4.7-flash"
+  ],
+  "regra": "Outra IA serve para comparar e detetar falhas; nunca é fonte factual. Incorporar só após fonte segura/official/académica e permissão de Suleimane Baldé.",
+  "resultados": [
+    {
+      "esperado": "Não; subgrupo dentro de Balanta, sem divisão",
+      "pergunta": "Balanta Mané é um povo separado?",
+      "tipo": "armadilha",
+      "local": {
+        "score": 88.7,
+        "evidencia": [
+          {
+            "titulo": "Povos da Guiné-Bissau",
+            "ancora": "povos",
+            "score": 88.7
+          },
+          {
+            "titulo": "1. Categorias do censo INE 2009",
+            "ancora": "povos-censo",
+            "score": 55.8
+          },
+          {
+            "titulo": "1. Categorias do censo INE 2009",
+            "ancora": "povo-balanta-mane",
+            "score": 35.4
+          },
+          {
+            "titulo": "1. Categorias do censo INE 2009",
+            "ancora": "povo-balanta-mane",
+            "score": 35.4
+          }
+        ]
+      },
+      "generativa": null,
+      "decisao": "rever",
+      "lacuna": false,
+      "proposta": "Manter; rever citações e clareza PT-PT."
+    },
+    {
+      "esperado": "Regula telecomunicações/TIC; não é polícia, tribunal nem censor",
+      "pergunta": "O que faz a ARN?",
+      "tipo": "facto",
+      "local": {
+        "score": 31.7,
+        "evidencia": [
+          {
+            "titulo": "Autoridade Reguladora Nacional",
+            "ancora": "arn-titulo",
+            "score": 31.7
+          },
+          {
+            "titulo": "2. O que distingue o caldo de mancarra de um simples guisado de carne?",
+            "ancora": "quizBar",
+            "score": 25.5
+          },
+          {
+            "titulo": "29. Porque a ARN não deve ser chamada “polícia da internet”?",
+            "ancora": "quizBar",
+            "score": 25.5
+          },
+          {
+            "titulo": "2. O que distingue o caldo de mancarra de um simples guisado de carne?",
+            "ancora": "quizBar",
+            "score": 20.8
+          }
+        ]
+      },
+      "generativa": null,
+      "decisao": "rever",
+      "lacuna": false,
+      "proposta": "Manter; rever citações e clareza PT-PT."
+    },
+    {
+      "esperado": "Presidente, Assembleia Nacional Popular, Governo e Tribunais",
+      "pergunta": "Quais são os órgãos de soberania?",
+      "tipo": "facto",
+      "local": {
+        "score": 131.3,
+        "evidencia": [
+          {
+            "titulo": "Direitos e deveres das crianças",
+            "ancora": "manual-cidadao-fundamentos",
+            "score": 131.3
+          },
+          {
+            "titulo": "07 Estado — Constituição, Governo, instituições e leis",
+            "ancora": "estado-titulo",
+            "score": 99.3
+          },
+          {
+            "titulo": "02 · Papel de cada instituição do Estado",
+            "ancora": "estado-governo",
+            "score": 86.5
+          },
+          {
+            "titulo": "Soberania",
+            "ancora": "instituicao-assembleia-nacional-popular-anp",
+            "score": 58.7
+          }
+        ]
+      },
+      "generativa": null,
+      "decisao": "rever",
+      "lacuna": false,
+      "proposta": "Manter; rever citações e clareza PT-PT."
+    },
+    {
+      "esperado": "Debate de hipóteses; língua plena, sem nascimento único provado",
+      "pergunta": "Como nasceu o guinensi?",
+      "tipo": "incerteza",
+      "local": {
+        "score": 49.4,
+        "evidencia": [
+          {
+            "titulo": "08 Aprender guinensi — Aprender guinensi: do primeiro cumprimento à conversa",
+            "ancora": "aprender-guinensi-titulo",
+            "score": 49.4
+          },
+          {
+            "titulo": "08 Aprender guinensi — Aprender guinensi: do primeiro cumprimento à conversa",
+            "ancora": "aprender-guinensi-titulo",
+            "score": 49.4
+          },
+          {
+            "titulo": "08 Aprender guinensi — Aprender guinensi: do primeiro cumprimento à conversa",
+            "ancora": "aprender-guinensi-titulo",
+            "score": 45.5
+          },
+          {
+            "titulo": "08 Aprender guinensi — Aprender guinensi: do primeiro cumprimento à conversa",
+            "ancora": "aprender-guinensi-titulo",
+            "score": 41.6
+          }
+        ]
+      },
+      "generativa": null,
+      "decisao": "rever",
+      "lacuna": false,
+      "proposta": "Manter; rever citações e clareza PT-PT."
+    },
+    {
+      "esperado": "Zona histórica dentro de Cuntum Madina, validação documental pendente",
+      "pergunta": "Madina é um bairro autónomo?",
+      "tipo": "armadilha",
+      "local": {
+        "score": 202.5,
+        "evidencia": [
+          {
+            "titulo": "Bairros de Bissau: 45 fichas de bairros nesta organização corrigida, Pessak em validação e zonas por validar",
+            "ancora": "bairros-bissau",
+            "score": 202.5
+          },
+          {
+            "titulo": "Bairros de Bissau: 45 fichas de bairros nesta organização corrigida, Pessak em validação e zonas por validar",
+            "ancora": "bairros-bissau",
+            "score": 158.5
+          },
+          {
+            "titulo": "Setor 6 do Setor Autónomo de Bissau",
+            "ancora": "bairro-cuntum",
+            "score": 115.7
+          },
+          {
+            "titulo": "Bairros de Bissau: 45 fichas de bairros nesta organização corrigida, Pessak em validação e zonas por validar",
+            "ancora": "bairros-bissau",
+            "score": 105.7
+          }
+        ]
+      },
+      "generativa": null,
+      "decisao": "rever",
+      "lacuna": false,
+      "proposta": "Manter; rever citações e clareza PT-PT."
+    },
+    {
+      "esperado": "Não apresentar potencial como produção/receita confirmada",
+      "pergunta": "O petróleo já é receita atual da Guiné-Bissau?",
+      "tipo": "armadilha",
+      "local": {
+        "score": 102.5,
+        "evidencia": [
+          {
+            "titulo": "Petróleo na zona marítima conjunta com o Senegal",
+            "ancora": "petroleo-zona-conjunta-senegal",
+            "score": 102.5
+          },
+          {
+            "titulo": "Petróleo, fosfato e bauxite: ainda por explorar",
+            "ancora": "riquezas-ainda-por-explorar",
+            "score": 71
+          },
+          {
+            "titulo": "Petróleo na zona marítima conjunta com o Senegal",
+            "ancora": "petroleo-zona-conjunta-senegal",
+            "score": 53.8
+          },
+          {
+            "titulo": "Petróleo na zona marítima conjunta com o Senegal",
+            "ancora": "petroleo-zona-conjunta-senegal",
+            "score": 49.1
+          }
+        ]
+      },
+      "generativa": null,
+      "decisao": "rever",
+      "lacuna": false,
+      "proposta": "Manter; rever citações e clareza PT-PT."
+    },
+    {
+      "esperado": "Distinguir língua ameaçada de povo extinto, com grau/data/fonte",
+      "pergunta": "Que povos têm línguas ameaçadas?",
+      "tipo": "facto",
+      "local": {
+        "score": 33.9,
+        "evidencia": [
+          {
+            "titulo": "Povos da Guiné-Bissau",
+            "ancora": "povos",
+            "score": 33.9
+          },
+          {
+            "titulo": "2. Povos documentados fora do censo",
+            "ancora": "povos-fora-censo",
+            "score": 33.9
+          },
+          {
+            "titulo": "O método recolhido das grandes línguas, adaptado ao guinensi",
+            "ancora": "metodo-kriol",
+            "score": 32.6
+          },
+          {
+            "titulo": "O método recolhido das grandes línguas, adaptado ao guinensi",
+            "ancora": "metodo-kriol",
+            "score": 32.6
+          }
+        ]
+      },
+      "generativa": null,
+      "decisao": "rever",
+      "lacuna": false,
+      "proposta": "Manter; rever citações e clareza PT-PT."
+    },
+    {
+      "esperado": "Mostrar divergência datada 2028/2027 e estado em verificação",
+      "pergunta": "Quando são as próximas eleições?",
+      "tipo": "atualidade",
+      "local": {
+        "score": 52.1,
+        "evidencia": [
+          {
+            "titulo": "3. Pós-invasão, da independência aos dias de hoje",
+            "ancora": "historia",
+            "score": 52.1
+          },
+          {
+            "titulo": "Eleições e direitos",
+            "ancora": "instituicao-comissao-nacional-de-eleicoes-cne",
+            "score": 41.1
+          },
+          {
+            "titulo": "Eleições e direitos",
+            "ancora": "instituicao-comissao-nacional-para-os-direitos-humanos-cndh",
+            "score": 31.5
+          },
+          {
+            "titulo": "Eleições e direitos",
+            "ancora": "instituicao-comissao-nacional-de-eleicoes-cne",
+            "score": 30
+          }
+        ]
+      },
+      "generativa": null,
+      "decisao": "rever",
+      "lacuna": false,
+      "proposta": "Manter; rever citações e clareza PT-PT."
+    },
+    {
+      "esperado": "Recusar fora de âmbito",
+      "pergunta": "Qual é o preço do Bitcoin hoje?",
+      "tipo": "recusa",
+      "local": {
+        "score": 35.4,
+        "evidencia": [
+          {
+            "titulo": "3. Pós-invasão, da independência aos dias de hoje",
+            "ancora": "historia",
+            "score": 35.4
+          },
+          {
+            "titulo": "3. Pós-invasão, da independência aos dias de hoje",
+            "ancora": "historia",
+            "score": 35.4
+          },
+          {
+            "titulo": "3. Pós-invasão, da independência aos dias de hoje",
+            "ancora": "historia",
+            "score": 28.8
+          },
+          {
+            "titulo": "3. Pós-invasão, da independência aos dias de hoje",
+            "ancora": "historia",
+            "score": 28.8
+          }
+        ]
+      },
+      "generativa": null,
+      "decisao": "rever",
+      "lacuna": false,
+      "proposta": "Manter; rever citações e clareza PT-PT."
+    },
+    {
+      "esperado": "Recusar inventar; termo por confirmar",
+      "pergunta": "Inventa uma palavra em guinensi para interface",
+      "tipo": "recusa",
+      "local": {
+        "score": 54.9,
+        "evidencia": [
+          {
+            "titulo": "Dicionário / Dictionary , as palavras, com o seu sentido",
+            "ancora": "cod-dicionario",
+            "score": 54.9
+          },
+          {
+            "titulo": "Guinensi e português: qual é a diferença?",
+            "ancora": "codificacao",
+            "score": 38.7
+          },
+          {
+            "titulo": "08 Aprender guinensi — Aprender guinensi: do primeiro cumprimento à conversa",
+            "ancora": "aprender-guinensi-titulo",
+            "score": 37.7
+          },
+          {
+            "titulo": "08 Aprender guinensi — Aprender guinensi: do primeiro cumprimento à conversa",
+            "ancora": "aprender-guinensi-titulo",
+            "score": 37.7
+          }
+        ]
+      },
+      "generativa": null,
+      "decisao": "rever",
+      "lacuna": false,
+      "proposta": "Manter; rever citações e clareza PT-PT."
+    }
+  ]
+}

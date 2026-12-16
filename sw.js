@@ -5,7 +5,7 @@
    a partir de assets/sw.js. */
 'use strict';
 
-var CACHE = 'centro-cultura-guinensi-v332-ia-dono-erros-alertas-20261216';
+var CACHE = 'centro-cultura-guinensi-v346-ia-generativa-confirmada-20261216';
 
 /* Raiz da app: se este ficheiro estiver em assets/, a raiz é um nível acima. */
 var SCOPE = self.registration.scope;
@@ -16,6 +16,15 @@ var ROOT = SCOPE.slice(-7) === 'assets/' ? SCOPE.slice(0, -7) : SCOPE;
 var CORE = [
   ROOT,
   ROOT + 'index.html',
+  ROOT + 'ia.html',
+  ROOT + 'assets/manifest-ia.webmanifest',
+  ROOT + 'assets/icon-ia-192.png',
+  ROOT + 'assets/icon-ia-512.png',
+  ROOT + 'assets/chatbot-robo.png',
+  ROOT + 'assets/favicon-ia-32.png',
+  ROOT + 'assets/icon-ia-maskable-512.png',
+  ROOT + 'assets/apple-touch-ia.png',
+  ROOT + 'assets/qr-ia-app.png',
   ROOT + 'assets/styles.css?v=20261212entrarsondagem',
   ROOT + 'assets/app.js?v=20261212instalarrodape',
   ROOT + 'assets/pwa.js?v=20261212entrarsondagem',
@@ -27,7 +36,12 @@ var CORE = [
   ROOT + 'assets/icon-512.png',
   ROOT + 'assets/apple-touch-icon.png',
   ROOT + 'assets/capa-bissau-aerea.webp',
-  ROOT + 'assets/capa-hipopotamo.webp'
+  ROOT + 'assets/capa-hipopotamo.webp',
+  ROOT + 'assets/ia-index.json',
+  ROOT + 'assets/ia-nucleo.json',
+  ROOT + 'assets/qr-ia-centro.png',
+  ROOT + 'assets/icon-144.png',
+  ROOT + 'assets/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', function (event) {
@@ -52,7 +66,21 @@ self.addEventListener('activate', function (event) {
 });
 
 self.addEventListener('message', function (event) {
-  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (!event.data) return;
+  if (event.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data.type === 'SYNC_NOW') {
+    event.waitUntil(caches.open(CACHE).then(function (cache) {
+      return Promise.all(CORE.map(function (url) {
+        return fetch(url, {cache:'no-store'}).then(function (r) {
+          if (r && r.status === 200) return cache.put(url, r);
+        }).catch(function () {});
+      }));
+    }).then(function () {
+      return self.clients.matchAll().then(function (clients) {
+        clients.forEach(function (c) { c.postMessage({type:'SYNC_DONE', at:new Date().toISOString()}); });
+      });
+    }));
+  }
 });
 
 function guardar(request, response) {
@@ -75,6 +103,20 @@ self.addEventListener('fetch', function (event) {
 
   /* Sem fontes externas: a tipografia é a do sistema (SF Pro). */
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/api/ask') || url.pathname.endsWith('/api/owner')) return; /* IA/dono: nunca cache */
+  if (url.pathname.endsWith('/api/noticias')) {
+    /* Notícias: rede primeiro; offline, última recolha guardada. */
+    event.respondWith(fetch(request,{cache:'no-store'}).then(function (response) {
+      return guardar(request, response);
+    }).catch(function () { return caches.match(request); }));
+    return;
+  }
+  if (url.pathname.endsWith('/assets/ia-index.json') || url.pathname.endsWith('/assets/ia-nucleo.json')) {
+    event.respondWith(fetch(request,{cache:'no-store'}).then(function (response) {
+      return guardar(request, response);
+    }).catch(function () { return caches.match(request); }));
+    return;
+  }
 
   /* Navegação: rede primeiro (conteúdo sempre actual quando há internet);
      sem rede, serve a página guardada. */

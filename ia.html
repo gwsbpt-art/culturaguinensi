@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IA GW — Centro de Cultura Guinensi</title>
+<meta name="description" content="Aplicação própria da IA GW: conversa sobre cultura e história da Guiné-Bissau, com fontes, online e offline.">
+<meta name="theme-color" content="#062b4f">
+<link rel="manifest" href="assets/manifest-ia.webmanifest">
+<link rel="icon" href="assets/favicon-ia.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-ia-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-ia-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-ia.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IA GW">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#eef4fa;color:#102a43;min-height:100dvh;display:flex;flex-direction:column}
+#abertura{position:fixed;inset:0;background:#062b4f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;z-index:20;transition:opacity .5s}
+#abertura img{width:128px;height:128px;border-radius:26px;background:#eef4fa;padding:6px}#abertura h1{margin:0;font-size:2rem}#abertura p{margin:0;opacity:.9}
+#abertura.sair{opacity:0;pointer-events:none}
+header{background:#062b4f;color:#fff;padding:.7rem 1rem;display:flex;align-items:center;gap:.7rem;position:sticky;top:0;z-index:5}
+header img{width:48px;height:48px;border-radius:12px;background:#eef4fa;padding:2px}header h1{font-size:1.15rem;margin:0;line-height:1.15}header small{opacity:.88}
+header .espaco{flex:1}header button,header a.btn{background:#fff;color:#062b4f;border:0;border-radius:999px;padding:.5rem .8rem;font-weight:800;text-decoration:none;cursor:pointer}
+#engrenagem{display:none;width:44px;height:44px;padding:0;border-radius:50%;background:#fcd116;font-size:1.3rem}
+main{flex:1;width:min(860px,100%);margin:0 auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem}
+#estado{font-weight:800;color:#0b6e6e}
+.sugestoes{display:flex;flex-wrap:wrap;gap:.5rem}.sugestoes button{border:2px solid #062b4f;background:#fff;color:#062b4f;border-radius:999px;padding:.5rem .8rem;font-weight:700;cursor:pointer}
+#conversa{display:flex;flex-direction:column;gap:.7rem}
+.msg{max-width:92%;padding:.8rem 1rem;border-radius:18px;line-height:1.5;white-space:pre-wrap}
+.msg.eu{align-self:flex-end;background:#062b4f;color:#fff;border-bottom-right-radius:6px}
+.msg.ia{align-self:flex-start;background:#fff;border:1px solid #c9d8e8;border-bottom-left-radius:6px}
+.msg .fontes{margin-top:.6rem;font-size:.92rem}.msg .fontes a{color:#0b6e6e;font-weight:700}
+form#perguntar{display:flex;gap:.5rem;align-items:end;background:#fff;border:1px solid #c9d8e8;border-radius:18px;padding:.6rem;position:sticky;bottom:.6rem}
+form#perguntar textarea{flex:1;border:0;resize:none;font:inherit;min-height:48px;max-height:140px;padding:.6rem}
+form#perguntar button{border:0;border-radius:50%;width:52px;height:52px;cursor:pointer;font-size:1.25rem}
+#enviar{background:#009e49;color:#fff}#voz{background:#eef4fa;color:#062b4f}
+.painel{background:#fff;border:2px solid #062b4f;border-radius:18px;padding:1rem}
+.painel input{width:100%;padding:.65rem;border:1px solid #7a8ca3;border-radius:10px;font:inherit;margin:.3rem 0 .7rem}
+.painel button{border:0;border-radius:999px;padding:.6rem 1rem;background:#062b4f;color:#fff;font-weight:800;cursor:pointer;margin:.2rem}
+footer{padding:1rem;text-align:center;font-size:.92rem}footer a{color:#0b6e6e;font-weight:700}
+.qr{width:min(210px,65vw);display:block;margin:.6rem auto;background:#fff;padding:.5rem;border:1px solid #c9d8e8;border-radius:14px}
+@media(prefers-reduced-motion:reduce){#abertura{transition:none}}
+
+:root{--fundo:#eef4fa;--cartao:#fff;--texto:#102a43;--linha:#c9d8e8;--topo:#062b4f;--eu:#062b4f;--suave:#e8f0f8}
+html[data-theme="dark"]{--fundo:#0b1622;--cartao:#142638;--texto:#eef6ff;--linha:#2b435c;--topo:#041c33;--eu:#0b6e6e;--suave:#1b334d}
+body{background:var(--fundo);color:var(--texto)}
+header{background:var(--topo)}
+.layout{flex:1;display:grid;grid-template-columns:280px minmax(0,1fr);width:min(1180px,100%);margin:0 auto;min-height:0}
+aside{background:var(--cartao);border-right:1px solid var(--linha);padding:1rem;overflow:auto}
+aside h2{font-size:1rem;margin:.2rem 0 .7rem}
+aside button{width:100%;text-align:left;border:1px solid var(--linha);background:var(--suave);color:var(--texto);border-radius:12px;padding:.65rem .8rem;margin:.25rem 0;cursor:pointer;font-weight:650}
+#historico-lista{display:flex;flex-direction:column;gap:.35rem}
+#historico-lista button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{width:min(860px,100%);padding-bottom:7.5rem}
+.painel,.msg.ia,form#perguntar{background:var(--cartao);color:var(--texto);border-color:var(--linha)}
+.msg.eu{background:var(--eu)}
+.msg.ia{border-radius:20px 20px 20px 6px}.msg.eu{border-radius:20px 20px 6px 20px}
+.sugestoes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.3rem;scrollbar-width:thin}
+.sugestoes button{flex:0 0 auto;background:var(--cartao);color:var(--texto)}
+form#perguntar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(.6rem,env(safe-area-inset-bottom));width:min(830px,calc(100% - 1.2rem));z-index:8;box-shadow:0 10px 35px rgba(6,43,79,.22)}
+form#perguntar textarea{background:transparent;color:var(--texto)}
+#anexo{background:var(--suave);color:var(--texto)}
+#historico-btn{display:none}
+footer{padding-bottom:6.5rem}
+@media(max-width:820px){
+ .layout{grid-template-columns:1fr}
+ aside{position:fixed;inset:0 auto 0 0;width:min(85vw,320px);z-index:15;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.3)}
+ aside.aberto{transform:none}
+ #historico-btn{display:block}
+ header h1{font-size:1rem}header small{display:none}
+ form#perguntar{width:calc(100% - .8rem)}
+}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<div id="abertura" aria-hidden="true"><img src="assets/icon-ia-512.png" alt=""><h1>IA GW</h1><p>Ikuma! Centro de Cultura Guinensi</p></div>
+<header>
+<img src="assets/icon-ia-192.png" alt="">
+<div><h1>IA GW</h1><small>Independente, híbrida, com fontes</small></div>
+<div class="espaco"></div>
+<button type="button" id="historico-btn" aria-label="Abrir histórico">☰</button><button type="button" id="tema" aria-label="Alternar tema claro/escuro">🌙</button><button type="button" id="instalar" hidden>Instalar</button>
+<button type="button" id="conta" aria-label="Entrar na conta">Entrar</button>
+<button type="button" id="engrenagem" aria-label="Engrenagem privada do dono" title="Engrenagem — só o dono">⚙️</button>
+</header>
+<div class="layout">
+<aside id="historico" aria-label="Histórico de conversas">
+<h2>Conversas</h2>
+<button type="button" id="nova-conversa">＋ Nova conversa</button>
+<div id="historico-lista"></div>
+<button type="button" id="limpar-historico">Apagar histórico deste aparelho</button>
+<p><small>Histórico guardado só neste aparelho. Não é enviado ao Centro.</small></p>
+</aside>
+<main>
+<p id="estado" aria-live="polite">A preparar…</p>
+<div class="sugestoes" aria-label="Perguntas sugeridas">
+<button type="button">O que faz a ARN?</button>
+<button type="button">Como nasceu o guinensi?</button>
+<button type="button">Balanta Mané é um povo separado?</button>
+<button type="button">Quais são os órgãos de soberania?</button>
+<button type="button">O que sabes fazer e o que vem nas próximas fases?</button>
+</div>
+<section id="conversa" aria-live="polite" aria-label="Conversa com a IA GW"></section>
+<section class="painel" id="painel-conta" hidden>
+<h2>Conta</h2><p id="conta-estado">Entre com a sua conta do Centro. A engrenagem só aparece ao dono.</p>
+<label>Email <input id="conta-email" type="email" autocomplete="email"></label>
+<label>Palavra-passe <input id="conta-senha" type="password" autocomplete="current-password"></label>
+<button type="button" id="conta-entrar">Entrar</button><button type="button" id="conta-sair" hidden>Sair</button>
+</section>
+<section class="painel" id="painel-dono" hidden>
+<h2>⚙️ Engrenagem — só o dono</h2>
+<p id="dono-estado">A verificar…</p>
+<label>Código da engrenagem <input id="dono-codigo" type="password" autocomplete="off"></label>
+<button type="button" id="dono-desbloquear">Desbloquear</button>
+<button type="button" id="dono-bloquear">Bloquear</button>
+<p><a href="index.html?ia=1#ia-centro">Abrir definições completas no Centro</a> · fornecedores, custos, privacidade, aprendizagem e edição.</p>
+</section>
+<section class="painel" id="instalar-ajuda">
+<h2>Instalar a app IA GW</h2>
+<p><strong>Android/Chrome:</strong> toque em <em>Instalar</em> ou ⋮ → <em>Instalar aplicação</em>. <strong>iPhone/iPad:</strong> Safari → Partilhar → <em>Adicionar ao ecrã principal</em>. <strong>Computador:</strong> ícone de instalar na barra de endereço.</p>
+<p>Depois de abrir uma vez online, a app guarda núcleo e índice e conversa <strong>offline</strong> com o motor local. Lojas (Google Play/App Store) são caminho futuro: exigem contas e taxas das lojas, a confirmar antes; agora não há custos.</p>
+<img class="qr" src="assets/qr-ia-app.png" alt="QR para abrir a app IA GW">
+<p style="text-align:center"><a href="https://culturaguinensi.pages.dev/ia.html">culturaguinensi.pages.dev/ia.html</a></p>
+</section>
+<form id="perguntar">
+<button type="button" id="anexo" aria-label="Anexar ficheiro (futuro)" title="Anexos — futuro">📎</button>
+<button type="button" id="voz" aria-label="Perguntar por voz" title="Voz">🎙️</button>
+<textarea id="texto" maxlength="500" rows="2" placeholder="Pergunte sobre cultura, história, povos, guinensi, geografia, Estado…" aria-label="A sua pergunta"></textarea>
+<button type="submit" id="enviar" aria-label="Enviar pergunta" title="Enviar">➤</button>
+</form>
+<p id="voz-estado" aria-live="polite"></p>
+</main>
+</div>
+<footer>Autor/dono: Suleimane Baldé · <a href="index.html">Abrir o Centro de Cultura Guinensi</a><br>Não escreva dados pessoais. Sem base nas fontes, a IA diz que não sabe.</footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+(function(){'use strict';
+var OWNER_EMAIL='gw.sb.pt@gmail.com';
+setTimeout(function(){document.getElementById('abertura').classList.add('sair')},700);
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+var estado=document.getElementById('estado'),conversa=document.getElementById('conversa'),texto=document.getElementById('texto');
+function mostrarEstado(){estado.textContent=navigator.onLine?'Online: núcleo próprio com fontes; o motor usado aparece em cada resposta.':'Offline: motor local do Centro, sem empresa nem chave.';}
+mostrarEstado();addEventListener('online',mostrarEstado);addEventListener('offline',mostrarEstado);
+var deferred=null,btnInstalar=document.getElementById('instalar');
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btnInstalar.hidden=false;});
+btnInstalar.addEventListener('click',async function(){if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;btnInstalar.hidden=true;}else{document.getElementById('instalar-ajuda').scrollIntoView({behavior:'smooth'});}});
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function bolha(classe,conteudo,fontes){
+ var d=document.createElement('div');d.className='msg '+classe;d.innerHTML=esc(conteudo);
+ if(fontes&&fontes.length){var f=document.createElement('div');f.className='fontes';f.innerHTML='<strong>Evidência:</strong> '+fontes.map(function(x){return '<a href="index.html#'+esc(x.ancora||'ia-centro')+'">'+esc(x.titulo||'Secção')+'</a>'}).join(' · ');d.appendChild(f);}
+ conversa.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});return d;
+}
+bolha('ia','Ikuma! Sou a IA GW do Centro de Cultura Guinensi. Pergunte sobre cultura, história, povos, língua guinensi, geografia, Estado ou educação cívica. Respondo com fontes do Centro; sem base, digo que não sei.');
+var indice=null;
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+async function local(pergunta){
+ if(!indice){var r=await fetch('assets/ia-index.json');indice=(await r.json()).documentos||[];}
+ var termos=norm(pergunta).split(/[^a-z0-9]+/).filter(function(t){return t.length>2});
+ var res=indice.map(function(d){var t=norm(d.titulo+' '+d.menu+' '+d.texto);var score=0;termos.forEach(function(x){if(t.indexOf(x)>=0)score+=norm(d.titulo).indexOf(x)>=0?5:1});return{d:d,score:score}}).filter(function(x){return x.score>0}).sort(function(a,b){return b.score-a.score}).slice(0,3);
+ if(!res.length)return{texto:'Não encontrei base suficiente no Centro para responder sem inventar. Reformule com um povo, região, língua, instituição ou tema.',fontes:[{titulo:'Fontes do Centro',ancora:'fontes'}]};
+ return{texto:res.slice(0,2).map(function(x){return x.d.texto.slice(0,420)}).join(' '),fontes:res.map(function(x){return{titulo:(x.d.menu?x.d.menu+' · ':'')+x.d.titulo,ancora:x.d.ancora}})};
+}
+async function perguntar(pergunta){
+ pergunta=String(pergunta||'').trim();if(pergunta.length<3)return;
+ bolha('eu',pergunta);texto.value='';
+ var espera=bolha('ia','A procurar nas fontes do Centro…');
+ try{
+  var out=null;
+  if(navigator.onLine){
+   try{var ctrl=('AbortController' in window)?new AbortController():null;var timer=ctrl?setTimeout(function(){ctrl.abort();},40000):null;var r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pergunta:pergunta}),signal:ctrl?ctrl.signal:undefined});if(timer)clearTimeout(timer);if(r.ok)out=await r.json();}catch(e){if(timer)clearTimeout(timer);out={texto:'',estadoMotor:'Reserva local · ligação ao servidor falhou ou demorou demasiado'};}
+  }
+  if(!out||!out.texto){var estadoLocal=(out&&out.estadoMotor)||'Reserva local · sem ligação ao motor generativo';out=await local(pergunta);out.estadoMotor=estadoLocal;out.modo='fallback-excertos';out.motor='local';}
+  espera.innerHTML=esc(out.texto);if(out.estadoMotor){var meta=document.createElement('div');meta.className='fontes';meta.textContent=out.estadoMotor;espera.appendChild(meta);}
+  if(out.fontes&&out.fontes.length){var f=document.createElement('div');f.className='fontes';f.innerHTML='<strong>Evidência:</strong> '+out.fontes.map(function(x){return '<a href="index.html#'+esc(x.ancora||'ia-centro')+'">'+esc(x.titulo||'Secção')+'</a>'}).join(' · ');espera.appendChild(f);}
+  guardarHistorico(pergunta,out.texto);
+  if(document.getElementById('voz-estado').dataset.ler==='1'&&'speechSynthesis' in window){var u=new SpeechSynthesisUtterance(out.texto.replace(/\[\d+\]/g,''));u.lang='pt-PT';speechSynthesis.speak(u);}
+ }catch(e){espera.textContent='Não consegui responder agora. Verifique a ligação ou tente outra pergunta.';}
+}
+document.getElementById('perguntar').addEventListener('submit',function(e){e.preventDefault();perguntar(texto.value)});
+document.querySelectorAll('.sugestoes button').forEach(function(b){b.addEventListener('click',function(){perguntar(b.textContent)})});
+var q=new URLSearchParams(location.search).get('pergunta');if(q)perguntar(q);
+// Voz: reconhecimento quando o aparelho permite; leitura opcional. Futuro: voz guinensi validada.
+var vozEstado=document.getElementById('voz-estado');
+document.getElementById('voz').addEventListener('click',function(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ vozEstado.dataset.ler='1';
+ if(!SR){vozEstado.textContent='Voz ainda não disponível neste aparelho/navegador. A pergunta por voz e a leitura em voz alta ficam preparadas para quando houver suporte e validação em pt-PT/guinensi.';return;}
+ var rec=new SR();rec.lang='pt-PT';rec.interimResults=false;
+ vozEstado.textContent='A ouvir… fale agora.';
+ rec.onresult=function(e){var t=e.results[0][0].transcript;texto.value=t;vozEstado.textContent='Ouvi: '+t;perguntar(t);};
+ rec.onerror=function(){vozEstado.textContent='Não consegui ouvir. Tente escrever a pergunta.';};
+ rec.start();
+});
+
+// Tema claro/escuro
+var btnTema=document.getElementById('tema');
+function aplicarTema(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('ia-gw-tema',t)}catch(e){}btnTema.textContent=t==='dark'?'☀️':'🌙';}
+try{aplicarTema(localStorage.getItem('ia-gw-tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){aplicarTema('light');}
+btnTema.addEventListener('click',function(){aplicarTema(document.documentElement.dataset.theme==='dark'?'light':'dark')});
+// Histórico local
+var HIST_KEY='ia-gw-historico-v1';
+function lerHistorico(){try{return JSON.parse(localStorage.getItem(HIST_KEY)||'[]')}catch(e){return[]}}
+function guardarHistorico(pergunta,resposta){
+ try{var h=lerHistorico();h.unshift({em:new Date().toISOString(),pergunta:pergunta,resposta:String(resposta||'').slice(0,1200)});localStorage.setItem(HIST_KEY,JSON.stringify(h.slice(0,50)));renderHistorico();}catch(e){}
+}
+function renderHistorico(){
+ var box=document.getElementById('historico-lista');var h=lerHistorico();box.innerHTML='';
+ if(!h.length){box.innerHTML='<p><small>Sem conversas guardadas.</small></p>';return;}
+ h.forEach(function(item){
+  var b=document.createElement('button');b.type='button';b.textContent=item.pergunta;b.title=item.pergunta;
+  b.addEventListener('click',function(){conversa.innerHTML='';bolha('eu',item.pergunta);bolha('ia',item.resposta);document.getElementById('historico').classList.remove('aberto');});
+  box.appendChild(b);
+ });
+}
+renderHistorico();
+document.getElementById('historico-btn').addEventListener('click',function(){document.getElementById('historico').classList.toggle('aberto')});
+document.getElementById('nova-conversa').addEventListener('click',function(){conversa.innerHTML='';bolha('ia','Nova conversa. Ikuma! O que quer saber sobre a Guiné-Bissau?');texto.focus();document.getElementById('historico').classList.remove('aberto');});
+document.getElementById('limpar-historico').addEventListener('click',function(){try{localStorage.removeItem(HIST_KEY)}catch(e){}renderHistorico();});
+document.getElementById('anexo').addEventListener('click',function(){
+ document.getElementById('voz-estado').textContent='Anexos ficam para o futuro: fotos/documentos só entram com privacidade, direitos de imagem e validação do dono. Agora, escreva ou fale a pergunta.';
+});
+// Conta + engrenagem só do dono
+var auth=null,utilizador=null;
+try{
+ if(window.firebase&&window.firebase.initializeApp){
+  if(!window.firebase.apps.length){window.firebase.initializeApp({
+          apiKey: 'AIzaSyB-hxl3VASiWWpLt_EseWt6XW5utq0w33o',
+          authDomain: 'centro-de-cultura-guinensi.firebaseapp.com',
+          projectId: 'centro-de-cultura-guinensi',
+          storageBucket: 'centro-de-cultura-guinensi.firebasestorage.app',
+          messagingSenderId: '43522864831',
+          appId: '1:43522864831:web:ad35008097107a7671b80a'
+        });}
+  auth=window.firebase.auth();
+ }
+}catch(e){}
+var painelConta=document.getElementById('painel-conta'),painelDono=document.getElementById('painel-dono'),engrenagem=document.getElementById('engrenagem');
+document.getElementById('conta').addEventListener('click',function(){painelConta.hidden=!painelConta.hidden;});
+engrenagem.addEventListener('click',function(){painelDono.hidden=!painelDono.hidden;if(!painelDono.hidden)estadoDono();});
+document.getElementById('conta-entrar').addEventListener('click',async function(){
+ if(!auth){document.getElementById('conta-estado').textContent='Conta indisponível offline/neste navegador.';return;}
+ try{await auth.signInWithEmailAndPassword(document.getElementById('conta-email').value.trim(),document.getElementById('conta-senha').value);}
+ catch(e){document.getElementById('conta-estado').textContent='Não foi possível entrar. Verifique email e palavra-passe.';}
+});
+document.getElementById('conta-sair').addEventListener('click',async function(){if(auth)await auth.signOut();});
+async function apiDono(action,extra){
+ var token=utilizador?await utilizador.getIdToken():null;
+ var r=await fetch('/api/owner',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({action:action,idToken:token},extra||{}))});
+ var d=await r.json().catch(function(){return{}});if(!r.ok)throw d;return d;
+}
+async function estadoDono(){
+ try{var d=await apiDono('status');document.getElementById('dono-estado').textContent=d.unlocked?'Engrenagem desbloqueada nesta sessão.':'Engrenagem bloqueada. Introduza o seu código.';}
+ catch(e){document.getElementById('dono-estado').textContent='Engrenagem indisponível agora (servidor/configuração).';}
+}
+document.getElementById('dono-desbloquear').addEventListener('click',async function(){
+ try{await apiDono('unlock',{code:document.getElementById('dono-codigo').value});document.getElementById('dono-codigo').value='';estadoDono();}
+ catch(e){document.getElementById('dono-estado').textContent='Código incorreto ou tentativas bloqueadas.';}
+});
+document.getElementById('dono-bloquear').addEventListener('click',async function(){try{await apiDono('lock')}catch(e){}estadoDono();});
+if(auth)auth.onAuthStateChanged(function(u){
+ utilizador=u||null;
+ var dono=!!(u&&String(u.email||'').toLowerCase()===OWNER_EMAIL);
+ engrenagem.style.display=dono?'block':'none';
+ if(!dono)painelDono.hidden=true;
+ document.getElementById('conta').textContent=u?'Conta':'Entrar';
+ document.getElementById('conta-sair').hidden=!u;
+ document.getElementById('conta-estado').textContent=u?(dono?'Entrou como dono. A engrenagem está visível só para si.':'Entrou na sua conta do Centro.'):'Entre com a sua conta do Centro. A engrenagem só aparece ao dono.';
+});
+})();
+</script>
+</body>
+</html>

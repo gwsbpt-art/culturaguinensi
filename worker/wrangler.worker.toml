@@ -1,0 +1,17 @@
+# Alternativa: Worker autónomo (não usar ao mesmo tempo que Pages Functions)
+name = "centro-ia-gw"
+main = "index.js"
+compatibility_date = "2026-12-16"
+
+[ai]
+binding = "AI"
+
+[vars]
+AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+TECTO_NEURONS_DIA = "8000"
+SITE_ORIGIN = "https://culturaguinensi.pages.dev"
+# v340 adaptador genérico futuro (desligado por omissão; só com autorização do dono)
+# IA_ADAPTADOR_URL = "https://exemplo.invalid/v1"
+# IA_ADAPTADOR_MODELO = "modelo-gratuito"
+# IA_ADAPTADOR_GRATUITO = "1"  # só após o dono confirmar gratuidade/tecto
+# IA_ADAPTADOR_CHAVE: secret no painel, nunca aqui.
