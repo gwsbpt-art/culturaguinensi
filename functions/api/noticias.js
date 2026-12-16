@@ -117,7 +117,7 @@ export async function onRequestGet(context) {
 
   const agora = new Date();
   const corpo = {
-    versao: 'v365',
+    versao: 'v366',
     recolhidoEm: agora.toISOString(),
     proximaAtualizacao: new Date(agora.getTime() + 15 * 60 * 1000).toISOString(),
     intervaloMinutos: 15,
@@ -131,7 +131,7 @@ export async function onRequestGet(context) {
     headers: {
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'public, max-age=900, stale-while-revalidate=3600',
-      'x-centro-noticias': 'v365'
+      'x-centro-noticias': 'v366'
     }
   });
   if (cache && resposta.status === 200) {

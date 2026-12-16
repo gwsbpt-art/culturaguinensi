@@ -5,7 +5,7 @@
    a partir de assets/sw.js. */
 'use strict';
 
-var CACHE = 'centro-cultura-guinensi-v365-app-codigo-email-site-palavra-passe-20261216';
+var CACHE = 'centro-cultura-guinensi-v366-chatbot-menor-20261216';
 
 /* Raiz da app: se este ficheiro estiver em assets/, a raiz é um nível acima. */
 var SCOPE = self.registration.scope;
