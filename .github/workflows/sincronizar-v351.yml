@@ -1,0 +1,40 @@
+name: Sincronizar v351 IA total disposicao do dono
+on:
+  push:
+    paths:
+      - v351-ia-total-disposicao-dono.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar e sincronizar v351
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f v351-ia-total-disposicao-dono.zip
+          mkdir -p /tmp/v351
+          unzip -q v351-ia-total-disposicao-dono.zip -d /tmp/v351
+          SRC=/tmp/v351
+          if [ ! -f "$SRC/index.html" ]; then
+            INNER=$(find /tmp/v351 -maxdepth 2 -name index.html -printf '%h\n' | head -1)
+            test -n "$INNER"
+            SRC="$INNER"
+          fi
+          test -f "$SRC/index.html"
+          grep -qi "v351" "$SRC/sw.js" || true
+          rsync -a --delete --exclude '.github/' --exclude 'v351-ia-total-disposicao-dono.zip' --exclude 'v347-sem-robo-barra-pesquisa.zip' --exclude '74db2b136373da1a4d2fdf632128bb05.txt' --exclude 'CNAME' "$SRC/" ./
+          rm -f v351-ia-total-disposicao-dono.zip v347-sem-robo-barra-pesquisa.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para sincronizar."
+            exit 0
+          fi
+          git commit -m "Sincronizar v351 IA total disposicao do dono com o Cloudflare"
+          git pull --rebase origin main || true
+          git push
