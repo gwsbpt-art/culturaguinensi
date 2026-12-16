@@ -11,10 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Descompactar e sincronizar v351
         shell: bash
         run: |
-          set -euo pipefail
+          set -xeuo pipefail
+          ls -la
           test -f v351-ia-total-disposicao-dono.zip
           mkdir -p /tmp/v351
           unzip -q v351-ia-total-disposicao-dono.zip -d /tmp/v351
@@ -25,16 +29,16 @@ jobs:
             SRC="$INNER"
           fi
           test -f "$SRC/index.html"
-          grep -qi "v351" "$SRC/sw.js" || true
           rsync -a --delete --exclude '.github/' --exclude 'v351-ia-total-disposicao-dono.zip' --exclude 'v347-sem-robo-barra-pesquisa.zip' --exclude '74db2b136373da1a4d2fdf632128bb05.txt' --exclude 'CNAME' "$SRC/" ./
           rm -f v351-ia-total-disposicao-dono.zip v347-sem-robo-barra-pesquisa.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B main
           git add -A
+          git status --short
           if git diff --cached --quiet; then
             echo "Sem alteracoes para sincronizar."
             exit 0
           fi
           git commit -m "Sincronizar v351 IA total disposicao do dono com o Cloudflare"
-          git pull --rebase origin main || true
-          git push
+          git push origin main
