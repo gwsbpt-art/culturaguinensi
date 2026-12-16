@@ -452,7 +452,7 @@ function emailVerificado(){var u=clerk&&clerk.user;var e=u&&(u.primaryEmailAddre
 window.__iaGwToken=async function(){try{return clerk&&clerk.session?await clerk.session.getToken():null;}catch(e){return null;}};
 window.__iaGwSair=async function(){try{if(clerk)await clerk.signOut();}catch(e){} atualizar();};
 function erroClerk(e,acao){
- var err=e&&e.errors&&e.errors[0],c=String((err&&err.code)||(e&&e.code)||''),m=String((err&&(err.longMessage||err.message))||'');
+ var err=e&&e.errors&&e.errors[0],c=String((err&&err.code)||(e&&e.code)||(e&&e.message)||''),m=String((err&&(err.longMessage||err.message))||'');
  var mapa={
   form_identifier_exists:'Este e-mail já tem conta Clerk. Toque outra vez em “Enviar código” para entrar, ou use o código já enviado.',
   form_identifier_not_found:'Ainda não há conta com este e-mail. Toque em “Enviar código” para criar.',
@@ -460,7 +460,8 @@ function erroClerk(e,acao){
   verification_expired:'O código expirou. Toque em “Reenviar código”.',
   form_password_pwned:'A Clerk recusou esta tentativa por segurança. Tente outra vez.',
   captcha_invalid:'A verificação de segurança falhou. Recarregue a página e tente outra vez.',
-  captcha_unavailable:'A verificação de segurança da Clerk não carregou. Verifique a internet e recarregue.'
+  captcha_unavailable:'A verificação de segurança da Clerk não carregou. Verifique a internet e recarregue.',
+  clerk_sdk_incompativel:'A versão das contas Clerk não é compatível com códigos por e-mail. Recarregue a página; se continuar, avise o dono.'
  };
  return mapa[c]||('Não foi possível '+acao+'. '+(m||c?'Clerk: '+(m||c)+'. ':'')+'Verifique o e-mail, a caixa de spam e tente outra vez.');
 }
@@ -563,12 +564,13 @@ async function carregarClerk(){
  await new Promise(function(resolve,reject){
   var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
   s.dataset.clerkPublishableKey=cfg.publishableKey;
-  s.src=cfg.frontendApi+'/npm/@clerk/clerk-js@latest/dist/clerk.browser.js';
+  s.src=cfg.frontendApi+'/npm/@clerk/clerk-js@5/dist/clerk.browser.js'; /* v361: @latest/Core 3 removeu prepareFirstFactor; fixar linha 5 compatível com email_code. */
   s.onload=resolve;s.onerror=reject;document.head.appendChild(s);
  });
  clerk=window.Clerk;
  if(!clerk)throw new Error('clerk_sem_objeto');
  await clerk.load();
+ if(!clerk.client||!clerk.client.signUp||!clerk.client.signIn||typeof clerk.client.signUp.prepareEmailAddressVerification!=='function'||typeof clerk.client.signIn.prepareFirstFactor!=='function')throw new Error('clerk_sdk_incompativel');
  if(clerk.addListener)clerk.addListener(function(){verificar();});
  await verificar();
 }
@@ -593,5 +595,5 @@ el('acesso-listar').addEventListener('click',listar);
 carregarClerk().catch(function(e){estado(erroClerk(e,'carregar as contas Clerk'));});
 })();
 </script>
-</body>
+<style id="v361-contraste">.msg.ia{background:#fffdf7!important;color:#102a43!important}.msg.ia *{color:#102a43!important;text-shadow:none!important;opacity:1!important}.msg.ia .meta,.msg.ia .fontes{color:#243b53!important}.msg.ia .fontes a{color:#064f8a!important;background:transparent!important;border:0!important;box-shadow:none!important}html[data-theme="dark"] .msg.ia{background:#102a43!important;color:#eef6ff!important}html[data-theme="dark"] .msg.ia *{color:#eef6ff!important}html[data-theme="dark"] .msg.ia .fontes a{color:#9fd8ff!important}</style></body>
 </html>

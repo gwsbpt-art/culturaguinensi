@@ -1,5 +1,5 @@
 # Centro de Cultura Guinensi — Pages + Workers AI (plano Free)
-# v346: upload direto usa _worker.js (modo avançado) + _routes.json (/api/*);
+# v348: upload direto usa _worker.js (modo avançado) + _routes.json (/api/*);
 # functions/ não é compilado no Direct Upload. Regenerar: node worker/gerar-worker.mjs
 # Não ativar Workers Paid nem método de pagamento para manter tecto duro gratuito.
 name = "culturaguinensi"
@@ -20,7 +20,8 @@ TECTO_NEURONS_DIA = "8000"
 # binding = "OWNER_KV"
 # id = "SUBSTITUIR_PELO_ID_DO_KV"
 # Secrets no painel Cloudflare, nunca aqui:
-# FIREBASE_WEB_API_KEY, RESEND_API_KEY (opcional p/ recuperação), OWNER_EMAIL_FROM (variável)
+# CLERK_PUBLISHABLE_KEY (variável pública), CLERK_SECRET_KEY (secret), CLERK_FRONTEND_API/CLERK_AUTHORIZED_PARTIES (opcionais),
+# FIREBASE_WEB_API_KEY (reserva contas antigas), RESEND_API_KEY (opcional), OWNER_EMAIL_FROM (variável). Nunca escrever valores aqui.
 # v340 adaptador genérico futuro (desligado por omissão; só com autorização do dono)
 # IA_ADAPTADOR_URL = "https://exemplo.invalid/v1"
 # IA_ADAPTADOR_MODELO = "modelo-gratuito"
