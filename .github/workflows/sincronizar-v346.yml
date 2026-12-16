@@ -1,0 +1,88 @@
+name: Sincronizar Centro v346
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "v346-ia-generativa-confirmada.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-v346
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter o repositorio (historico completo)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Descompactar, verificar e publicar o pacote v346
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="v346-ia-generativa-confirmada.zip"
+          test -f "$ZIP"
+          rm -rf /tmp/pacote
+          mkdir -p /tmp/pacote
+          unzip -q "$ZIP" -d /tmp/pacote
+          SRC="/tmp/pacote"
+          if [ ! -f "$SRC/index.html" ]; then
+            CAND="$(find /tmp/pacote -maxdepth 3 -name index.html -printf '%h\n' | head -n 1)"
+            test -n "$CAND"
+            SRC="$CAND"
+          fi
+          find "$SRC" -name '__MACOSX' -type d -prune -exec rm -rf {} + 2>/dev/null || true
+          find "$SRC" -name '.DS_Store' -delete
+          echo "== Raiz do pacote: $SRC =="
+          ls -la "$SRC"
+          echo "== Ficheiros / tamanho =="
+          find "$SRC" -type f | wc -l
+          du -sh "$SRC"
+          echo "== ia.html, PDF e service workers =="
+          find "$SRC" \( -iname 'ia.html' -o -iname '*.pdf' -o -name 'sw.js' \) -print
+          test -f "$SRC/index.html"
+          test -f "$SRC/sw.js"
+          find "$SRC" -iname 'ia.html' | grep -q .
+          find "$SRC" -iname '*.pdf' | grep -q .
+          echo "== Referencias a v346 =="
+          grep -RInE 'v346|V346' "$SRC/index.html" "$SRC/sw.js" $(find "$SRC" -iname 'ia.html' | head -n 1) | head -n 50 || true
+          echo "== Doze menus =="
+          grep -oiE 'menu [0-9]+ de 12|doze menus' "$SRC/index.html" | sort | uniq -c || true
+          echo "== Robo, lupa e procura (excertos do index) =="
+          grep -inE 'robo|robot|lupa|procurar|pesquisar' "$SRC/index.html" | head -n 80 || true
+          echo "== Hosts externos citados em HTML/JS =="
+          grep -RhoE --include='*.html' --include='*.js' 'https?://[A-Za-z0-9.-]+' "$SRC" | sort -u | head -n 150 || true
+          echo "== Cloudflare / workers.dev =="
+          grep -RInEi --include='*.html' --include='*.js' 'cloudflare|workers\.dev' "$SRC" | head -n 80 || true
+          echo "== IA local / offline =="
+          grep -RInEi --include='ia.html' --include='*ia*.js' 'offline|local|sem internet' "$SRC" | head -n 80 || true
+          if grep -RInE --include='*.html' --include='*.js' --include='*.json' 'netlify\.(app|com)' "$SRC"; then
+            echo "ERRO: referencia a Netlify encontrada."
+            exit 1
+          fi
+          echo "== Sincronizar para a main (preserva .github e historico) =="
+          rsync -a --delete \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude "$ZIP" \
+            --exclude '74db2b136373da1a4d2fdf632128bb05.txt' \
+            --exclude 'CNAME' \
+            "$SRC"/ ./
+          rm -f "$ZIP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short > /tmp/estado.txt; head -n 250 /tmp/estado.txt; wc -l /tmp/estado.txt
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para publicar."
+            exit 0
+          fi
+          git commit -m "Publicar Centro v346 - IA generativa confirmada"
+          git push origin HEAD:main
