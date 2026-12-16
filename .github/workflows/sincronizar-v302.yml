@@ -1,0 +1,46 @@
+name: Sincronizar v302
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cultura-guinensi-v302-geografia-fecha-tudo.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-v302
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair v302 para a raiz e remover o zip
+        run: |
+          set -euo pipefail
+          ZIP='cultura-guinensi-v302-geografia-fecha-tudo.zip'
+          test -f "$ZIP"
+          rm -rf /tmp/cultura-v302
+          mkdir -p /tmp/cultura-v302
+          unzip -q "$ZIP" -d /tmp/cultura-v302
+          test -f /tmp/cultura-v302/index.html
+          test -f /tmp/cultura-v302/sw.js
+          rm -rf /tmp/cultura-v302/.github /tmp/cultura-v302/.git
+          find . -mindepth 1 -maxdepth 1 ! -name '.github' ! -name '.git' ! -name "$ZIP" -exec rm -rf {} +
+          cp -a /tmp/cultura-v302/. .
+          rm -f "$ZIP"
+          test -f index.html
+          test -f sw.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'Sem alterações para sincronizar.'
+            exit 0
+          fi
+          git commit -m 'Sincronizar GitHub Pages com v302 — Geografia fecha tudo e bandeira escura'
+          git push
