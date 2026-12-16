@@ -1,0 +1,41 @@
+name: Sincronizar v347 sem robo na barra de pesquisa
+on:
+  push:
+    paths:
+      - v347-sem-robo-barra-pesquisa.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar e sincronizar v347
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f v347-sem-robo-barra-pesquisa.zip
+          mkdir -p /tmp/v347
+          unzip -q v347-sem-robo-barra-pesquisa.zip -d /tmp/v347
+          SRC=/tmp/v347
+          if [ ! -f "$SRC/index.html" ]; then
+            INNER=$(find /tmp/v347 -maxdepth 2 -name index.html -printf '%h\n' | head -1)
+            test -n "$INNER"
+            SRC="$INNER"
+          fi
+          test -f "$SRC/index.html"
+          grep -qi "v347-sem-robo-barra-pesquisa" "$SRC/sw.js"
+          grep -qi "ia.html" "$SRC/sw.js" || true
+          grep -qi "site-completo.pdf" "$SRC/index.html"
+          rsync -a --delete --exclude '.github/' --exclude 'v347-sem-robo-barra-pesquisa.zip' --exclude '74db2b136373da1a4d2fdf632128bb05.txt' --exclude 'CNAME' "$SRC/" ./
+          rm -f v347-sem-robo-barra-pesquisa.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para sincronizar."
+            exit 0
+          fi
+          git commit -m "Sincronizar v347 sem robo na barra de pesquisa com o Cloudflare"
+          git push
