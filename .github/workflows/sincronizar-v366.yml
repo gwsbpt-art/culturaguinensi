@@ -1,0 +1,97 @@
+name: Sincronizar v366 do Cloudflare Pages
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v366.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar a v366 publicada no Cloudflare Pages
+        run: |
+          BASE="https://culturaguinensi.pages.dev"
+          FILES=(
+            "index.html"
+            "ia.html"
+            "ia-app.html"
+            "offline.html"
+            "privacidade.html"
+            "conta.html"
+            "entrar.html"
+            "sw.js"
+            "_routes.json"
+            "_headers"
+            "_redirects"
+            "robots.txt"
+            "sitemap.xml"
+            "llms.txt"
+            "manifest-ia.webmanifest"
+            "assets/css/style.css"
+            "assets/js/main.js"
+            "assets/js/ia-data.js"
+            "assets/js/ia-app.js"
+            "assets/js/auth.js"
+            "assets/data/ia-corpus.json"
+            "assets/data/noticias.json"
+            "assets/img/logo-centro-guinensi.png"
+            "assets/img/icon-192.png"
+            "assets/img/icon-512.png"
+            "assets/img/icon-maskable-512.png"
+            "assets/img/apple-touch-icon.png"
+            "assets/img/favicon-32.png"
+            "assets/img/chatbot-robo.png"
+            "assets/img/icon-ia-192.png"
+            "assets/img/icon-ia-512.png"
+            "assets/img/icon-ia-maskable-512.png"
+            "assets/img/apple-touch-icon-ia.png"
+            "assets/img/og-image.jpg"
+            "assets/img/capa-centro-guinensi.jpg"
+            "assets/img/qr-instalar-app.png"
+            "assets/img/qr-site.png"
+            "assets/img/bandeira-guine-bissau.png"
+            "assets/img/hipopotamo-orango.jpg"
+            "assets/img/vista-aerea-bissau.jpg"
+            "assets/docs/Centro-de-Cultura-Guinensi-site-completo.pdf"
+            "functions/_middleware.js"
+            "functions/api/[[path]].js"
+            "functions/api/chat.js"
+            "functions/api/noticias.js"
+          )
+          for f in "${FILES[@]}"; do
+            mkdir -p "$(dirname "$f")"
+            tmp="$(mktemp)"
+            url_path="$(printf '%s' "$f" | sed 's/ /%20/g')"
+            curl -gfsSL "$BASE/$url_path?v=366chatbotmenor" -o "$tmp"
+            case "$f" in
+              *.html) ;;
+              *)
+                if head -c 200 "$tmp" | grep -qi '<!doctype html'; then
+                  echo "Ignorado (fallback SPA, nao existe): $f"
+                  rm -f "$tmp"
+                  continue
+                fi
+                ;;
+            esac
+            mv "$tmp" "$f"
+            echo "OK $f $(wc -c < "$f") bytes"
+          done
+          grep -q "v366-chatbot-menor" sw.js
+          echo "sw.js confirma v366-chatbot-menor"
+      - name: Registar a v366 no repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para registar."
+            exit 0
+          fi
+          git commit -m "Sincronizar v366 chatbot menor do Cloudflare Pages (bindings preservados)"
+          git push
