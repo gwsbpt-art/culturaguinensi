@@ -1,0 +1,57 @@
+name: Sincronizar Centro v332
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "v332-ia-dono-erros-alertas.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-centro-v332
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Substituir ficheiros pela v332
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="v332-ia-dono-erros-alertas.zip"
+          test -f "$ZIP"
+          rm -rf /tmp/centro-v332
+          mkdir -p /tmp/centro-v332
+          unzip -q "$ZIP" -d /tmp/centro-v332
+          ROOT="/tmp/centro-v332"
+          if [ ! -f "$ROOT/index.html" ]; then
+            FOUND="$(find "$ROOT" -mindepth 2 -maxdepth 3 -name index.html -print -quit)"
+            test -n "$FOUND"
+            ROOT="$(dirname "$FOUND")"
+          fi
+          test -f "$ROOT/index.html"
+          test -f "$ROOT/sw.js"
+          grep -qi "v332" "$ROOT/sw.js"
+          rsync -a --delete --exclude=".git/" --exclude=".github/" --exclude="$ZIP" "$ROOT"/ ./
+          rm -f "$ZIP"
+          test -f index.html
+          test -f sw.js
+          grep -qi "v332" sw.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alterações para publicar."
+            exit 0
+          fi
+          git commit -m "Publicar Centro v332 - IA dono, erros e alertas"
+          git push
