@@ -1,0 +1,148 @@
+name: Sincronizar e verificar v401 (Cloudflare para GitHub)
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v401.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Descarregar e verificar v401 do Cloudflare
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://culturaguinensi.pages.dev"
+          curl -fsSL "$BASE/sw.js" -o /tmp/sw.js
+          grep -q "v401-seta-menus-direita" /tmp/sw.js || { echo "Marcador v401 não encontrado em Production:"; head -c 500 /tmp/sw.js; exit 1; }
+          curl -fsSL "$BASE/index.html" -o index.html
+          python3 - <<'PY'
+          import os, re, subprocess, unicodedata
+          BASE='https://culturaguinensi.pages.dev'
+          raiz=['sw.js','ia.html','offline.html','robots.txt','sitemap.xml','llms.txt','manifest.webmanifest','_routes.json','_worker.js']
+          texto=open('index.html',encoding='utf-8',errors='ignore').read()
+          refs=sorted(set(re.findall(r'(?:src|href)=["\']([^"\'#]+)["\']', texto)))
+          assets=[r.split('?')[0].lstrip('./') for r in refs if r.split('?')[0].lstrip('./').startswith('assets/')]
+          assets += [a.split('?')[0] for a in re.findall(r'["\'](assets/[^"\']+)["\']', texto)]
+          alvos=sorted(set(raiz+assets))
+          ok=[]; avisos=[]
+          for caminho in alvos:
+              if caminho.endswith('.mp4'):
+                  continue
+              os.makedirs(os.path.dirname(caminho) or '.', exist_ok=True)
+              tmp='/tmp/dl.bin'
+              r=subprocess.run(['curl','-sSL','-w','%{http_code} %{content_type}',f'{BASE}/{caminho}','-o',tmp],capture_output=True,text=True)
+              codigo,_,tipo=r.stdout.partition(' ')
+              if codigo!='200':
+                  avisos.append(f'{caminho}: HTTP {codigo}'); continue
+              if not caminho.endswith(('.html','.htm')) and 'text/html' in tipo:
+                  avisos.append(f'{caminho}: fallback HTML ({tipo})'); continue
+              if os.path.getsize(tmp)==0:
+                  avisos.append(f'{caminho}: vazio'); continue
+              subprocess.run(['cp',tmp,caminho],check=True)
+              ok.append(caminho)
+          norm=''.join(c for c in unicodedata.normalize('NFD',texto.lower()) if unicodedata.category(c)!='Mn')
+          for termo in ['satelite','capa','regioes','natureza','geografia','centro','cultura','guinensi','imagens','menus','realista','literatura','pontuacao','seta']:
+              if termo not in norm:
+                  print(f'AVISO termo em falta no index: {termo}')
+          for proibido in ['Geography Now','History Matters','Brasil Escola','Manual do Mundo']:
+              if proibido in texto:
+                  raise SystemExit(f'Canal proibido encontrado: {proibido}')
+          videos=sorted(set(re.findall(r'assets/videos-riquezas-v384/[^"\' ]+\.mp4', texto)))
+          print(f'Vídeos referenciados: {len(videos)}')
+          for v in videos: print(' -',v)
+          if len(videos)!=16:
+              raise SystemExit(f'Esperados 16 vídeos, encontrados {len(videos)}')
+          os.makedirs('assets/videos-riquezas-v384',exist_ok=True)
+          for f in os.listdir('assets/videos-riquezas-v384'):
+              p=f'assets/videos-riquezas-v384/{f}'
+              if f.endswith('.mp4') and p not in videos:
+                  os.remove(p); print('Removido vídeo antigo:',p)
+          for v in videos:
+              subprocess.run(['curl','-fsSL',f'{BASE}/{v}','-o',v],check=True)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as s:
+              s.write('## v401 seta menus direita\n\n')
+              s.write(f"- Ficheiros sincronizados (sem vídeos): {len(ok)}\n")
+              s.write(f"- Vídeos: {len(videos)}\n")
+              s.write(f"- YouTube embeds: {texto.count('youtube.com/embed')}\n")
+              s.write(f"- Ocorrências satélite: {norm.count('satelite')}\n")
+              s.write(f"- Ocorrências realista: {norm.count('realista')}\n")
+              s.write(f"- Ocorrências pontuação: {norm.count('pontuacao')}\n")
+              s.write(f"- Ocorrências seta: {norm.count('seta')}\n")
+              s.write(f"- Tabelas: {texto.count('<table')}\n")
+              if avisos:
+                  s.write('\n### Avisos\n\n')
+                  for a in avisos: s.write(f'- {a}\n')
+          PY
+
+      - name: Verificar Range 206, duração e imagem dos 16 vídeos
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://culturaguinensi.pages.dev"
+          GH="https://gwsbpt-art.github.io/culturaguinensi"
+          {
+            echo ""
+            echo "| Vídeo | Cloudflare Range | GitHub Pages Range | Duração (s) | Imagem | Bytes |"
+            echo "|---|---|---|---:|---|---:|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          falhas=0; gh_ok=0; total=0
+          for f in assets/videos-riquezas-v384/*.mp4; do
+            total=$((total+1))
+            codigo=$(curl -s -o /tmp/parte.bin -w '%{http_code}' -H 'Range: bytes=100000-100999' "$BASE/$f")
+            tamanho_parte=$(stat -c%s /tmp/parte.bin)
+            gh_codigo=$(curl -s -o /dev/null -w '%{http_code}' -H 'Range: bytes=100000-100999' "$GH/$f" || echo 000)
+            if [ "$gh_codigo" = "206" ]; then gh_ok=$((gh_ok+1)); fi
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+            dim=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$f")
+            bytes=$(stat -c%s "$f")
+            echo "| $f | $codigo ($tamanho_parte B) | $gh_codigo | $dur | $dim | $bytes |" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$codigo" != "206" ] || [ "$tamanho_parte" != "1000" ]; then
+              echo "Range falhou: $f HTTP $codigo, $tamanho_parte bytes"
+              falhas=$((falhas+1))
+            fi
+          done
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Range Cloudflare 206: $((total-falhas))/$total; Range GitHub Pages 206: $gh_ok/$total" >> "$GITHUB_STEP_SUMMARY"
+          echo "GH206=$gh_ok/$total"
+          [ "$total" = "16" ] || { echo "Total de vídeos diferente de 16: $total"; exit 1; }
+          [ "$falhas" = "0" ] || exit 1
+
+      - name: Publicar sincronização no GitHub
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ficheiros="index.html sw.js ia.html offline.html robots.txt sitemap.xml llms.txt manifest.webmanifest _routes.json _worker.js"
+          for tentativa in 1 2 3 4 5; do
+            git add -f -A -- $ficheiros assets 2>/dev/null || git add -f -A -- assets
+            if git diff --cached --quiet; then
+              echo "Sem alterações para sincronizar."
+              exit 0
+            fi
+            git commit -m "Sincronizar v401 seta menus direita do Cloudflare"
+            if git push origin HEAD:main; then
+              echo "Sincronização publicada."
+              exit 0
+            fi
+            echo "Push rejeitado; a atualizar a partir de origin/main (tentativa $tentativa)."
+            git fetch origin main
+            git reset --soft origin/main
+          done
+          echo "Não foi possível publicar a sincronização após 5 tentativas."
+          exit 1
