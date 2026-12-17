@@ -1,0 +1,44 @@
+name: Sincronizar v368 media otimizada do Cloudflare Pages
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v368.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar v368 do Pages e sincronizar
+        run: |
+          set -e
+          base="https://culturaguinensi.pages.dev"
+          curl -fsSL "$base/sw.js?sync=v368" -o /tmp/sw.js
+          grep -q "v368-media" /tmp/sw.js
+          curl -fsSL "$base/index.html?sync=v368" -o /tmp/index-ref.html
+          grep -q "20261217v368" /tmp/index-ref.html
+          files="index.html ia.html conta.html entrar.html ia-app.html offline.html privacidade.html sw.js _worker.js _routes.json wrangler.toml INSTRUCOES-DEPLOY-IA.md manifest.webmanifest robots.txt sitemap.xml llms.txt assets/css/style.css assets/js/app.js assets/js/ia.js assets/js/data.js assets/js/content.js assets/js/search.js assets/js/chat.js assets/app.js assets/style.css assets/ia.js assets/data.js"
+          for f in $files; do
+            mkdir -p "$(dirname "$f")"
+            if curl -fsSL "$base/$f?sync=v368" -o "/tmp/dl"; then
+              if grep -qi "<!doctype html" /tmp/dl && [[ "$f" != *.html ]]; then echo "ignorado fallback $f";
+              elif [[ "$f" == *.html && "$f" != "index.html" ]] && cmp -s /tmp/dl /tmp/index-ref.html; then echo "ignorado fallback $f";
+              else cp /tmp/dl "$f"; echo "ok $f"; fi
+            else echo "falhou $f (mantido)"; fi
+          done
+          grep -rhoE 'assets/[A-Za-z0-9._/-]+' index.html ia.html assets/js assets/css assets/app.js assets/data.js assets/ia.js 2>/dev/null | sort -u > /tmp/lista.txt || true
+          echo "assets referenciados: $(wc -l < /tmp/lista.txt)"
+          while read -r f; do
+            [ -z "$f" ] && continue
+            case "$f" in *.js|*.css) continue;; esac
+            mkdir -p "$(dirname "$f")"
+            if curl -fsSL "$base/$f?sync=v368" -o "/tmp/dl2"; then
+              if grep -qi "<!doctype html" /tmp/dl2; then echo "ignorado fallback $f"; else cp /tmp/dl2 "$f"; echo "ok $f"; fi
+            else echo "falhou $f (mantido)"; fi
+          done < /tmp/lista.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Sem alteracoes"; else git commit -m "Sincronizar v368 media otimizada do Cloudflare Pages (bindings preservados)"; git push; fi
