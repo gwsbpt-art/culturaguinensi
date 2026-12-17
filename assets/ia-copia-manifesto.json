@@ -1,1 +1,309 @@
-{"schema": "centro-cultura-guinensi/ia-copia-manifesto/v1", "versao": "v384", "dono": "Suleimane Baldé", "algoritmo": "SHA-256", "nota": "Hashes dos ficheiros principais desta cópia. Este manifesto não se inclui a si próprio; o hash do ZIP final deve ser guardado junto da cópia. Sem segredos.", "ficheiros": [{"ficheiro": "index.html", "bytes": 8563158, "sha256": "af5f78349d46c8a37d9ea1ced84ebd65c099a6ab00736eeabc5e7ecf7bbfa22b"}, {"ficheiro": "ia.html", "bytes": 68754, "sha256": "252e1754764cc0c42e53ea0f946628aee3c8edd22e498299a299a8141febd22f"}, {"ficheiro": "_worker.js", "bytes": 71815, "sha256": "221bfb67486d7b7162f80bda1dd8db07e4d15b729d01e76a10332c94a383acb9"}, {"ficheiro": "_routes.json", "bytes": 61, "sha256": "875208beeb02398614dd2f6dc8779c9261719bbf4f786a4464028dc2a191b29d"}, {"ficheiro": "functions/api/owner.js", "bytes": 31039, "sha256": "082dff1d6cadef1f53ef7bac4578ee93f288f21d6420d14d5606b8d88f391512"}, {"ficheiro": "functions/api/noticias.js", "bytes": 5731, "sha256": "37ef8666f7ce5f64d498a279552a4a9e0a77ef33412a0fe598ba913ffad5fbf2"}, {"ficheiro": "worker/ia-core.js", "bytes": 32168, "sha256": "419b9d2383e3e81340eac650b05f27c0eccf1f4daf8305bb6ca5fadd2feaf1d9"}, {"ficheiro": "assets/ia-index.json", "bytes": 635024, "sha256": "af4efcfd093e77368686490c6ed53dd43d571638bcd8ce3e921bc81d2c7281a7"}, {"ficheiro": "assets/ia-nucleo.json", "bytes": 6388, "sha256": "1ed4709ef5409edbc1baa2b3c04905a79bea576a76ec26312975200c684acba7"}, {"ficheiro": "assets/ia-capacidades.json", "bytes": 4572, "sha256": "9a04a53b06631febeb4de6be95132bef4e1eebf31f735f19e1d5cb7d5d475990"}, {"ficheiro": "assets/ia-propriedade.json", "bytes": 2514, "sha256": "0646485b994131c694ae128b11ab5375e0f43dea2a81d3f72d75408f025ae66b"}, {"ficheiro": "assets/downloads/site-completo.pdf", "bytes": 9452469, "sha256": "eb4e5684696dde8991750c2ca7bf7dae92ebf664b47cd7c9a1be4441b3010244"}, {"ficheiro": "PROPRIEDADE-E-CONTROLO-IA.md", "bytes": 3325, "sha256": "030e762a1ae33b2d3e44c29d4765433fd07875957eae69e4f777cf379d451812"}, {"ficheiro": "LICENCAS-TERCEIROS.md", "bytes": 2230, "sha256": "0e77d636245aed769248f8e015072a8be1539ce687e45d68290942411fb612f5"}, {"ficheiro": "COPIA-RESTAURO-MIGRACAO-IA.md", "bytes": 3735, "sha256": "996effeb12a9478629389f14dba9140fee6df9313c1664d1b03e24b68498e84f"}, {"ficheiro": "INSTRUCOES-DEPLOY-IA.md", "bytes": 21746, "sha256": "01869839d3b5848fdb886cf824628053b5092d288e99539a80996879f9434086"}, {"ficheiro": "sw.js", "bytes": 5887, "sha256": "2397d258f911d076b0e0d9c9fa2a7655e57f15e6cb4281a5e426e2c3a562a34b"}, {"ficheiro": "CLERK-CONTAS-IA.md", "bytes": 2760, "sha256": "69a362f3ab77054dd659156b1824420579e6fb53d4cb19babf7be181a698bc75"}, {"ficheiro": "worker/testes-clerk-v359.mjs", "bytes": 5322, "sha256": "e2d0b83d1578e2368c83bc200babffd79c940322405fc7c1139b988cdda8d516"}, {"ficheiro": "worker/testes-v362.mjs", "bytes": 2235, "sha256": "4381c3c5c74cd34ace4a82bb5619ce7e0fc8834fe47ca06e4c1c8012ea05140d"}, {"ficheiro": "worker/testes-v363.mjs", "bytes": 1614, "sha256": "ae3a60b28ae6db2824bb9fc7b17ef1c9365cc4e387af7b937deb9b910266d805"}, {"ficheiro": "worker/testes-v370.mjs", "bytes": 1230, "sha256": "8a909a0b19f5d0f74ed0f023b132b4c6bbc98ef345bd9fa0a823f68d9aaa4f47"}, {"ficheiro": "assets/downloads/livro-lingua-guinensi.pdf", "bytes": 31586, "sha256": "c4f6f84d1723296389e12ea62aac7db814ced59063904c80f76087f892defb49"}]}
+{
+  "schema": "centro-cultura-guinensi/ia-copia-manifesto/v1",
+  "versao": "v416",
+  "dono": "Suleimane Baldé",
+  "algoritmo": "SHA-256",
+  "nota": "Hashes dos ficheiros principais desta cópia. Este manifesto não se inclui a si próprio; o hash do ZIP final deve ser guardado junto da cópia. Sem segredos.",
+  "ficheiros": [
+    {
+      "ficheiro": "index.html",
+      "bytes": 8030612,
+      "sha256": "8e3069bd5cb77e2f5f8577672d2cd86b49eb03b29f8b7bdbd51caa72a2487ca3"
+    },
+    {
+      "ficheiro": "ia.html",
+      "bytes": 74995,
+      "sha256": "e0230f09e8ba988cf4114148336a189b86a32e27792625d1062bc73fb572c5f2"
+    },
+    {
+      "ficheiro": "_worker.js",
+      "bytes": 75794,
+      "sha256": "a8a8d4e3240206d041d4c950995abb6dfefc78cc0afefa594f6a016ad4a2f633"
+    },
+    {
+      "ficheiro": "_routes.json",
+      "bytes": 107,
+      "sha256": "b9f2f89eefdb1aed1b5ba8761acfc417150e3bb0a2c9d081c9053ecdfc64fd8b"
+    },
+    {
+      "ficheiro": "functions/api/owner.js",
+      "bytes": 31039,
+      "sha256": "082dff1d6cadef1f53ef7bac4578ee93f288f21d6420d14d5606b8d88f391512"
+    },
+    {
+      "ficheiro": "functions/api/noticias.js",
+      "bytes": 5731,
+      "sha256": "79a53aea79d56b273ff53a69694ee96c05c3c598f146b17928e775d1714cdbbc"
+    },
+    {
+      "ficheiro": "worker/ia-core.js",
+      "bytes": 32168,
+      "sha256": "419b9d2383e3e81340eac650b05f27c0eccf1f4daf8305bb6ca5fadd2feaf1d9"
+    },
+    {
+      "ficheiro": "assets/ia-index.json",
+      "bytes": 646207,
+      "sha256": "6af04d2babf6e456a0fe06246509a5da0bcf74b581fe8e6ed4e892c703bba6db"
+    },
+    {
+      "ficheiro": "assets/ia-nucleo.json",
+      "bytes": 6199,
+      "sha256": "7fa2fb3d70ab9838eb1c72e7543531d788c27165bd8ebe38224effd54be4456c"
+    },
+    {
+      "ficheiro": "assets/ia-capacidades.json",
+      "bytes": 4354,
+      "sha256": "01605894bfb78e0c5900f21cfe5dd8c42bf147d8878144d91afbf42077ab5c54"
+    },
+    {
+      "ficheiro": "assets/ia-propriedade.json",
+      "bytes": 2439,
+      "sha256": "6bc06a8a52d93c403be219761f13255d26a796080fd525770f4f0c82744f2815"
+    },
+    {
+      "ficheiro": "assets/downloads/site-completo.pdf",
+      "bytes": 12056688,
+      "sha256": "0743b7613aec08117843fa5596ad824a6227bcf3bffce0a017826f41a5ac591b"
+    },
+    {
+      "ficheiro": "PROPRIEDADE-E-CONTROLO-IA.md",
+      "bytes": 3325,
+      "sha256": "030e762a1ae33b2d3e44c29d4765433fd07875957eae69e4f777cf379d451812"
+    },
+    {
+      "ficheiro": "LICENCAS-TERCEIROS.md",
+      "bytes": 2230,
+      "sha256": "0e77d636245aed769248f8e015072a8be1539ce687e45d68290942411fb612f5"
+    },
+    {
+      "ficheiro": "COPIA-RESTAURO-MIGRACAO-IA.md",
+      "bytes": 3735,
+      "sha256": "996effeb12a9478629389f14dba9140fee6df9313c1664d1b03e24b68498e84f"
+    },
+    {
+      "ficheiro": "INSTRUCOES-DEPLOY-IA.md",
+      "bytes": 21746,
+      "sha256": "01869839d3b5848fdb886cf824628053b5092d288e99539a80996879f9434086"
+    },
+    {
+      "ficheiro": "sw.js",
+      "bytes": 5887,
+      "sha256": "c0ccf2774961d22055913bd06ea9c09a47e3f01355d9d1fb982d943b876ef276"
+    },
+    {
+      "ficheiro": "CLERK-CONTAS-IA.md",
+      "bytes": 2760,
+      "sha256": "69a362f3ab77054dd659156b1824420579e6fb53d4cb19babf7be181a698bc75"
+    },
+    {
+      "ficheiro": "worker/testes-clerk-v359.mjs",
+      "bytes": 5322,
+      "sha256": "e2d0b83d1578e2368c83bc200babffd79c940322405fc7c1139b988cdda8d516"
+    },
+    {
+      "ficheiro": "worker/testes-v362.mjs",
+      "bytes": 2235,
+      "sha256": "4381c3c5c74cd34ace4a82bb5619ce7e0fc8834fe47ca06e4c1c8012ea05140d"
+    },
+    {
+      "ficheiro": "worker/testes-v363.mjs",
+      "bytes": 1614,
+      "sha256": "ae3a60b28ae6db2824bb9fc7b17ef1c9365cc4e387af7b937deb9b910266d805"
+    },
+    {
+      "ficheiro": "worker/testes-v370.mjs",
+      "bytes": 1230,
+      "sha256": "8a909a0b19f5d0f74ed0f023b132b4c6bbc98ef345bd9fa0a823f68d9aaa4f47"
+    },
+    {
+      "ficheiro": "assets/downloads/livro-lingua-guinensi.pdf",
+      "bytes": 31586,
+      "sha256": "c4f6f84d1723296389e12ea62aac7db814ced59063904c80f76087f892defb49"
+    },
+    {
+      "ficheiro": "worker/testes-v392.mjs",
+      "bytes": 3638,
+      "sha256": "a52b947891df36844f1790d2fbe35d2f462be4048c35c052dcad9de40a6fa34b"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/bafata-rio-geba.jpg",
+      "bytes": 420309,
+      "sha256": "4610b497eea2d79e9ba6eec048803275f3ecf16566e82966f35e4787f32d33d9"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/bijagos-nasa.jpg",
+      "bytes": 339294,
+      "sha256": "bb65bcb9285ab5560d57574ebebeb660ce1534436d29d5a0daf142985988387e"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/bissau-estuario-geba.jpg",
+      "bytes": 432294,
+      "sha256": "ff7ae785290c26e0b69e59e9bc96e2a3cd779612720ef1b52e821d07ea6a5000"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/bolanhas-mansoa.jpg",
+      "bytes": 398903,
+      "sha256": "d7b1fd01d98af7d51e55b69f3deee73deffbe7bf99a3a7b45909a669cf4d4efc"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/farim-rio-cacheu.jpg",
+      "bytes": 416062,
+      "sha256": "e56559b95888ec6a520dcd32ad2e2909e57715f794879c5afb6bcfc3e730f314"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/floresta-cantanhez.jpg",
+      "bytes": 397650,
+      "sha256": "2fdb13d44fff533614fc840231020789b93827dfd6f4bab12b55c7d69eef959f"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/guine-bissau-satelite-capa.jpg",
+      "bytes": 717347,
+      "sha256": "1511e3e63a94fc28d5b9cf985a102e30b69969d8322f2de732310fb05922550d"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/guine-bissau-satelite-fundo.jpg",
+      "bytes": 165900,
+      "sha256": "e67f5c67b38342c6940c47d7b4e3e425b44c9cfc27a81a77e8376e137ea0d077"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/guine-bissau-satelite-pais.jpg",
+      "bytes": 1239621,
+      "sha256": "969efb293174be11ac66c409ca481926acecd02fb8e6691f0ffda045a18edc77"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/lagoas-cufada.jpg",
+      "bytes": 399319,
+      "sha256": "14d4c7f5eeb34f1d96da93d3f43004b38e23e53b52ff376f5c5b7cee6c715dc1"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/mercado-bandim.jpg",
+      "bytes": 426554,
+      "sha256": "08d3836d8c9f0f021993238dd9296323a658e0530a896c23a5720ebf988c854f"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/planalto-boe.jpg",
+      "bytes": 453262,
+      "sha256": "26fd009479931f36e2e7b692fce5ad6a92537b71218200119ef528a34b02d56a"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/rio-cacheu-mangais.jpg",
+      "bytes": 422114,
+      "sha256": "8fd64466383c164116592e685f0f7c1a8bd83f5dee16406d1804e68d0e2e1b30"
+    },
+    {
+      "ficheiro": "assets/satelite-v394/varela-costa.jpg",
+      "bytes": 325465,
+      "sha256": "a6946b868db22f2953be9be5da34d935e6fc9005d017e73726b042e19c90d083"
+    },
+    {
+      "ficheiro": "worker/testes-v397.mjs",
+      "bytes": 3848,
+      "sha256": "e54b0ef5011a26e3b083a815cfee132c61ff23b75c85aeef08fb73dec8ab1b3b"
+    },
+    {
+      "ficheiro": "worker/testes-v398.mjs",
+      "bytes": 2973,
+      "sha256": "0f9352f45e7375b068d8fd1d773b9dec1e98958fa7385b00a485b1af20783ec0"
+    },
+    {
+      "ficheiro": "worker/testes-v399.mjs",
+      "bytes": 3218,
+      "sha256": "f29faa7286e2299e9e8c8eb9cf6c744c8a8666c77db6514e0dfb127abad01d24"
+    },
+    {
+      "ficheiro": "PONTUACAO-GUINENSI-V400.md",
+      "bytes": 2769,
+      "sha256": "44e4a8731a9fd554eba81ee26a354db20e5308d7c0dbfdafc533d5016bdb1fa9"
+    },
+    {
+      "ficheiro": "worker/testes-v400.mjs",
+      "bytes": 2891,
+      "sha256": "62d4cb5e240bbba78e57f8805ca17870e5fd7fd984c92546a1759fd0aeaba5da"
+    },
+    {
+      "ficheiro": "worker/testes-v401.mjs",
+      "bytes": 2512,
+      "sha256": "c1016e23dfecf88dd1640a166d3a8b197d49c60dd0138f9e3fab356c36c57d4b"
+    },
+    {
+      "ficheiro": "worker/testes-v402.mjs",
+      "bytes": 2712,
+      "sha256": "0a484bb542b7b708662d5fb64a08780953b8c4b826a9b1d962f2ab70d3b09a83"
+    },
+    {
+      "ficheiro": "worker/testes-v403.mjs",
+      "bytes": 2708,
+      "sha256": "9c91e629f05d0e769e73267cfc0cbd5ed81e8c4f6a3e8fbf9de93a18baa1a4ed"
+    },
+    {
+      "ficheiro": "worker/testes-v405.mjs",
+      "bytes": 3739,
+      "sha256": "2673567a88c54518c2d7a8a5f5a5af523007869d8767e8832f93e6117e31da3f"
+    },
+    {
+      "ficheiro": "assets/videos-riquezas-v384/N5-hipopotamos-tartarugas-bijagos-narrado.mp4",
+      "bytes": 4798620,
+      "sha256": "2dddc73f424f2db72c25cb379e86937bf1dcdd1f622775cde2ff2f8dc399f82d"
+    },
+    {
+      "ficheiro": "assets/videos-riquezas-v384/N5-hipopotamos-tartarugas-bijagos-narrado.jpg",
+      "bytes": 73015,
+      "sha256": "e276e5aa483704e585d1fd9a368e07b8811273dee7d5326195809216ad45b16d"
+    },
+    {
+      "ficheiro": "worker/testes-v406.mjs",
+      "bytes": 4617,
+      "sha256": "095458da37e3bbc53266b647cade69e65301703fef6ad60fa957cfa97232bc11"
+    },
+    {
+      "ficheiro": "worker/testes-v407.mjs",
+      "bytes": 4991,
+      "sha256": "2e78830bdaaa33d5a5175047b0204a6f3685a0c6a4272ebb62b4f3bdcafbdf9c"
+    },
+    {
+      "ficheiro": "worker/testes-v408.mjs",
+      "bytes": 5460,
+      "sha256": "befbb871cc712c37284d800ccef741b2130c11abfb07e207d845dc8affe8998a"
+    },
+    {
+      "ficheiro": "worker/testes-v409.mjs",
+      "bytes": 5772,
+      "sha256": "9eb325a11b3ed7287c289be6dd1158c8a3954cf6999f3169f9c5bd947f872e1d"
+    },
+    {
+      "ficheiro": "worker/testes-v410.mjs",
+      "bytes": 5961,
+      "sha256": "930cb73c6fb319ca119877d242d97849e472bbbc80a741f7d813fcdabb774b3e"
+    },
+    {
+      "ficheiro": "worker/testes-v411.mjs",
+      "bytes": 5931,
+      "sha256": "f3646d91bbae17f100f1db7f571258777fad6635bfcc8af82ef6a877aef578c4"
+    },
+    {
+      "ficheiro": "worker/testes-v412.mjs",
+      "bytes": 6202,
+      "sha256": "815334b3048ce98abfebda3826f85610d52da3aee45482d6ef0715badf18cbec"
+    },
+    {
+      "ficheiro": "worker/testes-v413.mjs",
+      "bytes": 6546,
+      "sha256": "c7712b8fc011314c0c70949ea2373ccdadee22deecf128200794a43706ef4281"
+    },
+    {
+      "ficheiro": "worker/testes-v414.mjs",
+      "bytes": 6752,
+      "sha256": "2183c72bb6f86d52d8ce0926909a4ba096f2a9b36507ce6bbf4e53f2b9a5894d"
+    },
+    {
+      "ficheiro": "worker/testes-v415.mjs",
+      "bytes": 6937,
+      "sha256": "77cef805e901bec97e2254544edbf0ad340238326542421068a7ec682fd3ffc1"
+    },
+    {
+      "ficheiro": "worker/testes-v416.mjs",
+      "bytes": 7163,
+      "sha256": "7b013c9d45d10e3bb3a959c0fbe6cfaaa200820e92359d5ce97b2620dbc4039d"
+    }
+  ]
+}

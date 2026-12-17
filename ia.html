@@ -712,5 +712,52 @@ input,textarea,select{border-color:rgba(8,47,73,.34)!important}
 input:focus,textarea:focus,select:focus{border-color:var(--cc-teal)!important}
 :focus-visible{outline:3px solid var(--cc-coral)!important;outline-offset:3px!important}
 </style>
+<style id="v406-fundo-mais-zoom">
+/* v406: mesmo fundo de satélite mais aproximado também na app IA GW */
+body{background-size:max(180vw,371vh) auto!important;background-position:center 42%!important}
+@media(max-width:700px){body{background-size:max(220vw,453vh) auto!important;background-position:center 42%!important}}
+</style>
+<style id="v407-descricoes-visuais-menus">/* v407: fundo mantido; descrições visuais dos menus estão no site */</style>
+<style id="v408-capa-zoom-setores-tabancas">/* v408: zoom por níveis está na capa do site; app mantida */</style>
+<style id="v409-fundo-capa-todo-site">
+/* v409: fundo da capa também nos fundos da app IA GW, com véu legível */
+:root{--v409-satelite:url("assets/satelite-v394/guine-bissau-satelite-capa.jpg")}
+main,section,.painel,.cartao,.card{background-image:linear-gradient(rgba(255,252,244,.86),rgba(255,252,244,.86)),var(--v409-satelite)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+header,footer{background-image:linear-gradient(rgba(6,34,56,.93),rgba(6,34,56,.93)),var(--v409-satelite)!important;background-size:cover!important;background-position:center!important}
+input,select,textarea{background-color:rgba(255,255,255,.94)!important}
+</style>
+<style id="v410-cartoes-transparentes">
+/* v410: cartões da app transparentes sem perder a cor, legíveis no satélite */
+main,section,.painel,.cartao,.card{background-image:linear-gradient(rgba(255,252,244,.56),rgba(255,252,244,.56)),var(--v409-satelite)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);text-shadow:0 1px 2px rgba(255,252,244,.65)}
+header,footer{background-image:linear-gradient(rgba(6,34,56,.68),rgba(6,34,56,.68)),var(--v409-satelite)!important;text-shadow:0 1px 3px rgba(3,20,36,.75)}
+input,select,textarea{background-color:rgba(255,255,255,.88)!important}
+</style>
+<style id="v411-vidro-fosco">
+/* v411: vidro fosco na app, cor original translúcida */
+main,section,.painel,.cartao,.card{background-image:none!important;background-color:rgba(255,252,244,.46)!important;backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);text-shadow:0 1px 2px rgba(255,252,244,.70)}
+header,footer{background-image:none!important;background-color:rgba(6,34,56,.56)!important;backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);text-shadow:0 1px 3px rgba(3,20,36,.80)}
+input,select,textarea{background-color:rgba(255,255,255,.72)!important;backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)}
+</style>
+<style id="v412-nomes-computador">/* v412: nomes na capa conforme computador/telemóvel estão no site; app mantida */</style>
+<style id="v413-pins-clicaveis">/* v413: pins clicáveis estão na capa do site; app mantida */</style>
+<style id="v414-pin-tudo-area">/* v414: painel da área está na capa do site; app mantida */</style>
+<style id="v415-fundo-movel-pais">
+/* v415: fundo da app a deslizar por todo o país */
+@keyframes v415-deslizar-pais{0%{background-position:18% 38%}18%{background-position:38% 28%}36%{background-position:62% 34%}54%{background-position:84% 42%}72%{background-position:58% 66%}88%{background-position:30% 72%}100%{background-position:18% 38%}}
+body{animation:v415-deslizar-pais 90s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){body{animation:none}}
+</style>
+<style id="v416-imagens-cartoes-deslizar">img{animation:v416-imagem-deslizar 18s ease-in-out infinite}@keyframes v416-imagem-deslizar{0%{transform:scale(1.08) translate(-2.5%,-1.5%)}50%{transform:scale(1.12) translate(2.5%,1.5%)}100%{transform:scale(1.08) translate(-2.5%,-1.5%)}}@media(prefers-reduced-motion:reduce){img{animation:none}}</style>
+<div hidden data-v416="Versão v416: imagens dos cartões animadas a deslizar"></div>
+<div hidden data-v415="Versão v415: fundo móvel a deslizar por todo o país"></div>
+<div hidden data-v414="Versão v414: pin mostra tudo sobre a área; app mantida"></div>
+<div hidden data-v413="Versão v413: pins do mapa clicáveis para Geografia; app mantida"></div>
+<div hidden data-v412="Versão v412: nomes das regiões e setores no computador, só região atual no telemóvel; app mantida"></div>
+<div hidden data-v411="Versão v411: vidro fosco tipo barra de pesquisa, cor original dos cartões translúcida sobre o satélite"></div>
+<div hidden data-v410="Versão v410: menus, submenus e cartões transparentes sem perder a cor, legíveis sobre o fundo de satélite"></div>
+<div hidden data-v409="Versão v409: fundo da capa de satélite em todo o site e nos fundos da app IA GW, com véu legível"></div>
+<div hidden data-v408="Versão v408: capa do site com zoom região, setores, secções e tabancas; app mantida"></div>
+<div hidden data-v407="Versão v407: descrições visuais em todos os menus do site; fundo da app mantido"></div>
+<div hidden data-v406="Fundo de satélite da app IA GW com mais zoom, aproximado e legível"></div>
 <div hidden data-v405="Linhas separadoras do texto e dos menus transparentes também na app IA GW, com legibilidade preservada"></div></body>
 </html>
