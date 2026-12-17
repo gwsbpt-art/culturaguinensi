@@ -1,0 +1,30 @@
+name: Sincronizar v367 musicas youtube do Cloudflare Pages
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v367.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar v367 do Pages e sincronizar
+        run: |
+          set -e
+          base="https://culturaguinensi.pages.dev"
+          curl -fsSL "$base/sw.js?sync=v367" -o /tmp/sw.js
+          grep -q "v367-musicas-youtube" /tmp/sw.js
+          files="index.html ia.html sw.js _worker.js _routes.json wrangler.toml INSTRUCOES-DEPLOY-IA.md testes-v367-musicas-youtube.html manifest.webmanifest robots.txt sitemap.xml llms.txt assets/css/style.css assets/js/app.js assets/js/ia.js assets/js/data.js assets/js/content.js assets/js/search.js assets/js/chat.js assets/app.js assets/style.css assets/ia.js assets/data.js"
+          for f in $files; do
+            mkdir -p "$(dirname "$f")"
+            if curl -fsSL "$base/$f?sync=v367" -o "/tmp/dl"; then
+              if grep -qi "<!doctype html" /tmp/dl && [[ "$f" != *.html ]]; then echo "ignorado fallback $f"; else cp /tmp/dl "$f"; echo "ok $f"; fi
+            else echo "falhou $f (mantido)"; fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Sem alterações"; else git commit -m "Sincronizar v367 músicas YouTube do Cloudflare Pages (bindings preservados)"; git push; fi
