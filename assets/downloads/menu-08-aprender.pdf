@@ -3214,7 +3214,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <nav class="gov-menu" id="menuGuias" aria-label="Menu, site, app, conta e os doze menus" hidden>
     <div class="wrap"><div class="topo-acoes menu-acoes" aria-label="Site, app, conta e entrar">
-    <a class="topo-btn topo-btn-site" href="assets/downloads/site-completo.pdf?v=20261217v368" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo" title="Descarregar o site"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.4 3.2h3.2v6.1h3.4L12 15.2 7 9.3h3.4z"/><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M4.2 16.4v2.1a2.7 2.7 0 0 0 2.7 2.7h10.2a2.7 2.7 0 0 0 2.7-2.7v-2.1"/></svg><span class="topo-rotulo" aria-hidden="true">Site</span></a>
+    <a class="topo-btn topo-btn-site" href="assets/downloads/site-completo.pdf?v=20261217v370" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo" title="Descarregar o site"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.4 3.2h3.2v6.1h3.4L12 15.2 7 9.3h3.4z"/><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M4.2 16.4v2.1a2.7 2.7 0 0 0 2.7 2.7h10.2a2.7 2.7 0 0 0 2.7-2.7v-2.1"/></svg><span class="topo-rotulo" aria-hidden="true">Site</span></a>
     <a class="topo-btn topo-btn-app" href="#instalar-app" id="topoApp" aria-label="Descarregar a app, ver os passos para instalar" title="Instalar a aplicação"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.8" y="2.4" width="10.4" height="19.2" rx="3.1" fill="none" stroke="currentColor" stroke-width="2.5"/><path fill="currentColor" d="M10.9 6.6h2.2v3.9h2.3L12 14.3l-3.4-3.8h2.3z"/><circle cx="12" cy="18.3" r="1.25" fill="currentColor"/></svg><span class="topo-rotulo" aria-hidden="true">Aplicação</span></a>
     <button class="topo-btn topo-btn-conta" type="button" id="topoConta" aria-label="Criar conta, palavra-passe e código de confirmação" title="Criar conta"><img loading="eager" class="topo-conta-foto" id="topoContaFoto" alt="" hidden decoding="async"><span class="topo-conta-iniciais" id="topoContaIniciais" aria-hidden="true" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.2" cy="7.8" r="4.1" fill="currentColor"/><path fill="currentColor" d="M2.8 20.6c.5-3.9 3.6-6.3 7.4-6.3 1.8 0 3.4.55 4.7 1.55l-1.15 4.75z"/><circle cx="17.9" cy="17.4" r="4.6" fill="#fff"/><path d="M17.9 15.2v4.4M15.7 17.4h4.4" fill="none" stroke="#16160e" stroke-width="2.1" stroke-linecap="round"/></svg><span class="topo-rotulo" aria-hidden="true">Conta</span></button>
     <button class="topo-btn topo-btn-entrar" type="button" id="topoEntrar" aria-label="Entrar, já tenho conta" title="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg><span class="topo-rotulo" aria-hidden="true">Entrar</span></button>
@@ -6053,7 +6053,7 @@ if($('ia-verificar-site'))$('ia-verificar-site').addEventListener('click',functi
  renderVerificacao({cache:'a verificar…',pdf:'a verificar…'});
  var extra={};
  var pCache=('caches' in window)?caches.keys().then(function(k){extra.cache=k.join(', ')||'sem cache';}).catch(function(){extra.cache='não foi possível ler';}):Promise.resolve(extra.cache='Cache API indisponível');
- var pPdf=fetch('assets/downloads/site-completo.pdf?v=20261217v368',{method:'HEAD'}).then(function(r){extra.pdf=r.ok?'respondeu '+r.status:'respondeu '+r.status;}).catch(function(){extra.pdf='não respondeu neste aparelho/rede';});
+ var pPdf=fetch('assets/downloads/site-completo.pdf?v=20261217v370',{method:'HEAD'}).then(function(r){extra.pdf=r.ok?'respondeu '+r.status:'respondeu '+r.status;}).catch(function(){extra.pdf='não respondeu neste aparelho/rede';});
  var pSw=('serviceWorker' in navigator)?navigator.serviceWorker.getRegistration().then(function(r){extra.cache=(extra.cache||'')+' · SW '+(r?'registado':'não registado');}).catch(function(){}):Promise.resolve();
  Promise.all([pCache,pPdf,pSw]).then(function(){renderVerificacao(extra);});
 });
@@ -7185,7 +7185,7 @@ attachAuth();
   </div>
   <p class="rodape-final"><a href="#topo">Voltar ao topo</a></p>
   <nav class="rodape-descarregar" aria-label="Descarregar o site e a app">
-    <a class="rodape-descarregar-btn" href="assets/downloads/site-completo.pdf?v=20261217v368" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo em PDF">
+    <a class="rodape-descarregar-btn" href="assets/downloads/site-completo.pdf?v=20261217v370" download="site-completo.pdf" data-descarregar="site completo" data-formato="PDF" aria-label="Descarregar o site completo em PDF">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.4 3.2h3.2v6.1h3.4L12 15.2 7 9.3h3.4z"/><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M4.2 16.4v2.1a2.7 2.7 0 0 0 2.7 2.7h10.2a2.7 2.7 0 0 0 2.7-2.7v-2.1"/></svg>
       <span aria-hidden="true">Site</span>
     </a>
@@ -11430,5 +11430,151 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <div hidden data-v368-personagens="Personagens de pele negra com diversidade de tons e cabelos; roteiro completo por tema de Educação Cívica; diálogos em balões dentro do vídeo"></div>
+<style id="v369-civica-3d">
+/* v369: Educação Cívica em 3D cinematográfico original (inspiração de estilo,
+   sem copiar reel, personagens nem marca). Profundidade, luz quente,
+   sombras suaves e câmara lenta sobre as cenas existentes. */
+.civica-cena{border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#fff8e7,#ffe9c9);box-shadow:0 18px 38px rgba(16,24,40,.28),0 4px 0 rgba(16,24,40,.9)}
+.civica-anim{position:relative;perspective:900px;background:radial-gradient(120% 90% at 50% 0%,#fff3d6 0%,#ffd9a0 42%,#f4a261 78%,#264653 130%);border-radius:22px;box-shadow:inset 0 0 0 3px rgba(16,24,40,.85),inset 0 -46px 60px rgba(38,70,83,.35),inset 0 34px 44px rgba(255,255,255,.45)}
+.civica-anim::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(60% 42% at 50% 18%,rgba(255,255,255,.55),transparent 70%),linear-gradient(180deg,rgba(16,24,40,.28),transparent 14%,transparent 86%,rgba(16,24,40,.38));mix-blend-mode:soft-light;z-index:3}
+.civica-anim::after{content:"CIVISMO EM 3D";position:absolute;top:10px;left:12px;z-index:4;padding:4px 10px;border-radius:999px;background:rgba(16,24,40,.82);color:#ffd91f;font-weight:950;font-size:.72rem;letter-spacing:.08em;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.civica-anim svg{filter:saturate(1.18) contrast(1.05) drop-shadow(0 14px 14px rgba(16,24,40,.35));transform-origin:50% 62%;animation:v369-camara 14s ease-in-out infinite alternate}
+@keyframes v369-camara{from{transform:scale(1) translateY(0) rotateX(0deg)}to{transform:scale(1.06) translateY(-4px) rotateX(1.6deg)}}
+.civica-anim .cena-rosto{filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.civica-anim .v319-balao,.civica-anim .v319-legenda{box-shadow:0 10px 22px rgba(16,24,40,.35);border-radius:16px}
+.v369-roteiro{margin:10px 0;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#ffffff,#fff3d6);box-shadow:0 12px 26px rgba(16,24,40,.22)}
+.v369-roteiro>summary{cursor:pointer;padding:12px 16px;background:linear-gradient(90deg,#172554,#264653);color:#fff;font-weight:950}
+.v369-roteiro ol{margin:0;padding:12px 18px 12px 40px}.v369-roteiro li{margin:8px 0;line-height:1.5}
+.v369-plano{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#ffd91f;color:#06283f;font-size:.78rem;font-weight:950}
+@media(max-width:560px){.civica-anim{aspect-ratio:4/5}}
+@media(prefers-reduced-motion:reduce){.civica-anim svg{animation:none}}
+</style>
+<script id="v369-civica-3d-js">
+(function(){
+'use strict';
+var tons=[['#8a5632','#5b3a22'],['#6f4527','#472a17'],['#7c4a2d','#54301c'],['#5d3a24','#3b2415'],['#96603a','#684023'],['#4e2f1d','#301b10']];
+function gradiente(svg,id,claro,escuro){
+ var ns='http://www.w3.org/2000/svg';
+ var defs=svg.querySelector('defs');
+ if(!defs){defs=document.createElementNS(ns,'defs');svg.insertBefore(defs,svg.firstChild);}
+ if(svg.querySelector('#'+id))return;
+ var g=document.createElementNS(ns,'radialGradient');
+ g.setAttribute('id',id);g.setAttribute('cx','38%');g.setAttribute('cy','30%');g.setAttribute('r','78%');
+ [['0%',claro],['62%',escuro],['100%',escuro]].forEach(function(p){
+  var s=document.createElementNS(ns,'stop');s.setAttribute('offset',p[0]);s.setAttribute('stop-color',p[1]);g.appendChild(s);});
+ defs.appendChild(g);
+}
+function aplicar(){
+ var n=0;
+ document.querySelectorAll('.civica-anim').forEach(function(fig){
+  fig.classList.add('v369-3d');fig.setAttribute('data-v369','3d-cinematografico-original');
+  var svg=fig.querySelector('svg');
+  fig.querySelectorAll('.cena-rosto').forEach(function(rosto){
+   var cabeca=rosto.previousElementSibling;
+   if(svg&&cabeca&&cabeca.tagName.toLowerCase()==='circle'){
+    var par=tons[n%tons.length];var id='v369-pele-'+(n%tons.length);
+    gradiente(svg,id,par[0],par[1]);
+    cabeca.setAttribute('fill','url(#'+id+')');
+    cabeca.setAttribute('data-v369-tom-pele',par[1]);
+    cabeca.setAttribute('stroke','rgba(255,214,165,.55)');cabeca.setAttribute('stroke-width','1.6');
+   }
+   n++;
+  });
+  if(fig.dataset.dialogo&&!fig.parentNode.querySelector(':scope > .v369-roteiro')){
+   try{
+    var falas=JSON.parse(fig.dataset.dialogo);
+    var d=document.createElement('details');d.className='v369-roteiro';
+    var titulo=(fig.closest('.civica-cena')?.querySelector('summary')?.textContent||'Educação Cívica').replace(/\s+/g,' ').trim();
+    d.innerHTML='<summary>🎬 Roteiro completo 3D — '+titulo+'</summary><ol>'+
+     falas.map(function(f,i){return '<li><span class="v369-plano">Plano '+(i+1)+'</span><strong>'+f.quem+':</strong> «'+f.texto+'»</li>';}).join('')+'</ol>';
+    fig.insertAdjacentElement('afterend',d);
+   }catch(e){}
+  }
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicar);else aplicar();
+})();
+</script>
+<div hidden data-v369="Educação Cívica em 3D cinematográfico original; personagens de pele negra expressivas com luz e profundidade; roteiros completos por plano; sem copiar reel, personagens nem marca"></div>
+
+<style id="v370-pele-mais-escura">
+/* v370: personagens da Educação Cívica com pele negra mais escura e rica.
+   A luz quente e o contorno luminoso mantêm rosto, olhos e boca legíveis
+   sem clarear os tons de pele. */
+.civica-anim{background:radial-gradient(120% 90% at 50% 0%,#ffe7bd 0%,#f7bd76 42%,#c96f32 78%,#1d3557 130%)}
+.civica-anim::before{background:radial-gradient(58% 40% at 50% 16%,rgba(255,226,178,.34),transparent 70%),linear-gradient(180deg,rgba(16,24,40,.22),transparent 14%,transparent 86%,rgba(16,24,40,.34))}
+.civica-anim .cena-rosto circle{fill:#fff7e8!important;stroke:#2a1208;stroke-width:.7}
+.civica-anim .cena-rosto path[fill="none"]{stroke:#ffcf9e!important}
+.civica-anim .v368-cabelo *{filter:drop-shadow(0 1px 1px rgba(255,190,120,.28))}
+.civica-anim .v370-brilho{pointer-events:none;mix-blend-mode:screen}
+</style>
+<script id="v370-pele-mais-escura-js">
+(function(){
+ 'use strict';
+ /* Seis tons negros escuros e quentes: luz localizada rica, base profunda. */
+ var tons=[
+  ['#5a2d18','#2a1208'],
+  ['#4a2413','#1f0d06'],
+  ['#63351d','#30170b'],
+  ['#3d1d0f','#180905'],
+  ['#6b3a20','#351a0d'],
+  ['#2f160b','#120604']
+ ];
+ var pelesAnteriores={'#f2c79b':1,'#8a5a33':1,'#6b4423':1,'#5c3a21':1};
+ function gradiente(svg,id,claro,escuro){
+  var ns='http://www.w3.org/2000/svg';
+  var defs=svg.querySelector('defs');
+  if(!defs){defs=document.createElementNS(ns,'defs');svg.insertBefore(defs,svg.firstChild);}
+  if(svg.querySelector('#'+id))return;
+  var g=document.createElementNS(ns,'radialGradient');
+  g.setAttribute('id',id);g.setAttribute('cx','36%');g.setAttribute('cy','28%');g.setAttribute('r','80%');
+  [['0%',claro],['54%',escuro],['100%',escuro]].forEach(function(par){
+   var stop=document.createElementNS(ns,'stop');
+   stop.setAttribute('offset',par[0]);stop.setAttribute('stop-color',par[1]);g.appendChild(stop);
+  });
+  defs.appendChild(g);
+ }
+ function aplicar(){
+  var n=0;
+  document.querySelectorAll('.civica-anim').forEach(function(fig,indiceFigura){
+   fig.classList.add('v370-pele-escura');
+   fig.setAttribute('data-v370','pele-negra-mais-escura-luz-quente');
+   var svg=fig.querySelector('svg'); if(!svg)return;
+   var cabecas=[];
+   fig.querySelectorAll('.cena-rosto').forEach(function(rosto){
+    var cabeca=rosto.previousElementSibling;
+    if(cabeca&&cabeca.tagName.toLowerCase()==='circle'&&cabecas.indexOf(cabeca)<0)cabecas.push(cabeca);
+   });
+   svg.querySelectorAll('circle').forEach(function(circulo){
+    var fill=(circulo.getAttribute('fill')||'').toLowerCase();
+    if(pelesAnteriores[fill]&&cabecas.indexOf(circulo)<0)cabecas.push(circulo);
+   });
+   cabecas.forEach(function(cabeca,indiceCabeca){
+    var par=tons[n%tons.length];
+    var id='v370-pele-'+indiceFigura+'-'+indiceCabeca;
+    gradiente(svg,id,par[0],par[1]);
+    cabeca.setAttribute('fill','url(#'+id+')');
+    cabeca.setAttribute('data-v370-tom-pele',par[1]);
+    cabeca.setAttribute('data-v370-luz-pele',par[0]);
+    cabeca.setAttribute('stroke','rgba(255,190,120,.78)');
+    cabeca.setAttribute('stroke-width','1.7');
+    var cx=parseFloat(cabeca.getAttribute('cx')),cy=parseFloat(cabeca.getAttribute('cy')),r=parseFloat(cabeca.getAttribute('r'));
+    if(isFinite(cx)&&isFinite(cy)&&isFinite(r)&&!cabeca.nextElementSibling?.classList?.contains('v370-brilho')){
+     var brilho=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+     brilho.setAttribute('class','v370-brilho');
+     brilho.setAttribute('cx',cx-r*.34);brilho.setAttribute('cy',cy-r*.42);
+     brilho.setAttribute('rx',Math.max(2.4,r*.34));brilho.setAttribute('ry',Math.max(1.7,r*.22));
+     brilho.setAttribute('fill','rgba(255,190,120,.30)');brilho.setAttribute('stroke','none');
+     brilho.setAttribute('transform','rotate(-24 '+(cx-r*.34)+' '+(cy-r*.42)+')');
+     cabeca.parentNode.insertBefore(brilho,cabeca.nextSibling);
+    }
+    n++;
+   });
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicar);else aplicar();
+})();
+</script>
+<div hidden data-v370="Educação Cívica 3D com personagens de pele negra mais escura e rica, diversidade de tons, luz quente e rosto legível; roteiros, vozes e som preservados"></div>
 </body>
 </html>
