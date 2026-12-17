@@ -1,1 +1,67 @@
-{"schema": "centro-cultura-guinensi/ia-propriedade/v1", "versao": "v384", "data": "2026-12-16", "nome": "IA GW — Centro de Cultura Guinensi", "dono": "Suleimane Baldé", "principio": "A IA fica à total disposição do dono: código, núcleo, dados aprovados, regras, fontes, avaliação, definições e cópias são controlados por Suleimane Baldé, sem depender de Cabral nem de uma única empresa.", "do_dono": ["código-fonte do pacote salvo componentes de terceiros", "núcleo próprio e índice de evidência", "conteúdo aprovado e Fontes do Centro", "regras, avaliação e registo de correções", "definições, decisões e propostas de edição da engrenagem", "cópias/exportações e repositórios nas contas do dono"], "de_terceiros": ["modelos generativos e plataformas", "Cloudflare, Firebase/Google, GitHub, Netlify e lojas", "fontes, fotografias, vídeos, músicas, livros e obras externas", "contas e palavras-passe de utilizadores"], "nunca_exportar": ["código da engrenagem ou hash/salt", "sessões e tokens de recuperação", "chaves e segredos", "dados pessoais de visitantes"], "controlo": {"engrenagem": "só dono autenticado + código privado", "decisoes_sempre_dono": ["publicar", "mudar alojamento ou domínio", "ligar contas/conectores", "aceitar termos", "pagar"], "visitantes": "não veem a engrenagem"}, "copia_restauro_migracao": {"documento": "COPIA-RESTAURO-MIGRACAO-IA.md", "copia_codigo": "ZIP da versão e/ou repositório GitHub do dono", "copia_definicoes": "Exportar cópia completa na engrenagem", "restauro": "Restaurar cópia na engrenagem; servidor valida e limpa", "migracao": "mesmo pacote + recriar bindings/secrets nas contas do dono; testar antes de desligar o antigo", "codigo_engrenagem": "criar novo na migração; o antigo nunca é exportado", "manifesto_integridade": "assets/ia-copia-manifesto.json"}, "documentos": ["PROPRIEDADE-E-CONTROLO-IA.md", "LICENCAS-TERCEIROS.md", "COPIA-RESTAURO-MIGRACAO-IA.md", "INSTRUCOES-DEPLOY-IA.md", "CLERK-CONTAS-IA.md"], "limites": ["Serviços gratuitos têm tectos, termos e disponibilidade variáveis.", "Independente não é possuir modelos de terceiros; é manter núcleo e poder trocar motores/alojamento.", "Ícone do robô fornecido pelo dono: confirmar licença original antes de uso comercial/marca/lojas."], "contas_ia": {"fornecedor": "Clerk", "metodo": "codigo_email_6_digitos", "aprovacao": "dono_engrenagem_codigo_uso_unico", "firebase": "reserva_contas_antigas_site", "configuracao": "CLERK-CONTAS-IA.md"}}
+{
+ "schema": "centro-cultura-guinensi/ia-propriedade/v1",
+ "versao": "v399",
+ "data": "2026-12-17",
+ "nome": "IA GW — Centro de Cultura Guinensi",
+ "dono": "Suleimane Baldé",
+ "principio": "A IA fica à total disposição do dono: código, núcleo, dados aprovados, regras, fontes, avaliação, definições e cópias são controlados por Suleimane Baldé, sem depender de Cabral nem de uma única empresa.",
+ "do_dono": [
+  "código-fonte do pacote salvo componentes de terceiros",
+  "núcleo próprio e índice de evidência",
+  "conteúdo aprovado e Fontes do Centro",
+  "regras, avaliação e registo de correções",
+  "definições, decisões e propostas de edição da engrenagem",
+  "cópias/exportações e repositórios nas contas do dono"
+ ],
+ "de_terceiros": [
+  "modelos generativos e plataformas",
+  "Cloudflare, Firebase/Google, GitHub, Netlify e lojas",
+  "fontes, fotografias, vídeos, músicas, livros e obras externas",
+  "contas e palavras-passe de utilizadores"
+ ],
+ "nunca_exportar": [
+  "código da engrenagem ou hash/salt",
+  "sessões e tokens de recuperação",
+  "chaves e segredos",
+  "dados pessoais de visitantes"
+ ],
+ "controlo": {
+  "engrenagem": "só dono autenticado + código privado",
+  "decisoes_sempre_dono": [
+   "publicar",
+   "mudar alojamento ou domínio",
+   "ligar contas/conectores",
+   "aceitar termos",
+   "pagar"
+  ],
+  "visitantes": "não veem a engrenagem"
+ },
+ "copia_restauro_migracao": {
+  "documento": "COPIA-RESTAURO-MIGRACAO-IA.md",
+  "copia_codigo": "ZIP da versão e/ou repositório GitHub do dono",
+  "copia_definicoes": "Exportar cópia completa na engrenagem",
+  "restauro": "Restaurar cópia na engrenagem; servidor valida e limpa",
+  "migracao": "mesmo pacote + recriar bindings/secrets nas contas do dono; testar antes de desligar o antigo",
+  "codigo_engrenagem": "criar novo na migração; o antigo nunca é exportado",
+  "manifesto_integridade": "assets/ia-copia-manifesto.json"
+ },
+ "documentos": [
+  "PROPRIEDADE-E-CONTROLO-IA.md",
+  "LICENCAS-TERCEIROS.md",
+  "COPIA-RESTAURO-MIGRACAO-IA.md",
+  "INSTRUCOES-DEPLOY-IA.md",
+  "CLERK-CONTAS-IA.md"
+ ],
+ "limites": [
+  "Serviços gratuitos têm tectos, termos e disponibilidade variáveis.",
+  "Independente não é possuir modelos de terceiros; é manter núcleo e poder trocar motores/alojamento.",
+  "Ícone do robô fornecido pelo dono: confirmar licença original antes de uso comercial/marca/lojas."
+ ],
+ "contas_ia": {
+  "fornecedor": "Clerk",
+  "metodo": "codigo_email_6_digitos",
+  "aprovacao": "dono_engrenagem_codigo_uso_unico",
+  "firebase": "reserva_contas_antigas_site",
+  "configuracao": "CLERK-CONTAS-IA.md"
+ }
+}
