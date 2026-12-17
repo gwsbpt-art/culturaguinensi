@@ -113,6 +113,6 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- index.html ia.html offline.html sw.js robots.txt sitemap.xml llms.txt manifest.webmanifest _routes.json assets
+          git add -A  --ignore-errors -- index.html ia.html offline.html sw.js robots.txt sitemap.xml llms.txt manifest.webmanifest _routes.json assets
           git status --short
           if git diff --cached --quiet; then echo 'Sem alteracoes.'; else git commit -m 'Publicar v388 (Worker Range 206, contextos/regioes) sincronizada do Cloudflare Pages'; for i in 1 2 3; do git pull --rebase origin main && git push && break || sleep 5; done; fi
