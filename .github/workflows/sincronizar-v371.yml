@@ -1,0 +1,48 @@
+name: Sincronizar v371 do Cloudflare Pages para o GitHub
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v371.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarregar a v371 publicada no Cloudflare Pages
+        shell: bash
+        run: |
+          set -u
+          base='https://culturaguinensi.pages.dev'
+          mkdir -p /tmp/v371
+          curl -fsSL "$base/index.html" -o /tmp/v371/index.html
+          grep -q 'v371' /tmp/v371/index.html || true
+          curl -fsSL "$base/sw.js" -o /tmp/v371/sw.js
+          grep -q 'v371-cartoes-linguagem' /tmp/v371/sw.js
+          cp /tmp/v371/index.html index.html
+          cp /tmp/v371/sw.js sw.js
+          ficheiros='404.html _headers _redirects _routes.json app.html aviso-legal.html conta.html entrar.html ia.html ia-app.html llms.txt manifest.webmanifest offline.html privacidade.html robots.txt sitemap.xml termos.html wrangler.toml 74db2b136373da1a4d2fdf632128bb05.txt'
+          for f in $ficheiros; do
+            if curl -fsSL "$base/$f" -o "/tmp/v371/$f" 2>/dev/null; then
+              if cmp -s "/tmp/v371/$f" /tmp/v371/index.html; then echo "ignorado (fallback SPA): $f"; else cp "/tmp/v371/$f" "$f"; echo "atualizado: $f"; fi
+            else echo "ausente: $f"; fi
+          done
+          git ls-files assets > /tmp/v371/lista-assets.txt
+          grep -rhoE 'assets/[A-Za-z0-9._/-]+' index.html sw.js ia.html conta.html entrar.html offline.html privacidade.html 2>/dev/null | sort -u >> /tmp/v371/lista-assets.txt || true
+          sort -u /tmp/v371/lista-assets.txt -o /tmp/v371/lista-assets.txt
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            mkdir -p "$(dirname "$f")"
+            if curl -fsSL "$base/$f" -o "/tmp/v371/dl" 2>/dev/null && ! cmp -s /tmp/v371/dl /tmp/v371/index.html; then cp /tmp/v371/dl "$f"; echo "asset: $f"; else echo "asset ausente: $f"; fi
+          done < /tmp/v371/lista-assets.txt
+          grep -q 'v371-cartoes-linguagem' sw.js
+          ls -la
+      - name: Guardar no GitHub
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'Sem alterações.'; else git commit -m 'Sincronizar v371 cartões uniformes menus e linguagem a partir do Cloudflare Pages'; git push; fi
