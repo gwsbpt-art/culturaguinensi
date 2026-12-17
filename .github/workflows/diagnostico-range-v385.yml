@@ -1,0 +1,26 @@
+name: Diagnóstico Range v385
+
+on:
+  push:
+    paths:
+      - '.github/workflows/diagnostico-range-v385.yml'
+  workflow_dispatch:
+
+jobs:
+  range:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testar Range e resto nos tres alojamentos gratuitos
+        run: |
+          V=assets/videos-riquezas-v384/L1-petroleo-fundo-mar-narrado.mp4
+          for BASE in https://culturaguinensi.pages.dev https://gwsbpt-art.github.io/culturaguinensi https://culturaguineense.gw-sb-pt.workers.dev; do
+            echo "== $BASE/$V"
+            curl -sS -o /dev/null -D - -H 'Range: bytes=100000-100999' "$BASE/$V" | grep -iE '^(HTTP|content-range|content-length|content-type|accept-ranges|cf-cache-status|server):' || true
+          done
+          echo '== manifest e api no Cloudflare'
+          for P in assets/manifest.webmanifest manifest.webmanifest _routes.json assets/escola.js sitemap.xml robots.txt offline.html ia.html; do
+            echo "-- $P"
+            curl -sS -o /dev/null -w '%{http_code} %{content_type} %{size_download}\n' "https://culturaguinensi.pages.dev/$P"
+          done
+          curl -sS -o /dev/null -w 'api/health %{http_code} %{content_type} %{size_download}\n' https://culturaguinensi.pages.dev/api/health || true
+          curl -sS https://culturaguinensi.pages.dev/api/health | head -c 500; echo
