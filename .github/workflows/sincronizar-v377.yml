@@ -1,0 +1,77 @@
+name: Sincronizar v377 livro gramatica do Cloudflare para o GitHub
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v377.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-v377
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Descarregar v377 do Cloudflare Pages e confirmar
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE='https://culturaguinensi.pages.dev'
+          curl -fsSL "$BASE/sw.js" -o /tmp/sw-check.js
+          grep -q 'v377-livro-gramatica' /tmp/sw-check.js
+          echo 'Cloudflare em v377 confirmado pelo sw.js'
+          FILES='index.html ia.html sw.js _worker.js _routes.json wrangler.toml robots.txt sitemap.xml llms.txt INSTRUCOES-DEPLOY-IA.md PROPRIEDADE-E-CONTROLO-IA.md COPIA-RESTAURO-MIGRACAO-IA.md CLERK-CONTAS-IA.md LICENCAS-TERCEIROS.md 74db2b136373da1a4d2fdf632128bb05.txt conta.html entrar.html ia-app.html offline.html privacidade.html testes-v367-musicas-youtube.html'
+          for f in $FILES; do
+            echo "A sincronizar $f"
+            if curl -fsSL "$BASE/$f" -o /tmp/dl; then
+              if [ "$f" != 'index.html' ] && cmp -s /tmp/dl index.html; then
+                echo "Ignorar $f: resposta igual ao index (fallback SPA)"
+                continue
+              fi
+              cp /tmp/dl "$f"
+            else
+              echo "Aviso: nao foi possivel descarregar $f"
+            fi
+          done
+          grep -q 'v377-livro-gramatica' sw.js
+          { git ls-files assets; grep -rhoE 'assets/[A-Za-z0-9._/-]+' index.html ia.html sw.js 2>/dev/null | sed 's/[.,;:)]*$//'; printf '%s\n' 'assets/videos/3d/bandim-mercado.mp4' 'assets/videos/3d/bijagos-canoa.mp4' 'assets/videos/3d/bolanhas-arroz.mp4' 'assets/videos/3d/rios-mangais.mp4' 'assets/videos/3d/savana-escola.mp4' 'assets/videos/3d/toca-toca-bissau.mp4'; } | sort -u > /tmp/assets.txt
+          wc -l /tmp/assets.txt
+          while IFS= read -r f; do
+            case "$f" in
+              *.html|*.htm) echo "Ignorar asset html $f"; continue ;;
+            esac
+            if curl -fsSL "$BASE/$f" -o /tmp/dl; then
+              if cmp -s /tmp/dl index.html; then
+                echo "Ignorar $f: fallback SPA"
+                continue
+              fi
+              mkdir -p "$(dirname "$f")"
+              cp /tmp/dl "$f"
+            else
+              echo "Aviso: asset nao descarregado $f"
+            fi
+          done < /tmp/assets.txt
+          ls -lh assets/downloads/ || true
+          ls -lh assets/videos/3d/ || true
+          git status --short
+      - name: Confirmar no GitHub
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'Sem alteracoes para confirmar.'
+          else
+            git commit -m 'Sincronizar v377 livro gramatica a partir do Cloudflare Pages'
+            git push
+          fi
