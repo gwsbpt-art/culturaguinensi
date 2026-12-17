@@ -21,14 +21,14 @@ jobs:
       - name: Verificar videos, menus e resto, e sincronizar do Cloudflare Pages
         run: |
           python3 - <<'PY'
-          import json, os, re, subprocess, sys, time, urllib.request, urllib.parse
+          import glob, json, os, re, subprocess, sys, time, urllib.request, urllib.parse
           BASE = 'https://culturaguinensi.pages.dev'
           CB = '?v385=' + str(int(time.time()))
           VIDEOS = [
-            'L1-petroleo-fundo-mar.mp4','L2-bauxite-boe.mp4','L3-fosfato-farim.mp4',
-            'L4-areias-pesadas-varela.mp4','R5-rios-estuarios.mp4','R6-planaltos-boe.mp4',
-            'R7-argila-bafata.mp4','R8-mangal.mp4','R9-bolanha-arroz.mp4',
-            'R10-caju-palmeira.mp4','R11-pesca-mar.mp4','R12-granito-calcario.mp4']
+            'L1-petroleo-fundo-mar-narrado.mp4','L2-bauxite-boe-narrado.mp4','L3-fosfato-farim-narrado.mp4',
+            'L4-areia-pesada-varela-narrado.mp4','R5-savanas-narrado.mp4','R6-planaltos-boe-narrado.mp4',
+            'R7-argila-bafata-tijolo-narrado.mp4','R8-pesca-mangais-narrado.mp4','R9-caju-narrado.mp4',
+            'R10-floresta-agua-narrado.mp4','R11-bolanhas-arroz-narrado.mp4','R12-granito-calcario-narrado.mp4']
           def fetch(path, headers=None):
               req = urllib.request.Request(BASE + '/' + path, headers={'User-Agent':'verificacao-v385', **(headers or {})})
               try:
@@ -39,7 +39,6 @@ jobs:
           def is_html(body):
               return body[:200].lstrip().lower().startswith(b'<!doctype html') or body[:200].lstrip().lower().startswith(b'<html')
           errors, warnings, rows = [], [], []
-          # Marcador da versao e menus
           st, hd, sw = fetch('sw.js' + CB)
           print('sw.js', st, len(sw))
           if b'v385-videos-funcionam' not in sw: errors.append('sw.js sem marcador v385-videos-funcionam')
@@ -51,7 +50,8 @@ jobs:
               ok = label.lower() in text.lower()
               print('menu/texto', label, ok)
               if not ok: errors.append('index sem: ' + label)
-          # Ficheiros de raiz
+          for v in VIDEOS:
+              if v not in text: errors.append('index sem referencia ao video ' + v)
           root = ['index.html','ia.html','offline.html','sw.js','robots.txt','sitemap.xml','llms.txt','_worker.js']
           bodies = {'index.html': index, 'sw.js': sw}
           for name in root:
@@ -64,14 +64,12 @@ jobs:
                       warnings.append(f'raiz nao sincronizada: {name} estado={st}')
               if name in bodies:
                   open(name, 'wb').write(bodies[name])
-          # Resto: ia, sitemap, robots, offline, manifest (aviso)
           for name, needle in [('ia.html', b'IA'), ('sitemap.xml', b'urlset'), ('robots.txt', b''), ('offline.html', b'')]:
               if name not in bodies: warnings.append('em falta: ' + name)
               elif needle and needle not in bodies[name]: warnings.append(f'{name} sem {needle!r}')
           st, hd, man = fetch('manifest.webmanifest' + CB)
           print('manifest.webmanifest', st, len(man), hd.get('Content-Type'), 'html-fallback' if is_html(man) else 'json')
           if is_html(man): warnings.append('manifest.webmanifest devolve a pagina inicial (fallback), nao JSON')
-          # Assets referenciados
           sources = [text, bodies.get('ia.html', b'').decode('utf-8','ignore'), sw.decode('utf-8','ignore')]
           st, hd, escola = fetch('assets/escola.js' + CB)
           print('assets/escola.js', st, len(escola), hd.get('Content-Type'))
@@ -98,7 +96,9 @@ jobs:
               open(path, 'wb').write(body)
               ok_assets += 1
           print('assets sincronizados:', ok_assets, '/', len(found))
-          # 12 videos: Range 206, duracao 1:19, mesmo tamanho de imagem, som
+          for old in glob.glob('assets/videos-riquezas-v384/*.mp4'):
+              if os.path.basename(old) not in VIDEOS:
+                  os.remove(old); print('removido video antigo do repositorio:', old)
           dims, durations, sizes = set(), [], []
           for v in VIDEOS:
               path = 'assets/videos-riquezas-v384/' + v
