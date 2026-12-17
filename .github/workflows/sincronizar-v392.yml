@@ -1,0 +1,128 @@
+name: Sincronizar e verificar v392 (Cloudflare para GitHub)
+on:
+  push:
+    paths: ['.github/workflows/sincronizar-v392.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sincronizar-v392
+  cancel-in-progress: false
+jobs:
+  v392:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Sincronizar v392 e verificar
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, subprocess, urllib.request, urllib.error
+          CF='https://culturaguinensi.pages.dev'
+          GH='https://gwsbpt-art.github.io/culturaguinensi'
+          evento=os.environ.get('EVENTO','')
+          def get(url, headers=None):
+              req=urllib.request.Request(url, headers=headers or {'User-Agent':'v392'})
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as r:
+                      return r.status, r.headers, r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.headers, e.read()
+          erros=[]; avisos=[]
+          st,h,sw=get(CF+'/sw.js')
+          if b'v392-natureza-geografia' not in sw: erros.append('marcador v392 ausente: '+sw[:200].decode('utf-8','ignore'))
+          st,h,idxb=get(CF+'/index.html')
+          idx=idxb.decode('utf-8','ignore')
+          open('index.html','wb').write(idxb)
+          menus=['GUIA','LÍNGUA','LITERATURA','CULTURA','GEOGRAFIA','ESTADO','APRENDER GUINENSI','MANUAL DO CIDADÃO','QUIZ','IA','FONTES']
+          for i,m in enumerate(menus,1):
+              if f'MENU {i} DE 11' not in idx: erros.append(f'menu {i} DE 11 ausente')
+              if m not in idx: erros.append('menu ausente '+m)
+          if 'DE 12' in idx: avisos.append('ainda existe DE 12 no index')
+          if re.search(r'MENU \d+ DE 11 · NATUREZA', idx): erros.append('Natureza ainda e menu')
+          elementos=['Natureza da paisagem','Bolanhas e arroz','Hipopótamos','Bijagós','Cantanhez','Cufada','Peixes e mangais','Estatísticas em tabelas e gráficos 3D']
+          for e in elementos:
+              if e not in idx: avisos.append('elemento Geografia nao encontrado '+e)
+          for rotulo in ['Planaltos e colinas do Boé','zona marítima conjunta','Biombo: pesca','Cacheu / Varela','Cacheu — Varela','Oio / Farim','Oio — Farim','Bafatá: argila','Gabú e leste','Bolama e Bijagós','Quinara: floresta','Lagoa de Cufada','Tombali: caju','Floresta de Cantanhez','Peixes e mangais','Bolanhas e arroz']:
+              if rotulo not in idx: avisos.append('contexto nao encontrado '+rotulo)
+          for p in ['Geography Now','History Matters','Brasil Escola','Manual do Mundo','Khan Academy Brasil','TV Brasil']:
+              if p.lower() in idx.lower(): erros.append('canal proibido '+p)
+          yt=sorted(set(re.findall(r'(?:youtube-nocookie\.com/embed/|youtube\.com/embed/|youtu\.be/)([A-Za-z0-9_-]{6,})', idx)))
+          stats={'grafico-3d':len(re.findall(r'grafico-3d|Gráfico 3D',idx)),'tabelas':len(re.findall(r'<table',idx,re.I)),'menus11':idx.count('DE 11'),'natureza_menu':len(re.findall(r'MENU \d+ DE 11 · NATUREZA',idx))}
+          cores=sorted(set(re.findall(r'#[0-9a-fA-F]{6}',idx)))
+          print('stats',stats,'cores',len(cores),'youtube',len(yt),yt)
+          videos=sorted(set(re.findall(r'assets/[^"\'<> ]+\.mp4',idx)))
+          print('videos',len(videos))
+          if len(videos)!=16: erros.append(f'esperados 16 videos {len(videos)}')
+          raiz=['sw.js','ia.html','offline.html','sitemap.xml','robots.txt','llms.txt','_routes.json','_worker.js','AUDITORIA-VIDEOS-V389.md','manifest.webmanifest','PROPRIEDADE-E-CONTROLO-IA.md','LICENCAS-TERCEIROS.md','CLERK-CONTAS-IA.md','COPIA-RESTAURO-MIGRACAO-IA.md']
+          for f in raiz:
+              st,h,b=get(CF+'/'+f)
+              if st==200 and not (f.endswith(('.js','.json','.md','.txt','.xml','.webmanifest')) and b'<html' in b[:200].lower()):
+                  open(f,'wb').write(b)
+              else: avisos.append(f'raiz nao sincronizada {f} {st}')
+          assets=sorted(set(re.findall(r'assets/[^"\'<> ]+\.(?:js|css|json|webmanifest|png|jpg|jpeg|webp|svg|mp4|pdf|woff2?)',idx)))
+          ok=0
+          for a in assets:
+              st,h,b=get(CF+'/'+a); ct=h.get_content_type() if h else ''
+              if st==200 and not (ct=='text/html' and not a.endswith('.html')):
+                  os.makedirs(os.path.dirname(a),exist_ok=True); open(a,'wb').write(b); ok+=1
+              else: avisos.append(f'asset nao sincronizado {a} {st} {ct}')
+          pasta='assets/videos-riquezas-v384'
+          if os.path.isdir(pasta):
+              for nome in os.listdir(pasta):
+                  c=pasta+'/'+nome
+                  if nome.endswith('.mp4') and c not in videos: os.remove(c)
+          linhas=[]; dims=set(); durs=[]
+          for v in videos:
+              st,h,b=get(CF+'/'+v,{'Range':'bytes=100000-100999','User-Agent':'v392'})
+              if st!=206 or len(b)!=1000: erros.append(f'Range CF nao 206 {v} {st} {len(b)}')
+              stg,hg,bg=get(GH+'/'+v,{'Range':'bytes=100000-100999','User-Agent':'v392'})
+              if stg!=206:
+                  (erros if evento=='workflow_dispatch' else avisos).append(f'Range GH nao 206 {v} {stg}')
+              probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration,size','-show_entries','stream=codec_type,codec_name,width,height,channels','-of','json',v]))
+              dur=float(probe['format']['duration']); durs.append(dur)
+              vs=[s for s in probe['streams'] if s['codec_type']=='video'][0]
+              au=[s for s in probe['streams'] if s['codec_type']=='audio']
+              dims.add((vs.get('width'),vs.get('height'))); vol='?'
+              if au:
+                  p=subprocess.run(['ffmpeg','-i',v,'-af','volumedetect','-f','null','-'],capture_output=True,text=True)
+                  m=re.search(r'mean_volume:\s*(-?[0-9.]+) dB',p.stderr); vol=m.group(1) if m else '?'
+              else: erros.append('sem audio '+v)
+              linhas.append(f"| {os.path.basename(v)} | {probe['format']['size']} | {dur:.1f} | {vs.get('width')}x{vs.get('height')} | {vs['codec_name']} | {au[0]['codec_name'] if au else '-'} | {vol} | {st} | {stg} |")
+          resumo=os.environ.get('GITHUB_STEP_SUMMARY')
+          if resumo:
+              with open(resumo,'a') as f:
+                  f.write('## v392 - 11 menus sem Natureza, Geografia, cores, estatisticas, Range\n\n')
+                  f.write(f"Stats {stats}; cores {len(cores)}; YouTube {len(yt)} {yt}\n\n")
+                  f.write('| Video | Bytes | s | Imagem | Codec | Audio | dB | CF | GH |\n|---|---:|---:|---|---|---|---:|---:|---:|\n')
+                  f.write('\n'.join(linhas)+'\n\n')
+                  f.write(f"Imagem {dims}; duracao {min(durs):.1f}/{max(durs):.1f}; assets {ok}/{len(assets)}\n")
+                  for a in avisos: f.write(f'- AVISO: {a}\n')
+                  for e in erros: f.write(f'- ERRO: {e}\n')
+          for a in avisos: print('::warning::'+a)
+          if erros:
+              for e in erros: print('::error::'+e)
+              raise SystemExit(1)
+          print('OK v392',len(videos),dims,min(durs),max(durs),stats)
+          PY
+      - name: Publicar no GitHub
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A --ignore-errors -- index.html sw.js ia.html offline.html sitemap.xml robots.txt llms.txt _routes.json _worker.js AUDITORIA-VIDEOS-V389.md manifest.webmanifest PROPRIEDADE-E-CONTROLO-IA.md LICENCAS-TERCEIROS.md CLERK-CONTAS-IA.md COPIA-RESTAURO-MIGRACAO-IA.md assets || true
+          if git diff --cached --quiet; then echo 'Sem alteracoes'; exit 0; fi
+          git commit -m 'Sincronizar v392 natureza na Geografia do Cloudflare'
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main; git reset --soft origin/main
+            git add -A --ignore-errors -- index.html sw.js ia.html offline.html sitemap.xml robots.txt llms.txt _routes.json _worker.js AUDITORIA-VIDEOS-V389.md manifest.webmanifest PROPRIEDADE-E-CONTROLO-IA.md LICENCAS-TERCEIROS.md CLERK-CONTAS-IA.md COPIA-RESTAURO-MIGRACAO-IA.md assets || true
+            if git diff --cached --quiet; then echo 'Ja sincronizado'; exit 0; fi
+            git commit -m 'Sincronizar v392 natureza na Geografia do Cloudflare'; sleep 5
+          done
+          git push origin HEAD:main
