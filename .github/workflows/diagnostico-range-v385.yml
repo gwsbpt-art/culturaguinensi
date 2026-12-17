@@ -1,4 +1,4 @@
-name: Diagnóstico Range v385
+name: Diagnóstico Range v386
 
 on:
   push:
@@ -10,17 +10,18 @@ jobs:
   range:
     runs-on: ubuntu-latest
     steps:
-      - name: Testar Range e resto nos tres alojamentos gratuitos
+      - name: Testar Range 206 nos 12 videos (Preview, Production, GitHub)
         run: |
-          V=assets/videos-riquezas-v384/L1-petroleo-fundo-mar-narrado.mp4
-          for BASE in https://culturaguinensi.pages.dev https://gwsbpt-art.github.io/culturaguinensi https://culturaguineense.gw-sb-pt.workers.dev; do
-            echo "== $BASE/$V"
-            curl -sS -o /dev/null -D - -H 'Range: bytes=100000-100999' "$BASE/$V" | grep -iE '^(HTTP|content-range|content-length|content-type|accept-ranges|cf-cache-status|server):' || true
-          done
-          echo '== manifest e api no Cloudflare'
-          for P in assets/manifest.webmanifest manifest.webmanifest _routes.json assets/escola.js sitemap.xml robots.txt offline.html ia.html; do
-            echo "-- $P"
-            curl -sS -o /dev/null -w '%{http_code} %{content_type} %{size_download}\n' "https://culturaguinensi.pages.dev/$P"
-          done
-          curl -sS -o /dev/null -w 'api/health %{http_code} %{content_type} %{size_download}\n' https://culturaguinensi.pages.dev/api/health || true
-          curl -sS https://culturaguinensi.pages.dev/api/health | head -c 500; echo
+          python3 - <<'PY'
+          import urllib.request, urllib.error
+          VIDEOS=['L1-petroleo-fundo-mar-narrado.mp4','L2-bauxite-boe-narrado.mp4','L3-fosfato-farim-narrado.mp4','L4-areia-pesada-varela-narrado.mp4','R5-savanas-narrado.mp4','R6-planaltos-boe-narrado.mp4','R7-argila-bafata-tijolo-narrado.mp4','R8-pesca-mangais-narrado.mp4','R9-caju-narrado.mp4','R10-floresta-agua-narrado.mp4','R11-bolanhas-arroz-narrado.mp4','R12-granito-calcario-narrado.mp4']
+          for base in ['https://v386-range.culturaguinensi.pages.dev','https://culturaguinensi.pages.dev','https://gwsbpt-art.github.io/culturaguinensi']:
+              print('==',base)
+              for v in VIDEOS:
+                  req=urllib.request.Request(base+'/assets/videos-riquezas-v384/'+v,headers={'Range':'bytes=100000-100999','User-Agent':'diagnostico-range'})
+                  try:
+                      with urllib.request.urlopen(req,timeout=60) as r:
+                          body=r.read(); print(v,r.status,r.headers.get('Content-Range'),r.headers.get('Content-Type'),len(body))
+                  except urllib.error.HTTPError as e:
+                      print(v,e.code,e.headers.get('Content-Range'))
+          PY
