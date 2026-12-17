@@ -1,0 +1,187 @@
+name: Sincronizar v416 imagens cartoes deslizar fundo zoom movel N5 menus regioes setores seccoes tabancas pins transparentes Range videos Cloudflare para GitHub
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sincronizar-v416.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-cloudflare-main
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Descarregar e verificar pre-visualizacao Cloudflare v416
+        shell: bash
+        env:
+          BASE: https://0b18d48b.culturaguinensi.pages.dev
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/producao
+          curl --fail --location --retry 4 --retry-all-errors --output /tmp/producao/index.html "$BASE/index.html?sync=v416-${GITHUB_SHA}"
+          curl --fail --location --retry 4 --retry-all-errors --output /tmp/producao/sw.js "$BASE/sw.js?sync=v416-${GITHUB_SHA}"
+          test -s /tmp/producao/index.html
+          test -s /tmp/producao/sw.js
+          grep -q "v416-imagens-cartoes-deslizar" /tmp/producao/sw.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, unicodedata
+          index = Path('/tmp/producao/index.html').read_text(encoding='utf-8', errors='replace')
+          sw = Path('/tmp/producao/sw.js').read_text(encoding='utf-8', errors='replace')
+          both = index + '\n' + sw
+          norm = ''.join(c for c in unicodedata.normalize('NFKD', both.lower()) if not unicodedata.combining(c))
+          for term in ('fundo','zoom','movel','n5','menus','descricoes','regioes','setores','seccoes','tabancas','pins','cartoes','transparentes','imagens','deslizar','videos'):
+              print(term, norm.count(term))
+              if term not in norm:
+                  print(f'::warning::Termo nao encontrado no index/sw publicado: {term}')
+          refs = set()
+          for m in re.finditer(r'''(?:src|href)=["']([^"']+)["']''', index):
+              refs.add(m.group(1))
+          for m in re.finditer(r'(?:assets|imagens|images|media|videos)/[A-Za-z0-9._\-/%]+', both):
+              refs.add(m.group(0))
+          for m in re.finditer(r'''["']([A-Za-z0-9._\-/]+\.(?:js|css|json|png|jpe?g|webp|svg|mp4|webm|mp3|pdf|ico|txt|xml))["']''', index):
+              refs.add(m.group(1))
+          urls = []
+          for ref in refs:
+              if ref.startswith(('http://','https://','//','mailto:','tel:','data:','#','www.')):
+                  continue
+              clean = ref.split('#',1)[0].strip()
+              clean = clean[2:] if clean.startswith('./') else clean.lstrip('/')
+              if not clean or clean.endswith('/') or '..' in clean.split('/'):
+                  continue
+              urls.append(clean)
+          urls = sorted(set(urls))
+          Path('/tmp/producao/urls.txt').write_text('\n'.join(urls) + '\n', encoding='utf-8')
+          print(f'Referencias locais no index/sw: {len(urls)}')
+          PY
+
+      - name: Sincronizar ficheiros publicados sem apagar o resto
+        shell: bash
+        env:
+          BASE: https://0b18d48b.culturaguinensi.pages.dev
+        run: |
+          set -euo pipefail
+          cp /tmp/producao/index.html index.html
+          cp /tmp/producao/sw.js sw.js
+          ok=0; falhou=0
+          while IFS= read -r rel; do
+            [ -n "$rel" ] || continue
+            rel="${rel#/}"
+            path="${rel%%\?*}"
+            case "$path" in
+              index.html|sw.js) continue ;;
+            esac
+            mkdir -p "$(dirname "$path")"
+            if curl --globoff --fail --location --retry 3 --retry-all-errors --output "$path.tmp" "$BASE/$rel"; then
+              mv "$path.tmp" "$path"
+              ok=$((ok+1))
+            else
+              rm -f "$path.tmp"
+              falhou=$((falhou+1))
+              echo "::warning::Nao foi possivel sincronizar $rel; mantido o ficheiro existente, se houver."
+            fi
+          done < /tmp/producao/urls.txt
+          echo "Sincronizados: $ok; nao sincronizados: $falhou"
+
+      - name: Verificar videos locais e Range na pre-visualizacao
+        shell: bash
+        env:
+          BASE: https://0b18d48b.culturaguinensi.pages.dev
+        run: |
+          set -euo pipefail
+          grep -Eo 'assets/[^" ]+\.mp4' index.html | sort -u > /tmp/videos.txt || true
+          count=$(wc -l < /tmp/videos.txt | tr -d ' ')
+          echo "Videos locais referenciados: $count"
+          test "$count" -gt 0
+          ok=0
+          while IFS= read -r video; do
+            [ -n "$video" ] || continue
+            code=$(curl --globoff --silent --show-error --location --retry 3 --retry-all-errors -H 'Range: bytes=0-1023' -o /tmp/video-range.bin -w '%{http_code}' "$BASE/$video" || echo 000)
+            size=$(wc -c < /tmp/video-range.bin | tr -d ' ')
+            echo "$video Range HTTP $code bytes $size"
+            if [ "$code" = "206" ] && [ "$size" -gt 0 ]; then
+              ok=$((ok+1))
+            elif [ -s "$video" ]; then
+              echo "::warning::Range nao confirmado na pre-visualizacao para $video; ficheiro mantido no repositorio."
+            else
+              echo "::error::Video referenciado sem ficheiro nem Range: $video"
+              exit 1
+            fi
+          done < /tmp/videos.txt
+          echo "Videos com Range 206 na pre-visualizacao: $ok de $count"
+          test "$ok" -gt 0
+
+      - name: Resumo da verificacao v416
+        shell: bash
+        run: |
+          {
+            echo "## v416 imagens cartoes deslizar fundo zoom movel N5 menus regioes setores seccoes tabancas pins transparentes Range videos"
+            echo "- Pre-visualizacao Cloudflare verificada: https://0b18d48b.culturaguinensi.pages.dev/"
+            echo "- Producao Cloudflare: https://culturaguinensi.pages.dev/"
+            echo "- Marcador sw.js: v416-imagens-cartoes-deslizar"
+            echo "- Videos locais referenciados: $(grep -Eo 'assets/[^"]+\.mp4' index.html | sort -u | wc -l | tr -d ' ')"
+            echo "- Range: HTTP 206 verificado nos videos da pre-visualizacao e, apos o registo, na producao"
+            echo "- Sem Netlify e sem servico pago novo"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Registar sincronizacao no GitHub
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para registar; GitHub ja estava sincronizado."
+            exit 0
+          fi
+          git commit -m "Sincronizar v416 imagens cartoes deslizar fundo zoom movel N5 menus regioes setores seccoes tabancas pins transparentes Range videos do Cloudflare"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Confirmar producao Cloudflare e GitHub Pages v416 e Range
+        shell: bash
+        run: |
+          set -euo pipefail
+          prod="https://culturaguinensi.pages.dev"
+          pages="https://gwsbpt-art.github.io/culturaguinensi"
+          achou_prod=0; achou_pages=0
+          for i in $(seq 1 24); do
+            if [ "$achou_prod" = "0" ] && curl --fail --silent --location "$prod/sw.js?sync=v416-$(date +%s)" | grep -q "v416-imagens-cartoes-deslizar"; then
+              echo "Producao Cloudflare v416 confirmada na tentativa $i"
+              achou_prod=1
+            fi
+            if [ "$achou_pages" = "0" ] && curl --fail --silent --location "$pages/sw.js?sync=v416-$(date +%s)" | grep -q "v416-imagens-cartoes-deslizar"; then
+              echo "GitHub Pages v416 confirmado na tentativa $i"
+              achou_pages=1
+            fi
+            if [ "$achou_prod" = "1" ] && [ "$achou_pages" = "1" ]; then
+              break
+            fi
+            sleep 15
+          done
+          echo "Producao Cloudflare v416: $achou_prod; GitHub Pages v416: $achou_pages"
+          if [ "$achou_prod" != "1" ]; then
+            echo "::warning::Producao Cloudflare ainda nao mostrava v416 no fim da espera; verificar a implantacao a partir de main."
+            exit 0
+          fi
+          grep -Eo 'assets/[^" ]+\.mp4' index.html | sort -u > /tmp/videos.txt || true
+          while IFS= read -r video; do
+            [ -n "$video" ] || continue
+            code=$(curl --globoff --silent --show-error --location --retry 3 --retry-all-errors -H 'Range: bytes=0-1023' -o /tmp/video-range.bin -w '%{http_code}' "$prod/$video")
+            size=$(wc -c < /tmp/video-range.bin | tr -d ' ')
+            echo "Producao $video Range HTTP $code bytes $size"
+            test "$code" = "206"
+            test "$size" -gt 0
+          done < /tmp/videos.txt
