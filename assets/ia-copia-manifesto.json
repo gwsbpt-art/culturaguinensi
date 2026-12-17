@@ -1,1 +1,124 @@
-{"schema":"centro-cultura-guinensi/ia-copia-manifesto/v1","versao":"v376","dono":"Suleimane Baldé","algoritmo":"SHA-256","nota":"Hashes dos ficheiros principais desta cópia. Este manifesto não se inclui a si próprio; o hash do ZIP final deve ser guardado junto da cópia. Sem segredos.","ficheiros":[{"ficheiro":"index.html","bytes":8514919,"sha256":"9fde01446b773ec34a61d9e902abfccc51f584196edfb0048a0315c0ecb326f0"},{"ficheiro":"ia.html","bytes":66201,"sha256":"d4a2a8cd25f806d130bf468549647c286a9ad7a6a513f4be95c9143a5a43f313"},{"ficheiro":"_worker.js","bytes":71815,"sha256":"d14d9ca3d6e7a16672b6b7e16f4f558ee8929b4ba9166c6961b21b2ea7aae497"},{"ficheiro":"_routes.json","bytes":61,"sha256":"875208beeb02398614dd2f6dc8779c9261719bbf4f786a4464028dc2a191b29d"},{"ficheiro":"functions/api/owner.js","bytes":31039,"sha256":"082dff1d6cadef1f53ef7bac4578ee93f288f21d6420d14d5606b8d88f391512"},{"ficheiro":"functions/api/noticias.js","bytes":5731,"sha256":"4ff93e3583fe53f113fca124130b5928d022f4099f5280360b3d1a452924748d"},{"ficheiro":"worker/ia-core.js","bytes":32168,"sha256":"145ed8d3cc1cc4db6f3142a39a6af6370198477905eda76ac54360eede26c7e7"},{"ficheiro":"assets/ia-index.json","bytes":603669,"sha256":"6e020e9c6db8e80962f043767a33c6171785777cf2ce31d99e4d583fdc6ee9e7"},{"ficheiro":"assets/ia-nucleo.json","bytes":6199,"sha256":"2b856208f2ec2d132fae5f2f1315c829c98d7e295fe7081b764ca45894e42c75"},{"ficheiro":"assets/ia-capacidades.json","bytes":4354,"sha256":"5916ada125b842c1080534e029980598ce25e6285fdfdfb72fa57e30bb2bb05f"},{"ficheiro":"assets/ia-propriedade.json","bytes":2439,"sha256":"a2df352375a40aab1730c5ca754e911de6fb45316735d206226fef67f393f267"},{"ficheiro":"assets/downloads/site-completo.pdf","bytes":8674048,"sha256":"2970866f80898684bc1fd7f3ce13dbac07469ff2286a2df4db2a01550bba3009"},{"ficheiro":"PROPRIEDADE-E-CONTROLO-IA.md","bytes":3325,"sha256":"030e762a1ae33b2d3e44c29d4765433fd07875957eae69e4f777cf379d451812"},{"ficheiro":"LICENCAS-TERCEIROS.md","bytes":2230,"sha256":"0e77d636245aed769248f8e015072a8be1539ce687e45d68290942411fb612f5"},{"ficheiro":"COPIA-RESTAURO-MIGRACAO-IA.md","bytes":3735,"sha256":"996effeb12a9478629389f14dba9140fee6df9313c1664d1b03e24b68498e84f"},{"ficheiro":"INSTRUCOES-DEPLOY-IA.md","bytes":21746,"sha256":"01869839d3b5848fdb886cf824628053b5092d288e99539a80996879f9434086"},{"ficheiro":"sw.js","bytes":5841,"sha256":"2be53d3fd16a69134ff29b4da9476b2fd59d2b3be25ebce2c09b99ae0508c2a7"},{"ficheiro":"CLERK-CONTAS-IA.md","bytes":2760,"sha256":"69a362f3ab77054dd659156b1824420579e6fb53d4cb19babf7be181a698bc75"},{"ficheiro":"worker/testes-clerk-v359.mjs","bytes":5322,"sha256":"e2d0b83d1578e2368c83bc200babffd79c940322405fc7c1139b988cdda8d516"},{"ficheiro":"worker/testes-v362.mjs","bytes":2235,"sha256":"4381c3c5c74cd34ace4a82bb5619ce7e0fc8834fe47ca06e4c1c8012ea05140d"},{"ficheiro":"worker/testes-v363.mjs","bytes":1614,"sha256":"ae3a60b28ae6db2824bb9fc7b17ef1c9365cc4e387af7b937deb9b910266d805"},{"ficheiro":"worker/testes-v370.mjs","bytes":1230,"sha256":"8a909a0b19f5d0f74ed0f023b132b4c6bbc98ef345bd9fa0a823f68d9aaa4f47"}]}
+{
+ "schema": "centro-cultura-guinensi/ia-copia-manifesto/v1",
+ "versao": "v377",
+ "dono": "Suleimane Baldé",
+ "algoritmo": "SHA-256",
+ "nota": "Hashes dos ficheiros principais desta cópia. Este manifesto não se inclui a si próprio; o hash do ZIP final deve ser guardado junto da cópia. Sem segredos.",
+ "ficheiros": [
+  {
+   "ficheiro": "index.html",
+   "bytes": 8516614,
+   "sha256": "aa14177e0e966223372f6cc77053af6f22883958297509f108142480cf44b64f"
+  },
+  {
+   "ficheiro": "ia.html",
+   "bytes": 66201,
+   "sha256": "d4a2a8cd25f806d130bf468549647c286a9ad7a6a513f4be95c9143a5a43f313"
+  },
+  {
+   "ficheiro": "_worker.js",
+   "bytes": 71815,
+   "sha256": "1468b7c3dc8bdc77e4d4d6f49f254060618ab069660864ba63d03f1ee126b857"
+  },
+  {
+   "ficheiro": "_routes.json",
+   "bytes": 61,
+   "sha256": "875208beeb02398614dd2f6dc8779c9261719bbf4f786a4464028dc2a191b29d"
+  },
+  {
+   "ficheiro": "functions/api/owner.js",
+   "bytes": 31039,
+   "sha256": "082dff1d6cadef1f53ef7bac4578ee93f288f21d6420d14d5606b8d88f391512"
+  },
+  {
+   "ficheiro": "functions/api/noticias.js",
+   "bytes": 5731,
+   "sha256": "b04d34d38ec50f50c638f81feb8038bfd5e9f70f79db8b44ada680ec29a63cc5"
+  },
+  {
+   "ficheiro": "worker/ia-core.js",
+   "bytes": 32168,
+   "sha256": "419b9d2383e3e81340eac650b05f27c0eccf1f4daf8305bb6ca5fadd2feaf1d9"
+  },
+  {
+   "ficheiro": "assets/ia-index.json",
+   "bytes": 620924,
+   "sha256": "00e204cc6416b03825fdaf7d00fff5a191d43588413622f1a26a7ad0adab680a"
+  },
+  {
+   "ficheiro": "assets/ia-nucleo.json",
+   "bytes": 6388,
+   "sha256": "d0a7057ef02a97ea73903e9ef68374105b8af83e9a6f828da75962e2618ee73d"
+  },
+  {
+   "ficheiro": "assets/ia-capacidades.json",
+   "bytes": 4354,
+   "sha256": "5916ada125b842c1080534e029980598ce25e6285fdfdfb72fa57e30bb2bb05f"
+  },
+  {
+   "ficheiro": "assets/ia-propriedade.json",
+   "bytes": 2439,
+   "sha256": "a2df352375a40aab1730c5ca754e911de6fb45316735d206226fef67f393f267"
+  },
+  {
+   "ficheiro": "assets/downloads/site-completo.pdf",
+   "bytes": 8704561,
+   "sha256": "76bd20e96f9a4613264479b562ddf39c058de3b6872e918486c9d1b6572299cb"
+  },
+  {
+   "ficheiro": "PROPRIEDADE-E-CONTROLO-IA.md",
+   "bytes": 3325,
+   "sha256": "030e762a1ae33b2d3e44c29d4765433fd07875957eae69e4f777cf379d451812"
+  },
+  {
+   "ficheiro": "LICENCAS-TERCEIROS.md",
+   "bytes": 2230,
+   "sha256": "0e77d636245aed769248f8e015072a8be1539ce687e45d68290942411fb612f5"
+  },
+  {
+   "ficheiro": "COPIA-RESTAURO-MIGRACAO-IA.md",
+   "bytes": 3735,
+   "sha256": "996effeb12a9478629389f14dba9140fee6df9313c1664d1b03e24b68498e84f"
+  },
+  {
+   "ficheiro": "INSTRUCOES-DEPLOY-IA.md",
+   "bytes": 21746,
+   "sha256": "01869839d3b5848fdb886cf824628053b5092d288e99539a80996879f9434086"
+  },
+  {
+   "ficheiro": "sw.js",
+   "bytes": 5834,
+   "sha256": "f92ca06acca5f924b1761524e0d92222f3b8a5ad2bdbd1b9e62156864163b8f8"
+  },
+  {
+   "ficheiro": "CLERK-CONTAS-IA.md",
+   "bytes": 2760,
+   "sha256": "69a362f3ab77054dd659156b1824420579e6fb53d4cb19babf7be181a698bc75"
+  },
+  {
+   "ficheiro": "worker/testes-clerk-v359.mjs",
+   "bytes": 5322,
+   "sha256": "e2d0b83d1578e2368c83bc200babffd79c940322405fc7c1139b988cdda8d516"
+  },
+  {
+   "ficheiro": "worker/testes-v362.mjs",
+   "bytes": 2235,
+   "sha256": "4381c3c5c74cd34ace4a82bb5619ce7e0fc8834fe47ca06e4c1c8012ea05140d"
+  },
+  {
+   "ficheiro": "worker/testes-v363.mjs",
+   "bytes": 1614,
+   "sha256": "ae3a60b28ae6db2824bb9fc7b17ef1c9365cc4e387af7b937deb9b910266d805"
+  },
+  {
+   "ficheiro": "worker/testes-v370.mjs",
+   "bytes": 1230,
+   "sha256": "8a909a0b19f5d0f74ed0f023b132b4c6bbc98ef345bd9fa0a823f68d9aaa4f47"
+  },
+  {
+   "ficheiro": "assets/downloads/livro-lingua-guinensi.pdf",
+   "bytes": 31586,
+   "sha256": "c4f6f84d1723296389e12ea62aac7db814ced59063904c80f76087f892defb49"
+  }
+ ]
+}
