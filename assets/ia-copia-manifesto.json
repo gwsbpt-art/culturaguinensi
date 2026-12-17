@@ -1,24 +1,24 @@
 {
   "schema": "centro-cultura-guinensi/ia-copia-manifesto/v1",
-  "versao": "v419",
+  "versao": "v422",
   "dono": "Suleimane Baldé",
   "algoritmo": "SHA-256",
   "nota": "Hashes dos ficheiros principais desta cópia. Este manifesto não se inclui a si próprio; o hash do ZIP final deve ser guardado junto da cópia. Sem segredos.",
   "ficheiros": [
     {
       "ficheiro": "index.html",
-      "bytes": 8053082,
-      "sha256": "a29394968f55abc75f47921a2d5dec2c6affab9289ce017901446f7fb1324958"
+      "bytes": 8059158,
+      "sha256": "40c9a601e80d7b01552266f90e76aa239886ee12db2a57a4f089c1edf7f23dd9"
     },
     {
       "ficheiro": "ia.html",
-      "bytes": 78188,
-      "sha256": "92768877121c1b6ad6fc5458113182baeaaace22c2eb18b8427cc2e922f348c8"
+      "bytes": 78745,
+      "sha256": "e7a2960f56b58c9363eb228f0d213e4e9ba10395398567cd330881daae84597c"
     },
     {
       "ficheiro": "_worker.js",
       "bytes": 75794,
-      "sha256": "5cb53109864b8dbbe1d16b7214c2a7c21bec376a4514a22dbdb96290a0148367"
+      "sha256": "f6083b93373dbc32f44fdb687153bdc9df6c10dc103455ebf0aa7b563496fb6f"
     },
     {
       "ficheiro": "_routes.json",
@@ -33,7 +33,7 @@
     {
       "ficheiro": "functions/api/noticias.js",
       "bytes": 5731,
-      "sha256": "6b7cc29a1040baf6712879241f40fc68068edb56cb2c9315a42c8fc654b632ac"
+      "sha256": "24017c94b787878eb4550e8b9e2cddef0162d5c329d8aa41a0f39f27042b6beb"
     },
     {
       "ficheiro": "worker/ia-core.js",
@@ -43,27 +43,27 @@
     {
       "ficheiro": "assets/ia-index.json",
       "bytes": 646817,
-      "sha256": "4be7d994be7492dd4c8ff2c370e0a96b1bec3fa5982d5d2164e09da214305365"
+      "sha256": "df04c6fea186aedadbee9ab5562edfede624a7595ac0b0070a178a3a4114d445"
     },
     {
       "ficheiro": "assets/ia-nucleo.json",
       "bytes": 7101,
-      "sha256": "ef6044968a469326aa4535caf33555c28528c4827934f6f3b24f13ade63e4de8"
+      "sha256": "e6fac6687a37978b51280aeccf9d78e1581ed345df07f539124791dbad640994"
     },
     {
       "ficheiro": "assets/ia-capacidades.json",
       "bytes": 5425,
-      "sha256": "f3ac0823577add8c4941eadc8e8b30c53acbf37fa905bec88d8518e0de5e19b2"
+      "sha256": "3287efee195648d5cfce5f326b3e0e5255a7a96cbe48f8e52e7b7cae9b378a81"
     },
     {
       "ficheiro": "assets/ia-propriedade.json",
       "bytes": 2761,
-      "sha256": "74b1112f79e55e3a773461ebc169f1b712d0c06e34f850cfd6e86050ebe08135"
+      "sha256": "03f77afcd92a2a2131e7c6a47c6605cef09c6ddae71714d12b4972677d4217f2"
     },
     {
       "ficheiro": "assets/downloads/site-completo.pdf",
-      "bytes": 12055735,
-      "sha256": "d7c7a0f150f23127df108194ddfa5df466e933cffc9f4a479d55a0b4b779b244"
+      "bytes": 12060009,
+      "sha256": "dcc76c6c93b3f22a99d1f8f53001ba06e6ded43b2768bf26cffa122030386d10"
     },
     {
       "ficheiro": "PROPRIEDADE-E-CONTROLO-IA.md",
@@ -87,8 +87,8 @@
     },
     {
       "ficheiro": "sw.js",
-      "bytes": 5878,
-      "sha256": "37ccc292d2782265ea9a9c90e08834275f14fa722c3f04a4d91d1428b9d69aa8"
+      "bytes": 5797,
+      "sha256": "43c467f0aeba9a51f0e41eb6ab425b92acfc2e7f8ccf04522fa3bedf8972f8a8"
     },
     {
       "ficheiro": "CLERK-CONTAS-IA.md",

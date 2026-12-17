@@ -779,5 +779,14 @@ main>section{animation:none!important}
 <div hidden data-v408="Versão v408: capa do site com zoom região, setores, secções e tabancas; app mantida"></div>
 <div hidden data-v407="Versão v407: descrições visuais em todos os menus do site; fundo da app mantido"></div>
 <div hidden data-v406="Fundo de satélite da app IA GW com mais zoom, aproximado e legível"></div>
-<div hidden data-v405="Linhas separadoras do texto e dos menus transparentes também na app IA GW, com legibilidade preservada"></div></body>
+<div hidden data-v405="Linhas separadoras do texto e dos menus transparentes também na app IA GW, com legibilidade preservada"></div><style id="v420-fundo-camara-lenta">
+/* v420: fundo da app IA GW tambem em camara lenta (3x). */
+body::before{animation-duration:270s}
+@media(max-width:700px){body::before{animation-duration:225s}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
+</style>
+<div hidden data-v420="Fundo da app IA GW em câmara lenta, três vezes mais lento"></div>
+<div hidden data-v421="Textos dos cartões dos menus ajustados e ícones de cada menu fixos no site"></div>
+<div hidden data-v422="Retiradas as duas imagens da capa do site"></div>
+</body>
 </html>

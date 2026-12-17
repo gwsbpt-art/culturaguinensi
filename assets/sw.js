@@ -5,7 +5,7 @@
    a partir de assets/sw.js. */
 'use strict';
 
-var CACHE = 'centro-cultura-guinensi-v419-pins-acessiveis-20261217';
+var CACHE = 'centro-cultura-guinensi-v422-sem-imagens-capa-20261217';
 
 /* Raiz da app: se este ficheiro estiver em assets/, a raiz é um nível acima. */
 var SCOPE = self.registration.scope;
@@ -35,10 +35,8 @@ var CORE = [
   ROOT + 'assets/icon-192.png',
   ROOT + 'assets/icon-512.png',
   ROOT + 'assets/apple-touch-icon.png',
-  ROOT + 'assets/capa-bissau-aerea.webp',
-  ROOT + 'assets/capa-hipopotamo.webp',
   ROOT + 'assets/ia-index.json',
-  ROOT + 'assets/escola.js?v=20261217v419',
+  ROOT + 'assets/escola.js?v=20261217v422',
   ROOT + 'assets/ia-nucleo.json',
   ROOT + 'assets/ia-capacidades.json',
   ROOT + 'assets/ia-propriedade.json',
