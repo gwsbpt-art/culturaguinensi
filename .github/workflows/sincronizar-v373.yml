@@ -1,0 +1,48 @@
+name: Sincronizar v373 do Cloudflare Pages para o GitHub
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v373.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarregar a v373 publicada no Cloudflare Pages
+        shell: bash
+        run: |
+          set -u
+          base='https://culturaguinensi.pages.dev'
+          mkdir -p /tmp/v373
+          curl -fsSL "$base/index.html" -o /tmp/v373/index.html
+          curl -fsSL "$base/sw.js" -o /tmp/v373/sw.js
+          grep -q 'v373-youtube-direto-pt' /tmp/v373/sw.js
+          cp /tmp/v373/index.html index.html
+          cp /tmp/v373/sw.js sw.js
+          ficheiros='74db2b136373da1a4d2fdf632128bb05.txt CLERK-CONTAS-IA.md COPIA-RESTAURO-MIGRACAO-IA.md INSTRUCOES-DEPLOY-IA.md LICENCAS-TERCEIROS.md PROPRIEDADE-E-CONTROLO-IA.md _routes.json _worker.js ia.html llms.txt robots.txt sitemap.xml wrangler.toml conta.html entrar.html ia-app.html offline.html privacidade.html'
+          for f in $ficheiros; do
+            if curl -fsSL "$base/$f" -o "/tmp/v373/$f" 2>/dev/null; then
+              if cmp -s "/tmp/v373/$f" /tmp/v373/index.html; then echo "ignorado (fallback SPA): $f"; else cp "/tmp/v373/$f" "$f"; echo "atualizado: $f"; fi
+            else echo "ausente: $f"; fi
+          done
+          git ls-files assets > /tmp/v373/lista-assets.txt
+          grep -rhoE 'assets/[A-Za-z0-9._/-]+' index.html sw.js ia.html 2>/dev/null | sed 's/[.,;:)]*$//' | sort -u >> /tmp/v373/lista-assets.txt || true
+          sort -u /tmp/v373/lista-assets.txt -o /tmp/v373/lista-assets.txt
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            case "$f" in *..*|*/) continue;; esac
+            mkdir -p "$(dirname "$f")"
+            if curl -fsSL "$base/$f" -o "/tmp/v373/dl" 2>/dev/null && ! cmp -s /tmp/v373/dl /tmp/v373/index.html; then cp /tmp/v373/dl "$f"; echo "asset: $f"; else echo "asset ausente: $f"; fi
+          done < /tmp/v373/lista-assets.txt
+          grep -q 'v373-youtube-direto-pt' sw.js
+          ls -la
+      - name: Guardar no GitHub
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'Sem alterações.'; else git commit -m 'Sincronizar v373 YouTube direto em português a partir do Cloudflare Pages'; git push; fi
