@@ -1,0 +1,30 @@
+name: Sincronizar v370 do Cloudflare para GitHub
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v370.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarregar v370 publicada no Cloudflare Pages
+        run: |
+          set -euo pipefail
+          BASE=https://culturaguinensi.pages.dev
+          for f in index.html offline.html ia.html ia-app.html conta.html entrar.html privacidade.html sw.js _routes.json _worker.js llms.txt robots.txt sitemap.xml testes-v370.html testes-v370-pele-mais-escura.html assets/styles.css assets/main.js assets/ia-gw.js assets/ia-gw-core.js assets/site-index.json assets/site-index.min.json assets/site-corpus.json assets/manifest.webmanifest assets/site.webmanifest assets/css/styles.css assets/js/main.js assets/js/ia-gw.js assets/js/ia-gw-core.js assets/data/site-index.json assets/data/site-index.min.json assets/data/site-corpus.json; do echo "== $f"; mkdir -p "$(dirname "$f")"; curl -fsSL "$BASE/$f" -o "$f" || echo "(ignorado: $f)"; done
+          grep -q 'v370-pele-mais-escura' sw.js
+          git ls-files assets | while read -r f; do case "$f" in *.js|*.css|*.json|*.webmanifest) continue;; *.png|*.webp|*.jpg|*.jpeg|*.svg|*.ico|*.mp3|*.wav|*.ogg|*.pdf|*.txt|*.xml|*.md|*.mp4|*.webm|*.vtt) mkdir -p "$(dirname "$f")"; curl -fsSL "$BASE/$f" -o "$f" || echo "(ignorado: $f)";; esac; done
+          grep -rhoE 'assets/[A-Za-z0-9_./-]+\.(png|webp|jpg|jpeg|svg|ico|json|webmanifest|mp3|wav|ogg|pdf|txt|xml|md|mp4|webm|vtt)' index.html offline.html ia.html sw.js assets/main.js assets/styles.css 2>/dev/null | sort -u | while read -r f; do mkdir -p "$(dirname "$f")"; curl -fsSL "$BASE/$f" -o "$f" || echo "(ignorado: $f)"; done
+          grep -rhoE '(assets|videos|video|media)/[A-Za-z0-9_./-]+\.(mp4|webm|mp3|wav|ogg|vtt)' assets/main.js index.html 2>/dev/null | sort -u | while read -r f; do mkdir -p "$(dirname "$f")"; curl -fsSL "$BASE/$f" -o "$f" || echo "(ignorado: $f)"; done
+          ls -lh index.html sw.js
+      - name: Commitar sincronização
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html offline.html ia.html ia-app.html conta.html entrar.html privacidade.html sw.js _routes.json _worker.js llms.txt robots.txt sitemap.xml assets/ || true
+          git add testes-v370.html testes-v370-pele-mais-escura.html videos/ video/ media/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Sem alterações"; else git commit -m "Sincronizar v370 pele mais escura do Cloudflare Pages (bindings preservados)"; git push; fi
