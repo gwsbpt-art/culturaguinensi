@@ -1,0 +1,31 @@
+name: Sincronizar v368 cartoon do Cloudflare para GitHub
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v368-cartoon.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarregar v368 cartoon publicada no Cloudflare Pages
+        run: |
+          set -euo pipefail
+          BASE=https://culturaguinensi.pages.dev
+          for f in index.html offline.html ia.html ia-app.html conta.html entrar.html privacidade.html sw.js _routes.json _worker.js llms.txt robots.txt sitemap.xml testes-v368-cartoon.html assets/css/styles.css assets/js/main.js assets/js/ia-gw.js assets/js/ia-gw-core.js assets/data/site-index.json assets/data/site-index.min.json assets/data/site-corpus.json assets/img/manifest.webmanifest assets/img/site.webmanifest; do echo "== $f"; mkdir -p "$(dirname "$f")"; curl -fsSL "$BASE/$f" -o "$f" || echo "(ignorado: $f)"; done
+          grep -q 'v368-videos-animados-cartoon' sw.js
+          grep -qi 'educa' index.html
+          git ls-files assets | while read -r f; do case "$f" in *.js|*.css|*.json|*.webmanifest) continue;; *.png|*.webp|*.jpg|*.jpeg|*.svg|*.ico|*.mp3|*.wav|*.ogg|*.pdf|*.txt|*.xml|*.md|*.mp4|*.webm|*.vtt) mkdir -p "$(dirname "$f")"; curl -fsSL "$BASE/$f" -o "$f" || echo "(ignorado: $f)";; esac; done
+          grep -rhoE 'assets/[A-Za-z0-9_./-]+\.(png|webp|jpg|jpeg|svg|ico|json|webmanifest|mp3|wav|ogg|pdf|txt|xml|md|mp4|webm|vtt)' index.html offline.html ia.html ia-app.html conta.html entrar.html privacidade.html sw.js assets/js/main.js assets/css/styles.css 2>/dev/null | sort -u | while read -r f; do mkdir -p "$(dirname "$f")"; curl -fsSL "$BASE/$f" -o "$f" || echo "(ignorado: $f)"; done
+          grep -rhoE '(assets|videos|video|media)/[A-Za-z0-9_./-]+\.(mp4|webm|mp3|wav|ogg|vtt)' assets/js/main.js index.html 2>/dev/null | sort -u | while read -r f; do mkdir -p "$(dirname "$f")"; curl -fsSL "$BASE/$f" -o "$f" || echo "(ignorado: $f)"; done
+          ls -lh index.html sw.js assets/js/main.js assets/css/styles.css
+      - name: Commitar sincronização
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html offline.html ia.html ia-app.html conta.html entrar.html privacidade.html sw.js _routes.json _worker.js llms.txt robots.txt sitemap.xml assets/ || true
+          git add testes-v368-cartoon.html videos/ video/ media/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Sem alterações"; else git commit -m "Sincronizar v368 vídeos animados cartoon do Cloudflare Pages (bindings preservados)"; git push; fi
