@@ -1,0 +1,125 @@
+name: Sincronizar v405 linhas transparentes fundo caixa menus Range videos Cloudflare para GitHub
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sincronizar-v405.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-cloudflare-main
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Descarregar e verificar producao Cloudflare v405
+        shell: bash
+        env:
+          BASE: https://culturaguinensi.pages.dev
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/producao
+          curl --fail --location --retry 4 --retry-all-errors --output /tmp/producao/index.html "$BASE/index.html?sync=v405-${GITHUB_SHA}"
+          curl --fail --location --retry 4 --retry-all-errors --output /tmp/producao/sw.js "$BASE/sw.js?sync=v405-${GITHUB_SHA}"
+          test -s /tmp/producao/index.html
+          test -s /tmp/producao/sw.js
+          grep -q "v405-linhas-transparentes" /tmp/producao/sw.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, unicodedata
+          index = Path('/tmp/producao/index.html').read_text(encoding='utf-8', errors='replace')
+          norm = ''.join(c for c in unicodedata.normalize('NFKD', index.lower()) if not unicodedata.combining(c))
+          for term in ('linhas','transparentes','fundo','capa','caixa','texto','menus','natureza','videos'):
+              if term not in norm:
+                  print(f'::warning::Termo nao encontrado no index publicado: {term}')
+          refs = sorted(set(re.findall(r'''(?:src|href)=["']([^"']+)["']''', index)))
+          urls = []
+          for ref in refs:
+              if ref.startswith(('http://','https://','mailto:','tel:','data:','#')):
+                  continue
+              clean = ref.split('#',1)[0]
+              if clean:
+                  urls.append(clean)
+          Path('/tmp/producao/urls.txt').write_text('\n'.join(sorted(set(urls))) + '\n', encoding='utf-8')
+          print(f'Referencias locais no index: {len(set(urls))}')
+          PY
+
+      - name: Sincronizar ficheiros publicados sem apagar o resto
+        shell: bash
+        env:
+          BASE: https://culturaguinensi.pages.dev
+        run: |
+          set -euo pipefail
+          cp /tmp/producao/index.html index.html
+          cp /tmp/producao/sw.js sw.js
+          while IFS= read -r rel; do
+            [ -n "$rel" ] || continue
+            rel="${rel#/}"
+            path="${rel%%\?*}"
+            case "$path" in
+              index.html|sw.js) continue ;;
+            esac
+            mkdir -p "$(dirname "$path")"
+            if curl --fail --location --retry 3 --retry-all-errors --output "$path.tmp" "$BASE/$rel"; then
+              mv "$path.tmp" "$path"
+            else
+              rm -f "$path.tmp"
+              echo "::warning::Nao foi possivel sincronizar $rel; mantido o ficheiro existente, se houver."
+            fi
+          done < /tmp/producao/urls.txt
+
+      - name: Verificar videos locais e Range
+        shell: bash
+        env:
+          BASE: https://culturaguinensi.pages.dev
+        run: |
+          set -euo pipefail
+          grep -Eo 'assets/[^" ]+\.mp4' index.html | sort -u > /tmp/videos.txt || true
+          count=$(wc -l < /tmp/videos.txt | tr -d ' ')
+          echo "Videos locais referenciados: $count"
+          test "$count" -gt 0
+          while IFS= read -r video; do
+            [ -n "$video" ] || continue
+            code=$(curl --silent --show-error --location --retry 3 --retry-all-errors -H 'Range: bytes=0-1023' -o /tmp/video-range.bin -w '%{http_code}' "$BASE/$video")
+            size=$(wc -c < /tmp/video-range.bin | tr -d ' ')
+            echo "$video Range HTTP $code bytes $size"
+            test "$code" = "206"
+            test "$size" -gt 0
+          done < /tmp/videos.txt
+
+      - name: Resumo da verificacao v405
+        shell: bash
+        run: |
+          {
+            echo "## v405 linhas transparentes fundo caixa menus Range videos"
+            echo "- Producao Cloudflare verificada: https://culturaguinensi.pages.dev/"
+            echo "- Marcador sw.js: v405-linhas-transparentes"
+            echo "- Videos locais referenciados: $(grep -Eo 'assets/[^"]+\.mp4' index.html | sort -u | wc -l | tr -d ' ')"
+            echo "- Range: HTTP 206 verificado para cada video local referenciado"
+            echo "- Sem Netlify e sem servico pago novo"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Registar sincronizacao no GitHub
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para registar; GitHub ja estava sincronizado."
+            exit 0
+          fi
+          git commit -m "Sincronizar v405 linhas transparentes fundo caixa menus Range videos do Cloudflare"
+          git pull --rebase origin main
+          git push origin HEAD:main
