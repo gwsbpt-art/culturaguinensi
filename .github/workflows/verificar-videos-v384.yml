@@ -1,5 +1,6 @@
 name: Verificar vídeos v384
 
+
 on:
   push:
     branches: [main]
@@ -7,8 +8,10 @@ on:
       - ".github/workflows/verificar-videos-v384.yml"
   workflow_dispatch:
 
+
 permissions:
   contents: read
+
 
 jobs:
   verificar:
@@ -21,7 +24,7 @@ jobs:
           set -uo pipefail
           for BASE in "https://culturaguinensi.pages.dev" "https://gwsbpt-art.github.io/culturaguinensi"; do
             echo "=== $BASE ==="
-            for F in L1-petroleo-fundo-mar-narrado.mp4 R5-mangais-costa-narrado.mp4; do
+            for F in L1-petroleo-fundo-mar-narrado.mp4 R5-savanas-narrado.mp4; do
               echo "--- $F intervalo 0-99999"
               curl -sS -D - -o /tmp/parte.bin -H "Range: bytes=0-99999" -H "Accept: video/mp4" -w "codigo=%{http_code} bytes=%{size_download} tempo=%{time_total} velocidade=%{speed_download}\n" "$BASE/assets/videos-riquezas-v384/$F" | grep -iE "^HTTP|content-|accept-ranges|cache-control|cf-cache|etag|last-modified|codigo=" || true
               ls -l /tmp/parte.bin || true
@@ -34,22 +37,3 @@ jobs:
           import os,struct
           for nome in sorted(os.listdir('assets/videos-riquezas-v384')):
               p=os.path.join('assets/videos-riquezas-v384',nome)
-              if not nome.endswith('.mp4'): continue
-              caixas=[]
-              with open(p,'rb') as f:
-                  pos=0; tam=os.path.getsize(p)
-                  while pos<tam:
-                      f.seek(pos); cab=f.read(8)
-                      if len(cab)<8: break
-                      n=struct.unpack('>I',cab[:4])[0]; tipo=cab[4:8].decode('latin1')
-                      if n==1:
-                          n=struct.unpack('>Q',f.read(8))[0]
-                      elif n==0:
-                          n=tam-pos
-                      caixas.append(f"{tipo}@{pos}+{n}")
-                      if n<=0: break
-                      pos+=n
-              print(nome, tam, ' '.join(caixas))
-          PY
-          which ffprobe || true
-          for F in assets/videos-riquezas-v384/*.mp4; do echo "$F"; ffprobe -v error -show_entries stream=codec_type,codec_name,width,height -show_entries format=duration,size,bit_rate -of default=noprint_wrappers=1 "$F" 2>&1 | tr '\n' ' '; echo; done
