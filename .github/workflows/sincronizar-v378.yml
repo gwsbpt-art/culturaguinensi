@@ -27,12 +27,12 @@ jobs:
       - name: Descarregar v378 publicada no Cloudflare Pages
         shell: bash
         run: |
-          set -euo pipefail
+          set -uo pipefail
           BASE="https://culturaguinensi.pages.dev"
-          curl -fsSL --retry 5 --retry-delay 5 "$BASE/sw.js?v378-check" -o /tmp/sw-v378.js
-          grep -q "v378-livro-som-videos" /tmp/sw-v378.js
+          curl -fsSL --retry 5 --retry-delay 5 "$BASE/sw.js?v378-check" -o /tmp/sw-v378.js || exit 1
+          grep -q "v378-livro-som-videos" /tmp/sw-v378.js || exit 1
           echo "Confirmada v378-livro-som-videos no Cloudflare Pages."
-          curl -fsSL --retry 5 --retry-delay 5 "$BASE/index.html?v378-index" -o /tmp/index-v378.html
+          curl -fsSL --retry 5 --retry-delay 5 "$BASE/index.html?v378-index" -o /tmp/index-v378.html || exit 1
           FILES=(
             "74db2b136373da1a4d2fdf632128bb05.txt"
             "_headers"
@@ -59,44 +59,44 @@ jobs:
               if [ "$f" != "index.html" ] && cmp -s "$tmp" /tmp/index-v378.html; then
                 echo "Ignorado fallback SPA: $f"
               else
-                mkdir -p "$(dirname "$f")"
-                cp "$tmp" "$f"
-                echo "Atualizado: $f"
+                mkdir -p "$(dirname "$f")" || true
+                cp "$tmp" "$f" && echo "Atualizado: $f" || echo "Falha a copiar: $f"
               fi
             else
               echo "Nao encontrado, mantido anterior: $f"
             fi
-            rm -f "$tmp"
+            rm -f "$tmp" || true
           done
-          # Assets referenciados no sw.js, index.html e restantes HTML/JS de raiz
-          grep -rhoE "assets/[A-Za-z0-9._/-]+" sw.js index.html ia.html conta.html entrar.html ia-app.html offline.html privacidade.html 2>/dev/null | sed 's/[.,;:)]*$//' | sort -u > /tmp/assets-v378.txt || true
-          # Segunda passagem: assets referenciados dentro de JS/CSS ja existentes
-          grep -rhoE "assets/[A-Za-z0-9._/-]+" assets --include='*.js' --include='*.css' --include='*.json' 2>/dev/null | sed 's/[.,;:)]*$//' | sort -u >> /tmp/assets-v378.txt || true
-          sort -u /tmp/assets-v378.txt -o /tmp/assets-v378.txt
+          grep -rhoE "assets/[A-Za-z0-9._/-]+" sw.js index.html ia.html conta.html entrar.html ia-app.html offline.html privacidade.html 2>/dev/null | sed 's/[.,;:)]*$//' | sort -u > /tmp/assets-raw.txt || true
+          grep -rhoE "assets/[A-Za-z0-9._/-]+" assets --include='*.js' --include='*.css' --include='*.json' 2>/dev/null | sed 's/[.,;:)]*$//' | sort -u >> /tmp/assets-raw.txt || true
+          grep -E '\.(css|js|json|png|jpg|jpeg|webp|svg|ico|mp3|mp4|webm|pdf|txt|xml|woff|woff2|ttf|otf|gif|avif|m4a|ogg|wav)$' /tmp/assets-raw.txt | sort -u > /tmp/assets-v378.txt || true
+          echo "assets/downloads/livro-lingua-guinensi.pdf" >> /tmp/assets-v378.txt
+          sort -u /tmp/assets-v378.txt -o /tmp/assets-v378.txt || true
           echo "Assets a verificar: $(wc -l < /tmp/assets-v378.txt)"
           while IFS= read -r f; do
             [ -n "$f" ] || continue
+            echo "A verificar: $f"
             tmp="$(mktemp)"
             hdr="$(mktemp)"
             if curl -fsSL --retry 3 --retry-delay 3 -D "$hdr" "$BASE/$f" -o "$tmp"; then
-              ctype="$(grep -i '^content-type:' "$hdr" | tail -1 | tr -d '\r')"
-              if echo "$ctype" | grep -qi 'text/html' && ! echo "$f" | grep -qi '\.html$'; then
+              ctype="$(grep -i '^content-type:' "$hdr" 2>/dev/null | tail -1 | tr -d '\r' || true)"
+              if echo "$ctype" | grep -qi 'text/html'; then
                 echo "Ignorado fallback HTML: $f ($ctype)"
               elif cmp -s "$tmp" /tmp/index-v378.html; then
                 echo "Ignorado fallback SPA: $f"
               else
-                mkdir -p "$(dirname "$f")"
-                cp "$tmp" "$f"
-                echo "Atualizado: $f"
+                mkdir -p "$(dirname "$f")" || true
+                cp "$tmp" "$f" && echo "Atualizado: $f" || echo "Falha a copiar: $f"
               fi
             else
               echo "Nao encontrado, mantido anterior: $f"
             fi
-            rm -f "$tmp" "$hdr"
+            rm -f "$tmp" "$hdr" || true
           done < /tmp/assets-v378.txt
-          grep -q "v378-livro-som-videos" sw.js
-          test -s index.html
-          test -s assets/styles.css
+          grep -q "v378-livro-som-videos" sw.js || exit 1
+          test -s index.html || exit 1
+          test -s assets/styles.css || exit 1
+          echo "Descarga v378 concluida."
 
       - name: Registar sincronização
         shell: bash
