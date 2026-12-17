@@ -58,7 +58,7 @@ jobs:
             "assets/img/bandeira-guine-bissau.png"
             "assets/img/hipopotamo-orango.jpg"
             "assets/img/vista-aerea-bissau.jpg"
-            "assets/docs/Centro-de-Cultura-Guinensi-site-completo.pdf"
+            "assets/downloads/site-completo.pdf"
             "functions/_middleware.js"
             "functions/api/[[path]].js"
             "functions/api/chat.js"
