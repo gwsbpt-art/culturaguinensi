@@ -1,0 +1,114 @@
+{
+  "schema": "centro-cultura-guinensi/ia-copia-manifesto/v1",
+  "versao": "v368",
+  "dono": "Suleimane Baldé",
+  "algoritmo": "SHA-256",
+  "nota": "Hashes dos ficheiros principais desta cópia. Este manifesto não se inclui a si próprio; o hash do ZIP final deve ser guardado junto da cópia. Sem segredos.",
+  "ficheiros": [
+    {
+      "ficheiro": "index.html",
+      "bytes": 8466259,
+      "sha256": "de07a4f5d6bf8d9c4cf2b2bbef68a0e458aaf79f063d73bf30257af7c6f6c660"
+    },
+    {
+      "ficheiro": "ia.html",
+      "bytes": 65961,
+      "sha256": "7db1213cd8a6a152b6195ca28d7f3d301b611522fed113a6bcd32da8b253b70b"
+    },
+    {
+      "ficheiro": "_worker.js",
+      "bytes": 68704,
+      "sha256": "16bf8ee3f824130dc5c34a60ea437612e4852026241aa9b6dc49be3c42d8c589"
+    },
+    {
+      "ficheiro": "_routes.json",
+      "bytes": 61,
+      "sha256": "875208beeb02398614dd2f6dc8779c9261719bbf4f786a4464028dc2a191b29d"
+    },
+    {
+      "ficheiro": "functions/api/owner.js",
+      "bytes": 31039,
+      "sha256": "082dff1d6cadef1f53ef7bac4578ee93f288f21d6420d14d5606b8d88f391512"
+    },
+    {
+      "ficheiro": "functions/api/noticias.js",
+      "bytes": 5731,
+      "sha256": "82f6b38a372347b23910736ae06c071602353b28522508d0ba69876e815e884b"
+    },
+    {
+      "ficheiro": "worker/ia-core.js",
+      "bytes": 29057,
+      "sha256": "6135691990e904897f70fe00c27a070e7e445a1d67c058b1d139cb7cdf6e8ab5"
+    },
+    {
+      "ficheiro": "assets/ia-index.json",
+      "bytes": 606449,
+      "sha256": "1008c0371088afc2af27080341481d8ffbddaead9a99c8e79eb5a6ab784845b5"
+    },
+    {
+      "ficheiro": "assets/ia-nucleo.json",
+      "bytes": 7100,
+      "sha256": "7bff7f5f4380d8171dc3569f701f04768740bc19c64330f2f8cebc198cc07c05"
+    },
+    {
+      "ficheiro": "assets/ia-capacidades.json",
+      "bytes": 5100,
+      "sha256": "74e7054137927781b61fea5165d4dbf219e325aca36a7d4c9f1909031c1f4f36"
+    },
+    {
+      "ficheiro": "assets/ia-propriedade.json",
+      "bytes": 2760,
+      "sha256": "245b3ad254e237d5729596c1a0687e981195ef9873ad905261a3a2809ff270e1"
+    },
+    {
+      "ficheiro": "assets/downloads/site-completo.pdf",
+      "bytes": 7731861,
+      "sha256": "26da98403734d93a1b683661fa5f77cd9f4d20f1bdcc11ac9b0b72bb4597d2b3"
+    },
+    {
+      "ficheiro": "PROPRIEDADE-E-CONTROLO-IA.md",
+      "bytes": 3325,
+      "sha256": "030e762a1ae33b2d3e44c29d4765433fd07875957eae69e4f777cf379d451812"
+    },
+    {
+      "ficheiro": "LICENCAS-TERCEIROS.md",
+      "bytes": 2230,
+      "sha256": "0e77d636245aed769248f8e015072a8be1539ce687e45d68290942411fb612f5"
+    },
+    {
+      "ficheiro": "COPIA-RESTAURO-MIGRACAO-IA.md",
+      "bytes": 3735,
+      "sha256": "996effeb12a9478629389f14dba9140fee6df9313c1664d1b03e24b68498e84f"
+    },
+    {
+      "ficheiro": "INSTRUCOES-DEPLOY-IA.md",
+      "bytes": 21746,
+      "sha256": "01869839d3b5848fdb886cf824628053b5092d288e99539a80996879f9434086"
+    },
+    {
+      "ficheiro": "sw.js",
+      "bytes": 5842,
+      "sha256": "2aa41296307076e9c4b49b7c70bcd4664369b9b55da89d41f90fb98a847eb7ec"
+    },
+    {
+      "ficheiro": "CLERK-CONTAS-IA.md",
+      "bytes": 2760,
+      "sha256": "69a362f3ab77054dd659156b1824420579e6fb53d4cb19babf7be181a698bc75"
+    },
+    {
+      "ficheiro": "worker/testes-clerk-v359.mjs",
+      "bytes": 5322,
+      "sha256": "e2d0b83d1578e2368c83bc200babffd79c940322405fc7c1139b988cdda8d516"
+    },
+    {
+      "ficheiro": "worker/testes-v362.mjs",
+      "bytes": 2235,
+      "sha256": "4381c3c5c74cd34ace4a82bb5619ce7e0fc8834fe47ca06e4c1c8012ea05140d"
+    },
+    {
+      "ficheiro": "worker/testes-v363.mjs",
+      "bytes": 1614,
+      "sha256": "ae3a60b28ae6db2824bb9fc7b17ef1c9365cc4e387af7b937deb9b910266d805"
+    }
+  ]
+}
