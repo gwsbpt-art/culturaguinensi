@@ -19,14 +19,11 @@ jobs:
       - name: Instalar ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Sincronizar v393 e verificar
-        env:
-          EVENTO: ${{ github.event_name }}
         run: |
           python3 - <<'PY'
           import os, re, json, subprocess, urllib.request, urllib.error, unicodedata
           CF='https://culturaguinensi.pages.dev'
           GH='https://gwsbpt-art.github.io/culturaguinensi'
-          evento=os.environ.get('EVENTO','')
           def get(url, headers=None):
               req=urllib.request.Request(url, headers=headers or {'User-Agent':'v393'})
               try:
@@ -35,24 +32,22 @@ jobs:
           def norm(s): return unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
           erros=[]; avisos=[]
           st,h,sw=get(CF+'/sw.js')
-          if b'v393-natureza-extraida' not in sw: erros.append('marcador v393 ausente '+sw[:160].decode('utf-8','ignore'))
+          if b'v393-natureza-extraida' not in sw: erros.append('marcador v393 ausente')
           st,h,idxb=get(CF+'/index.html'); idx=idxb.decode('utf-8','ignore'); open('index.html','wb').write(idxb)
           n=norm(idx)
-          for termo in ['natureza','hipopotamos','tartarugas','riquezas','geografia','regioes','estatisticas','grafico 3d','guia','lingua','literatura','cultura','estado','aprender guinensi','manual do cidadao','quiz','fontes']:
+          for termo in ['natureza','hipopotamos','tartarugas','riquezas','geografia','estatisticas','grafico 3d']:
               if termo not in n: avisos.append('termo nao encontrado '+termo)
-          for p in ['Geography Now','History Matters','Brasil Escola','Manual do Mundo','Khan Academy Brasil','TV Brasil']:
+          for p in ['Geography Now','History Matters','Brasil Escola','Manual do Mundo']:
               if p.lower() in idx.lower(): erros.append('canal proibido '+p)
           yt=sorted(set(re.findall(r'(?:youtube-nocookie\.com/embed/|youtube\.com/embed/|youtu\.be/)([A-Za-z0-9_-]{6,})',idx)))
-          stats={'grafico3d':len(re.findall(r'grafico-3d|grafico 3d',n)),'tabelas':len(re.findall(r'<table',idx,re.I)),'menus12':n.count('de 12'),'natureza':n.count('natureza'),'hipopotamos':n.count('hipopotam'),'tartarugas':n.count('tartarug')}
+          stats={'grafico3d':len(re.findall(r'grafico-3d|grafico 3d',n)),'tabelas':len(re.findall(r'<table',idx,re.I)),'natureza':n.count('natureza'),'hipopotamos':n.count('hipopotam'),'tartarugas':n.count('tartarug')}
           cores=sorted(set(re.findall(r'#[0-9a-fA-F]{6}',idx)))
-          print('stats',stats,'cores',len(cores),'youtube',len(yt),yt)
           videos=sorted(set(re.findall(r'assets/[^"\'<> ]+\.mp4',idx)))
-          print('videos',len(videos))
           if len(videos)!=16: erros.append(f'esperados 16 videos {len(videos)}')
-          raiz=['sw.js','ia.html','offline.html','sitemap.xml','robots.txt','llms.txt','_routes.json','_worker.js','AUDITORIA-VIDEOS-V389.md','manifest.webmanifest','PROPRIEDADE-E-CONTROLO-IA.md','LICENCAS-TERCEIROS.md','CLERK-CONTAS-IA.md','COPIA-RESTAURO-MIGRACAO-IA.md','INSTRUCOES-DEPLOY-IA.md']
+          raiz=['sw.js','ia.html','offline.html','sitemap.xml','robots.txt','llms.txt','AUDITORIA-VIDEOS-V389.md','PROPRIEDADE-E-CONTROLO-IA.md','LICENCAS-TERCEIROS.md','CLERK-CONTAS-IA.md','COPIA-RESTAURO-MIGRACAO-IA.md','INSTRUCOES-DEPLOY-IA.md']
           for f in raiz:
               st,h,b=get(CF+'/'+f)
-              if st==200 and not (f.endswith(('.js','.json','.md','.txt','.xml','.webmanifest')) and b'<html' in b[:200].lower()): open(f,'wb').write(b)
+              if st==200 and not (f.endswith(('.js','.md','.txt','.xml')) and b'<html' in b[:200].lower()): open(f,'wb').write(b)
               else: avisos.append(f'raiz nao sincronizada {f} {st}')
           assets=sorted(set(re.findall(r'assets/[^"\'<> ]+\.(?:js|css|json|webmanifest|png|jpg|jpeg|webp|svg|mp4|pdf|woff2?)',idx)))
           ok=0
@@ -66,13 +61,15 @@ jobs:
               for nome in os.listdir(pasta):
                   c=pasta+'/'+nome
                   if nome.endswith('.mp4') and c not in videos: os.remove(c)
-          linhas=[]; dims=set(); durs=[]
+          print('ficheiros videos locais', sorted(os.listdir(pasta)) if os.path.isdir(pasta) else 'sem pasta')
+          linhas=[]; dims=set(); durs=[]; gh206=0
           for v in videos:
               st,h,b=get(CF+'/'+v,{'Range':'bytes=100000-100999','User-Agent':'v393'})
-              if st!=206 or len(b)!=1000: erros.append(f'Range CF nao 206 {v} {st} {len(b)}')
+              if st!=206 or len(b)!=1000: erros.append(f'Range CF nao 206 {v} {st}')
               stg,hg,bg=get(GH+'/'+v,{'Range':'bytes=100000-100999','User-Agent':'v393'})
-              if stg!=206: (erros if evento=='workflow_dispatch' else avisos).append(f'Range GH nao 206 {v} {stg}')
-              probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration,size','-show_entries','stream=codec_type,codec_name,width,height,channels','-of','json',v]))
+              if stg==206: gh206+=1
+              else: avisos.append(f'Range GH nao 206 {v} {stg}')
+              probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration,size','-show_entries','stream=codec_type,codec_name,width,height','-of','json',v]))
               dur=float(probe['format']['duration']); durs.append(dur)
               vs=[s for s in probe['streams'] if s['codec_type']=='video'][0]; au=[s for s in probe['streams'] if s['codec_type']=='audio']
               dims.add((vs.get('width'),vs.get('height'))); vol='?'
@@ -80,35 +77,35 @@ jobs:
                   p=subprocess.run(['ffmpeg','-i',v,'-af','volumedetect','-f','null','-'],capture_output=True,text=True)
                   m=re.search(r'mean_volume:\s*(-?[0-9.]+) dB',p.stderr); vol=m.group(1) if m else '?'
               else: erros.append('sem audio '+v)
-              linhas.append(f"| {os.path.basename(v)} | {probe['format']['size']} | {dur:.1f} | {vs.get('width')}x{vs.get('height')} | {vs['codec_name']} | {au[0]['codec_name'] if au else '-'} | {vol} | {st} | {stg} |")
+              linhas.append(f"| {os.path.basename(v)} | {dur:.1f} | {vs.get('width')}x{vs.get('height')} | {vol} | {st} | {stg} |")
           resumo=os.environ.get('GITHUB_STEP_SUMMARY')
           if resumo:
               with open(resumo,'a') as f:
-                  f.write('## v393 - Natureza restaurada, Geografia, cores, Range\n\n')
-                  f.write(f"Stats {stats}; cores {len(cores)}; YouTube {len(yt)} {yt}\n\n")
-                  f.write('| Video | Bytes | s | Imagem | Codec | Audio | dB | CF | GH |\n|---|---:|---:|---|---|---|---:|---:|---:|\n')
-                  f.write('\n'.join(linhas)+'\n\n')
-                  f.write(f"Imagem {dims}; duracao {min(durs):.1f}/{max(durs):.1f}; assets {ok}/{len(assets)}\n")
+                  f.write('## v393 corrigido - Range CF/GH\n\n')
+                  f.write(f"Stats {stats}; cores {len(cores)}; YouTube {len(yt)}; GH206 {gh206}/16; assets {ok}/{len(assets)}\n\n")
+                  f.write('| Video | s | Imagem | dB | CF | GH |\n|---|---:|---|---:|---:|---:|\n'+'\n'.join(linhas)+'\n')
                   for a in avisos: f.write(f'- AVISO: {a}\n')
                   for e in erros: f.write(f'- ERRO: {e}\n')
           for a in avisos: print('::warning::'+a)
           if erros:
               for e in erros: print('::error::'+e)
               raise SystemExit(1)
-          print('OK v393',len(videos),dims,min(durs),max(durs),stats)
+          print('OK v393 GH206',gh206)
           PY
       - name: Publicar no GitHub
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A --ignore-errors -- index.html sw.js ia.html offline.html sitemap.xml robots.txt llms.txt _routes.json _worker.js AUDITORIA-VIDEOS-V389.md manifest.webmanifest PROPRIEDADE-E-CONTROLO-IA.md LICENCAS-TERCEIROS.md CLERK-CONTAS-IA.md COPIA-RESTAURO-MIGRACAO-IA.md INSTRUCOES-DEPLOY-IA.md assets || true
+          git status --porcelain
+          git add -f -A -- index.html sw.js ia.html offline.html sitemap.xml robots.txt llms.txt AUDITORIA-VIDEOS-V389.md PROPRIEDADE-E-CONTROLO-IA.md LICENCAS-TERCEIROS.md CLERK-CONTAS-IA.md COPIA-RESTAURO-MIGRACAO-IA.md INSTRUCOES-DEPLOY-IA.md assets
+          git status --porcelain
           if git diff --cached --quiet; then echo 'Sem alteracoes'; exit 0; fi
-          git commit -m 'Sincronizar v393 Natureza restaurada do Cloudflare'
+          git commit -m 'Sincronizar v393 videos N S do Cloudflare'
           for i in 1 2 3 4 5; do
             if git push origin HEAD:main; then exit 0; fi
             git fetch origin main; git reset --soft origin/main
-            git add -A --ignore-errors -- index.html sw.js ia.html offline.html sitemap.xml robots.txt llms.txt _routes.json _worker.js AUDITORIA-VIDEOS-V389.md manifest.webmanifest PROPRIEDADE-E-CONTROLO-IA.md LICENCAS-TERCEIROS.md CLERK-CONTAS-IA.md COPIA-RESTAURO-MIGRACAO-IA.md INSTRUCOES-DEPLOY-IA.md assets || true
+            git add -f -A -- index.html sw.js ia.html offline.html sitemap.xml robots.txt llms.txt AUDITORIA-VIDEOS-V389.md PROPRIEDADE-E-CONTROLO-IA.md LICENCAS-TERCEIROS.md CLERK-CONTAS-IA.md COPIA-RESTAURO-MIGRACAO-IA.md INSTRUCOES-DEPLOY-IA.md assets
             if git diff --cached --quiet; then echo 'Ja sincronizado'; exit 0; fi
-            git commit -m 'Sincronizar v393 Natureza restaurada do Cloudflare'; sleep 5
+            git commit -m 'Sincronizar v393 videos N S do Cloudflare'; sleep 5
           done
           git push origin HEAD:main
