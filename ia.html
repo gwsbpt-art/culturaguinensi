@@ -748,8 +748,26 @@ body{animation:v415-deslizar-pais 90s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){body{animation:none}}
 </style>
 <style id="v416-imagens-cartoes-deslizar">img{animation:v416-imagem-deslizar 18s ease-in-out infinite}@keyframes v416-imagem-deslizar{0%{transform:scale(1.08) translate(-2.5%,-1.5%)}50%{transform:scale(1.12) translate(2.5%,1.5%)}100%{transform:scale(1.08) translate(-2.5%,-1.5%)}}@media(prefers-reduced-motion:reduce){img{animation:none}}</style>
-<style id="v417-fundo-pins-imagens">html{background:#062238!important;overscroll-behavior-y:none}body{background-image:linear-gradient(rgba(247,239,224,.62),rgba(247,239,224,.62)),url("assets/satelite-v394/guine-bissau-satelite-capa.jpg")!important;background-size:max(190vw,390vh) auto!important;background-position:center 42%!important;background-repeat:no-repeat!important;background-color:#062238!important}@media(max-width:700px){body{background-image:linear-gradient(rgba(247,239,224,.70),rgba(247,239,224,.70)),url("assets/satelite-v394/guine-bissau-satelite-capa.jpg")!important;background-size:max(230vw,475vh) auto!important}}img:not(.qr){animation:v417-imagem-deslizar-visivel 9s ease-in-out infinite!important;will-change:transform}@keyframes v417-imagem-deslizar-visivel{0%{transform:scale(1.18) translate(-6%,-3%)}50%{transform:scale(1.24) translate(6%,3%)}100%{transform:scale(1.18) translate(-6%,-3%)}}@media(prefers-reduced-motion:reduce){img:not(.qr){animation:none!important}}</style>
-<div hidden data-v417="Versão v417: fundo sem margens pálidas e imagens a deslizar de forma bem visível; pins com pausa estão na capa do site"></div>
+<style id="v417-fundo-pins-imagens">html{background:#062238!important;overscroll-behavior-y:none}body{background-image:linear-gradient(rgba(247,239,224,.62),rgba(247,239,224,.62)),url("assets/satelite-v394/guine-bissau-satelite-capa.jpg")!important;background-size:max(190vw,390vh) auto!important;background-position:center 42%!important;background-repeat:no-repeat!important;background-color:#062238!important}@media(max-width:700px){body{background-image:linear-gradient(rgba(247,239,224,.70),rgba(247,239,224,.70)),url("assets/satelite-v394/guine-bissau-satelite-capa.jpg")!important;background-size:max(230vw,475vh) auto!important}}img:not(.qr){animation:v417-imagem-deslizar-visivel 9s ease-in-out infinite!important;will-change:transform}@keyframes v417-imagem-deslizar-visivel{0%{transform:scale(1.18) translate(-6%,-3%)}50%{transform:scale(1.24) translate(6%,3%)}100%{transform:scale(1.18) translate(-6%,-3%)}}@media(prefers-reduced-motion:reduce){img:not(.qr){animation:none!important}}</style><style id="v418-fundo-sem-faixas">
+/* v418: sem faixas azul-claras nas margens. Causa: a animacao do fundo
+   (v415) levava background-position aos limites (18%-84%) sobre uma imagem
+   finita sem repeticao e, na capa, o plano rodado expunha o azul-claro
+   antigo (#1d70b8) da .gov-hero nas margens. Correcao com limites seguros:
+   fundo fixo sobredimensionado (margem de seguranca de 24%-42% alem do
+   ecra) e movimento limitado a +-2.5% horizontal / +-1.8% vertical, muito
+   dentro dessa margem, por isso a borda da imagem nunca entra no ecra em
+   nenhum ponto da animacao nem ao fazer scroll. Capa com fundo satelite
+   escuro de reserva e plano com mais margem. Veu e leitura preservados. */
+html{background:#062238!important;overscroll-behavior:none}
+body{animation:none!important;background-image:none!important;background-color:transparent!important;overflow-x:clip}
+body::before{content:"";position:fixed;inset:-24% -28%;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(247,239,224,.62),rgba(247,239,224,.62)),url("assets/satelite-v394/guine-bissau-satelite-capa.jpg");background-size:cover;background-position:center 42%;background-repeat:no-repeat;background-color:#062238;transform:translate3d(-2.5%,-1.5%,0) scale(1.04);animation:v418-fundo-deslizar-seguro 90s ease-in-out infinite alternate;will-change:transform}
+@keyframes v418-fundo-deslizar-seguro{from{transform:translate3d(-2.5%,-1.5%,0) scale(1.04)}50%{transform:translate3d(0,1.8%,0) scale(1.07)}to{transform:translate3d(2.5%,-1.2%,0) scale(1.04)}}
+main>section{animation:none!important}
+
+@media(max-width:700px){body::before{inset:-30% -42%;background-image:linear-gradient(rgba(247,239,224,.70),rgba(247,239,224,.70)),url("assets/satelite-v394/guine-bissau-satelite-capa.jpg");animation-duration:75s}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important;transform:none}}
+</style>
+<div hidden data-v417="Versão v417: fundo sem margens pálidas e imagens a deslizar de forma bem visível; pins com pausa estão na capa do site"></div><div hidden data-v418="Versao v418: fundo sem faixas azul-claras nas margens, com movimento limitado; resto preservado da v417"></div>
 <div hidden data-v416="Versão v416: imagens dos cartões animadas a deslizar"></div>
 <div hidden data-v415="Versão v415: fundo móvel a deslizar por todo o país"></div>
 <div hidden data-v414="Versão v414: pin mostra tudo sobre a área; app mantida"></div>
