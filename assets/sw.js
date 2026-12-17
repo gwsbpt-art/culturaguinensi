@@ -5,7 +5,7 @@
    a partir de assets/sw.js. */
 'use strict';
 
-var CACHE = 'centro-cultura-guinensi-v377-livro-gramatica-20261217';
+var CACHE = 'centro-cultura-guinensi-v378-livro-som-videos-20261217';
 
 /* Raiz da app: se este ficheiro estiver em assets/, a raiz é um nível acima. */
 var SCOPE = self.registration.scope;
@@ -38,6 +38,7 @@ var CORE = [
   ROOT + 'assets/capa-bissau-aerea.webp',
   ROOT + 'assets/capa-hipopotamo.webp',
   ROOT + 'assets/ia-index.json',
+  ROOT + 'assets/escola.js?v=20261217v378',
   ROOT + 'assets/ia-nucleo.json',
   ROOT + 'assets/ia-capacidades.json',
   ROOT + 'assets/ia-propriedade.json',
