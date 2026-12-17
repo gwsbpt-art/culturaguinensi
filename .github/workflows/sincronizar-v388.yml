@@ -1,0 +1,118 @@
+name: Sincronizar e verificar v388 (Cloudflare para GitHub)
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v388.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sincronizar-v388
+
+jobs:
+  v388:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Verificar Range 206, contextos, som, menus e resto, e sincronizar
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re, subprocess, sys, time, urllib.request, urllib.parse
+          BASE='https://culturaguinensi.pages.dev'; GH='https://gwsbpt-art.github.io/culturaguinensi'
+          CB='?v388='+str(int(time.time()))
+          def get(url,headers=None):
+              req=urllib.request.Request(url,headers={'User-Agent':'verificacao-v388',**(headers or {})})
+              try:
+                  with urllib.request.urlopen(req,timeout=120) as r: return r.status,dict(r.headers),r.read()
+              except urllib.error.HTTPError as e: return e.code,dict(e.headers),e.read()
+          def fetch(p,h=None): return get(BASE+'/'+p,h)
+          def is_html(b): return b[:200].lstrip().lower().startswith(b'<!doctype html') or b[:200].lstrip().lower().startswith(b'<html')
+          errors=[]; warnings=[]; rows=[]
+          st,hd,sw=fetch('sw.js'+CB); print('sw.js',st,len(sw),'marcador v388',b'v388-worker-range' in sw)
+          if b'v388-worker-range' not in sw: errors.append('sw.js sem marcador v388-worker-range')
+          st,hd,index=fetch('index.html'+CB); print('index.html',st,len(index))
+          text=index.decode('utf-8','ignore')
+          for label in ['MENU 1 DE 12','MENU 2 DE 12','MENU 6 DE 12','MENU 12 DE 12','Guia','Natureza','Literatura','Cultura','Geografia','Estado','Manual do Cidadão','Quiz','Fontes','Boé','Biombo','Cacheu','Oio','Bafatá','Gabú','Bolama','Bijagós','Quinara','Tombali','Cantanhez','Cufada','1 min 19 s']:
+              ok=label.lower() in text.lower(); print('menu/contexto',label,ok)
+              if not ok: errors.append('index sem: '+label)
+          print('ocorrencias galeria',text.lower().count('galeria'))
+          videos=sorted(set(re.findall(r'assets/[A-Za-z0-9_\-./%]+\.mp4',text)))
+          print('videos',len(videos),videos)
+          if len(videos)!=16: errors.append(f'videos {len(videos)} esperados 16')
+          root=['index.html','ia.html','offline.html','sw.js','robots.txt','sitemap.xml','llms.txt','manifest.webmanifest']
+          bodies={'index.html':index,'sw.js':sw}
+          for name in root:
+              if name not in bodies:
+                  st,hd,body=fetch(name+CB); print('raiz',name,st,len(body),hd.get('Content-Type'))
+                  if st==200 and not (not name.endswith('.html') and is_html(body)): bodies[name]=body
+                  else: warnings.append(f'raiz nao sincronizada {name} {st}')
+              if name in bodies: open(name,'wb').write(bodies[name])
+          open('_routes.json','w').write(json.dumps({'version':1,'include':['/api/*'],'exclude':[]},indent=2)+'\n')
+          sources=[text,bodies.get('ia.html',b'').decode('utf-8','ignore'),sw.decode('utf-8','ignore')]
+          st,hd,escola=fetch('assets/escola.js'+CB); print('escola.js',st,len(escola))
+          if st!=200 or is_html(escola): errors.append('escola.js invalido')
+          else: sources.append(escola.decode('utf-8','ignore'))
+          found=set(videos)
+          for src in sources:
+              for m in re.findall(r'assets/[A-Za-z0-9_\-./%]+\.(?:mp4|jpe?g|png|webp|svg|pdf|js|json|css|mp3|ico|webmanifest)',src): found.add(urllib.parse.unquote(m).rstrip('.'))
+          found.add('assets/escola.js'); print('assets referenciados',len(found))
+          ok=0
+          for path in sorted(found):
+              st,hd,body=fetch(urllib.parse.quote(path)); ct=hd.get('Content-Type','')
+              if st!=200 or not body or ('text/html' in ct and not path.endswith('.html')) or (not path.endswith('.html') and is_html(body)):
+                  msg=f'asset nao sincronizado {path} {st} {ct} {len(body)}'; print(msg)
+                  if path in videos or path=='assets/escola.js': errors.append(msg)
+                  else: warnings.append(msg)
+                  continue
+              os.makedirs(os.path.dirname(path),exist_ok=True); open(path,'wb').write(body); ok+=1
+          print('assets sincronizados',ok,'/',len(found))
+          keep={os.path.basename(p) for p in videos}
+          for old in glob.glob('assets/videos-riquezas-v384/*.mp4'):
+              if os.path.basename(old) not in keep: os.remove(old); print('removido antigo',old)
+          dims=set(); durations=[]; sizes=[]
+          for path in videos:
+              st,hd,chunk=fetch(path,{'Range':'bytes=100000-100999'})
+              print('Range Cloudflare',path,st,hd.get('Content-Range'),hd.get('Accept-Ranges'),len(chunk))
+              if st!=206 or len(chunk)!=1000 or not hd.get('Content-Range','').startswith('bytes 100000-100999/'): errors.append(f'Range Cloudflare nao e 206 {path} {st}')
+              gst,ghd,gchunk=get(GH+'/'+path,{'Range':'bytes=100000-100999'})
+              print('Range GitHub',path,gst,ghd.get('Content-Range'),len(gchunk))
+              if gst!=206 or len(gchunk)!=1000:
+                  msg=f'Range GitHub nao e 206 {path} {gst}'
+                  if os.environ.get('GITHUB_EVENT_NAME')=='workflow_dispatch': errors.append(msg)
+                  else: warnings.append(msg+' (antes da sincronizacao)')
+              probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',path]))
+              vs=[s for s in probe['streams'] if s['codec_type']=='video']; aus=[s for s in probe['streams'] if s['codec_type']=='audio']
+              dur=float(probe['format']['duration']); size=os.path.getsize(path); durations.append(dur); sizes.append(size)
+              if vs: dims.add((vs[0]['width'],vs[0]['height']))
+              vol=subprocess.run(['ffmpeg','-i',path,'-vn','-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr
+              m=re.search(r'mean_volume:\s*(-?[0-9.]+) dB',vol); mean=float(m.group(1)) if m else -999
+              row=[os.path.basename(path),size,round(dur,2),f"{vs[0]['width']}x{vs[0]['height']}" if vs else '-',vs[0]['codec_name'] if vs else '-',aus[0]['codec_name'] if aus else '-',aus[0].get('channels','-') if aus else '-',mean,st,gst]
+              rows.append(row); print('video',row)
+              if not (78.0<=dur<=80.9): errors.append(f'duracao fora 1:19 {path} {dur}')
+              if not vs or not aus: errors.append('sem video/audio '+path)
+              if mean<=-45: errors.append(f'audio silencioso {path} {mean}')
+          if len(rows)!=16: errors.append(f'videos verificados {len(rows)}/16')
+          if len(dims)!=1: errors.append(f'imagens diferentes {dims}')
+          summary=os.environ.get('GITHUB_STEP_SUMMARY')
+          if summary:
+              with open(summary,'a') as f:
+                  f.write('## v388 - Range 206, contextos/regioes\n\n| Video | Bytes | Duracao s | Imagem | Codec | Audio | Canais | Volume dB | Range CF | Range GH |\n|---|---:|---:|---|---|---|---:|---:|---:|---:|\n')
+                  for r in rows: f.write('| '+' | '.join(str(x) for x in r)+' |\n')
+                  f.write(f"\nImagem {dims}; duracao {min(durations)}/{max(durations)}; bytes {min(sizes)}/{max(sizes)}; assets {ok}/{len(found)}; galeria {text.lower().count('galeria')}\n")
+                  for w in warnings: f.write('- AVISO: '+w+'\n')
+                  for e in errors: f.write('- ERRO: '+e+'\n')
+          for w in warnings: print('::warning::'+w)
+          for e in errors: print('::error::'+e)
+          print('ERROS',len(errors),'AVISOS',len(warnings)); sys.exit(1 if errors else 0)
+          PY
+      - name: Publicar no GitHub
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- index.html ia.html offline.html sw.js robots.txt sitemap.xml llms.txt manifest.webmanifest _routes.json assets
+          git status --short
+          if git diff --cached --quiet; then echo 'Sem alteracoes.'; else git commit -m 'Publicar v388 (Worker Range 206, contextos/regioes) sincronizada do Cloudflare Pages'; for i in 1 2 3; do git pull --rebase origin main && git push && break || sleep 5; done; fi
