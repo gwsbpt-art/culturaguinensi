@@ -1,0 +1,124 @@
+name: Sincronizar v379 do Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sincronizar-v379.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-v379
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Descarregar v379 publicada no Cloudflare Pages
+        shell: bash
+        run: |
+          set -uo pipefail
+          BASE="https://culturaguinensi.pages.dev"
+          curl -fsSL --retry 5 --retry-delay 5 "$BASE/sw.js?20261217v379-check" -o /tmp/sw-v379.js || exit 1
+          grep -Fq "centro-cultura-guinensi-v379-videos-pt-pt-20261217" /tmp/sw-v379.js || exit 1
+          grep -Fq "20261217v379" /tmp/sw-v379.js || exit 1
+          echo "Confirmado marcador 20261217v379 e cache v379 no Cloudflare Pages antes de copiar."
+          curl -fsSL --retry 5 --retry-delay 5 "$BASE/index.html?20261217v379-index" -o /tmp/index-v379.html || exit 1
+          FILES=(
+            "74db2b136373da1a4d2fdf632128bb05.txt"
+            "_headers"
+            "_redirects"
+            "_routes.json"
+            "_worker.js"
+            "conta.html"
+            "entrar.html"
+            "ia-app.html"
+            "ia.html"
+            "index.html"
+            "llms.txt"
+            "offline.html"
+            "privacidade.html"
+            "robots.txt"
+            "sitemap.xml"
+            "sw.js"
+            "testes-v367-musicas-youtube.html"
+            "wrangler.toml"
+          )
+          for f in "${FILES[@]}"; do
+            tmp="$(mktemp)"
+            if curl -fsSL --retry 3 --retry-delay 3 "$BASE/$f" -o "$tmp"; then
+              if [ "$f" != "index.html" ] && cmp -s "$tmp" /tmp/index-v379.html; then
+                echo "Ignorado fallback SPA: $f"
+              else
+                mkdir -p "$(dirname "$f")" || true
+                cp "$tmp" "$f" && echo "Atualizado: $f" || echo "Falha a copiar: $f"
+              fi
+            else
+              echo "Nao encontrado, mantido anterior: $f"
+            fi
+            rm -f "$tmp" || true
+          done
+          : > /tmp/assets-done-v379.txt
+          for pass in 1 2; do
+            grep -rhoE "assets/[A-Za-z0-9._/-]+" sw.js index.html ia.html conta.html entrar.html ia-app.html offline.html privacidade.html 2>/dev/null | sed 's/[.,;:)]*$//' | sort -u > /tmp/assets-raw.txt || true
+            grep -rhoE "assets/[A-Za-z0-9._/-]+" assets --include='*.js' --include='*.css' --include='*.json' 2>/dev/null | sed 's/[.,;:)]*$//' | sort -u >> /tmp/assets-raw.txt || true
+            grep -E '\.(css|js|json|png|jpg|jpeg|webp|svg|ico|mp3|mp4|webm|pdf|txt|xml|woff|woff2|ttf|otf|gif|avif|m4a|ogg|wav|webmanifest|md)$' /tmp/assets-raw.txt | sort -u > /tmp/assets-v379.txt || true
+            echo "assets/downloads/livro-lingua-guinensi.pdf" >> /tmp/assets-v379.txt
+            sort -u /tmp/assets-v379.txt -o /tmp/assets-v379.txt || true
+            echo "Passagem $pass - assets a verificar: $(wc -l < /tmp/assets-v379.txt)"
+            while IFS= read -r f; do
+              [ -n "$f" ] || continue
+              if grep -Fxq "$f" /tmp/assets-done-v379.txt; then
+                continue
+              fi
+              echo "A verificar: $f"
+              tmp="$(mktemp)"
+              hdr="$(mktemp)"
+              if curl -fsSL --retry 3 --retry-delay 3 -D "$hdr" "$BASE/$f" -o "$tmp"; then
+                ctype="$(grep -i '^content-type:' "$hdr" 2>/dev/null | tail -1 | tr -d '\r' || true)"
+                if echo "$ctype" | grep -qi 'text/html'; then
+                  echo "Ignorado fallback HTML: $f ($ctype)"
+                elif cmp -s "$tmp" /tmp/index-v379.html; then
+                  echo "Ignorado fallback SPA: $f"
+                else
+                  mkdir -p "$(dirname "$f")" || true
+                  cp "$tmp" "$f" && echo "Atualizado: $f" || echo "Falha a copiar: $f"
+                fi
+              else
+                echo "Nao encontrado, mantido anterior: $f"
+              fi
+              echo "$f" >> /tmp/assets-done-v379.txt
+              rm -f "$tmp" "$hdr" || true
+            done < /tmp/assets-v379.txt
+          done
+          grep -Fq "centro-cultura-guinensi-v379-videos-pt-pt-20261217" sw.js || exit 1
+          grep -Fq "20261217v379" sw.js || exit 1
+          test -s index.html || exit 1
+          test -s assets/styles.css || exit 1
+          test -s assets/escola.js || exit 1
+          echo "Descarga v379 concluida."
+
+      - name: Registar sincronização
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alterações para sincronizar."
+            exit 0
+          fi
+          git commit -m "Sincronizar v379 videos pt-PT a partir do Cloudflare Pages"
+          git pull --rebase origin main
+          git push origin main
