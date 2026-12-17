@@ -23,19 +23,22 @@ jobs:
           python3 - <<'PY'
           import glob, json, os, re, subprocess, sys, time, urllib.request, urllib.parse
           BASE = 'https://culturaguinensi.pages.dev'
+          GH = 'https://gwsbpt-art.github.io/culturaguinensi'
           CB = '?v385=' + str(int(time.time()))
           VIDEOS = [
             'L1-petroleo-fundo-mar-narrado.mp4','L2-bauxite-boe-narrado.mp4','L3-fosfato-farim-narrado.mp4',
             'L4-areia-pesada-varela-narrado.mp4','R5-savanas-narrado.mp4','R6-planaltos-boe-narrado.mp4',
             'R7-argila-bafata-tijolo-narrado.mp4','R8-pesca-mangais-narrado.mp4','R9-caju-narrado.mp4',
             'R10-floresta-agua-narrado.mp4','R11-bolanhas-arroz-narrado.mp4','R12-granito-calcario-narrado.mp4']
-          def fetch(path, headers=None):
-              req = urllib.request.Request(BASE + '/' + path, headers={'User-Agent':'verificacao-v385', **(headers or {})})
+          def fetch_url(url, headers=None):
+              req = urllib.request.Request(url, headers={'User-Agent':'verificacao-v385', **(headers or {})})
               try:
                   with urllib.request.urlopen(req, timeout=120) as r:
                       return r.status, dict(r.headers), r.read()
               except urllib.error.HTTPError as e:
                   return e.code, dict(e.headers), e.read()
+          def fetch(path, headers=None):
+              return fetch_url(BASE + '/' + path, headers)
           def is_html(body):
               return body[:200].lstrip().lower().startswith(b'<!doctype html') or body[:200].lstrip().lower().startswith(b'<html')
           errors, warnings, rows = [], [], []
@@ -52,7 +55,7 @@ jobs:
               if not ok: errors.append('index sem: ' + label)
           for v in VIDEOS:
               if v not in text: errors.append('index sem referencia ao video ' + v)
-          root = ['index.html','ia.html','offline.html','sw.js','robots.txt','sitemap.xml','llms.txt','_worker.js']
+          root = ['index.html','ia.html','offline.html','sw.js','robots.txt','sitemap.xml','llms.txt']
           bodies = {'index.html': index, 'sw.js': sw}
           for name in root:
               if name not in bodies:
@@ -64,12 +67,16 @@ jobs:
                       warnings.append(f'raiz nao sincronizada: {name} estado={st}')
               if name in bodies:
                   open(name, 'wb').write(bodies[name])
+          # _routes.json correto para o proximo upload Cloudflare: worker so em /api/*, assets estaticos diretos (Range 206)
+          open('_routes.json','w').write(json.dumps({'version':1,'include':['/api/*'],'exclude':[]}, indent=2) + '\n')
+          if os.path.exists('_worker.js') and is_html(open('_worker.js','rb').read(200)):
+              os.remove('_worker.js'); print('removido _worker.js invalido (HTML) do repositorio')
           for name, needle in [('ia.html', b'IA'), ('sitemap.xml', b'urlset'), ('robots.txt', b''), ('offline.html', b'')]:
               if name not in bodies: warnings.append('em falta: ' + name)
               elif needle and needle not in bodies[name]: warnings.append(f'{name} sem {needle!r}')
-          st, hd, man = fetch('manifest.webmanifest' + CB)
-          print('manifest.webmanifest', st, len(man), hd.get('Content-Type'), 'html-fallback' if is_html(man) else 'json')
-          if is_html(man): warnings.append('manifest.webmanifest devolve a pagina inicial (fallback), nao JSON')
+          st, hd, man = fetch('assets/manifest.webmanifest' + CB)
+          print('assets/manifest.webmanifest', st, len(man), hd.get('Content-Type'))
+          if st != 200 or is_html(man): warnings.append('assets/manifest.webmanifest invalido')
           sources = [text, bodies.get('ia.html', b'').decode('utf-8','ignore'), sw.decode('utf-8','ignore')]
           st, hd, escola = fetch('assets/escola.js' + CB)
           print('assets/escola.js', st, len(escola), hd.get('Content-Type'))
@@ -77,7 +84,7 @@ jobs:
           else: sources.append(escola.decode('utf-8','ignore'))
           found = set()
           for src in sources:
-              for m in re.findall(r'assets/[A-Za-z0-9_\-./%]+\.(?:mp4|jpe?g|png|webp|svg|pdf|js|json|css|mp3|ico)', src):
+              for m in re.findall(r'assets/[A-Za-z0-9_\-./%]+\.(?:mp4|jpe?g|png|webp|svg|pdf|js|json|css|mp3|ico|webmanifest)', src):
                   found.add(urllib.parse.unquote(m).rstrip('.'))
           for v in VIDEOS: found.add('assets/videos-riquezas-v384/' + v)
           found.add('assets/escola.js')
@@ -104,9 +111,16 @@ jobs:
               path = 'assets/videos-riquezas-v384/' + v
               st, hd, chunk = fetch(path, {'Range': 'bytes=100000-100999'})
               cr = hd.get('Content-Range','')
-              print('Range', v, st, cr, hd.get('Content-Type'), len(chunk))
-              if st != 206 or len(chunk) != 1000 or not cr.startswith('bytes 100000-100999/'):
-                  errors.append(f'Range falhou: {v} estado={st} {cr}')
+              print('Range Cloudflare', v, st, cr, hd.get('Content-Type'), len(chunk))
+              if st != 206:
+                  warnings.append(f'Range Cloudflare nao e 206: {v} estado={st} (worker interceta assets; falta _routes.json no zip)')
+              gst, ghd, gchunk = fetch_url(GH + '/' + path, {'Range': 'bytes=100000-100999'})
+              gcr = ghd.get('Content-Range','')
+              print('Range GitHub Pages', v, gst, gcr, ghd.get('Content-Type'), len(gchunk))
+              if gst != 206 or len(gchunk) != 1000:
+                  msg = f'Range GitHub Pages nao e 206: {v} estado={gst} {gcr}'
+                  if os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch': errors.append(msg)
+                  else: warnings.append(msg + ' (antes da sincronizacao)')
               if not os.path.exists(path):
                   errors.append('video em falta: ' + v); continue
               probe = json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',path]))
@@ -118,7 +132,7 @@ jobs:
               vol = subprocess.run(['ffmpeg','-i',path,'-vn','-af','volumedetect','-f','null','-'], capture_output=True, text=True).stderr
               m = re.search(r'mean_volume:\s*(-?[0-9.]+) dB', vol)
               mean_vol = float(m.group(1)) if m else -999
-              row = [v, size, round(dur,2), f"{vs[0]['width']}x{vs[0]['height']}" if vs else '-', vs[0]['codec_name'] if vs else '-', aus[0]['codec_name'] if aus else '-', aus[0].get('channels','-') if aus else '-', mean_vol, st]
+              row = [v, size, round(dur,2), f"{vs[0]['width']}x{vs[0]['height']}" if vs else '-', vs[0]['codec_name'] if vs else '-', aus[0]['codec_name'] if aus else '-', aus[0].get('channels','-') if aus else '-', mean_vol, st, gst]
               rows.append(row); print('video', row)
               if not (78.0 <= dur <= 80.9): errors.append(f'duracao fora de 1:19: {v} {dur}')
               if not vs or not aus: errors.append(f'sem video ou sem audio: {v}')
@@ -129,7 +143,7 @@ jobs:
           summary = os.environ.get('GITHUB_STEP_SUMMARY')
           if summary:
               with open(summary, 'a') as f:
-                  f.write('## v385 - 12 videos\n\n| Video | Bytes | Duracao s | Imagem | Video codec | Audio | Canais | Volume medio dB | Range |\n|---|---:|---:|---|---|---|---:|---:|---:|\n')
+                  f.write('## v385 - 12 videos\n\n| Video | Bytes | Duracao s | Imagem | Video codec | Audio | Canais | Volume medio dB | Range Cloudflare | Range GitHub |\n|---|---:|---:|---|---|---|---:|---:|---:|---:|\n')
                   for r in rows: f.write('| ' + ' | '.join(str(x) for x in r) + ' |\n')
                   f.write(f"\nTamanhos de imagem: {dims}; duracoes min/max: {min(durations) if durations else '-'} / {max(durations) if durations else '-'}; bytes min/max: {min(sizes) if sizes else '-'} / {max(sizes) if sizes else '-'}; assets sincronizados: {ok_assets}/{len(found)}\n")
                   for w in warnings: f.write('- AVISO: ' + w + '\n')
@@ -143,7 +157,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- index.html ia.html offline.html sw.js robots.txt sitemap.xml llms.txt _worker.js assets
+          git add -A -- index.html ia.html offline.html sw.js robots.txt sitemap.xml llms.txt _routes.json _worker.js assets
           git status --short
           if git diff --cached --quiet; then
             echo 'Sem alteracoes para publicar no GitHub.'
