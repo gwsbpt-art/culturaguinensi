@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IA GW — Centro de Cultura Guinensi</title>
 <meta name="description" content="Aplicação própria da IA GW: conversa sobre cultura e história da Guiné-Bissau, com fontes, online e offline.">
-<meta name="theme-color" content="#062b4f">
+<meta name="theme-color" content="#082f49">
 <link rel="manifest" href="assets/manifest-ia.webmanifest">
 <link rel="icon" href="assets/favicon-ia.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-ia-32.png">
@@ -676,5 +676,28 @@ if('speechSynthesis' in window&&speechSynthesis.addEventListener)speechSynthesis
 if('MutationObserver' in window){var pendente=false;new MutationObserver(function(muts){if(pendente)return;pendente=true;requestAnimationFrame(function(){pendente=false;muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){corrigirRespostas(n);adicionarBotoes(n);}});});corrigirMenuAtivo();});}).observe(document.documentElement,{childList:true,subtree:true});}
 })();
 </script>
-<div hidden data-v365="Site livre sem conta; app ia.html só criar conta + código por e-mail, sem aprovação/código do dono; instalar site conta separada e-mail + palavra-passe sem código; engrenagem do dono separada"></div></body>
+<div hidden data-v365="Site livre sem conta; app ia.html só criar conta + código por e-mail, sem aprovação/código do dono; instalar site conta separada e-mail + palavra-passe sem código; engrenagem do dono separada"></div>
+<style id="v383-consistencia-visual-app">
+/* v383: app IA GW com os mesmos tokens do site */
+:root{--cc-navy:#082f49;--cc-navy-2:#0b3b5c;--cc-teal:#075e63;--cc-teal-2:#0a7377;--cc-coral:#ff6b4a;--cc-amarelo:#ffd91f;--cc-creme:#f7efe0;--cc-papel:#fffaf0;--cc-cartao:#fffdf7;--cc-tinta:#102a43;--cc-suave:#486581;--cc-linha:rgba(8,47,73,.16);--cc-serif:Georgia,"Times New Roman",serif;--cc-sans:"Helvetica Neue",Arial,system-ui,sans-serif;--cc-raio:22px;--cc-sombra:0 16px 34px rgba(8,47,73,.20);--cc-sombra-suave:0 8px 24px rgba(8,47,73,.12)}
+body{background:var(--cc-creme)!important;color:var(--cc-tinta)!important;font-family:var(--cc-sans)!important}
+header,#abertura{background:linear-gradient(135deg,var(--cc-navy),var(--cc-teal))!important;color:#fff!important}
+header :is(h1,small,a,button){color:#fff!important}
+header h1,#abertura h1{font-family:var(--cc-serif)!important}
+header button,header a.btn,.sugestoes button,button,.btn{min-height:44px!important;border-radius:999px!important;font-family:var(--cc-sans)!important;font-weight:700!important}
+header button,header a.btn{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.42)!important}
+.sugestoes button{background:var(--cc-cartao)!important;color:var(--cc-navy)!important;border:2px solid var(--cc-teal)!important;box-shadow:var(--cc-sombra-suave)!important}
+.msg{border-radius:var(--cc-raio)!important;box-shadow:var(--cc-sombra-suave)!important;line-height:1.6!important}
+.msg.eu{background:linear-gradient(135deg,var(--cc-navy),var(--cc-navy-2))!important;color:#fff!important;border-bottom-right-radius:8px!important}
+.msg.ia{background:var(--cc-cartao)!important;color:var(--cc-tinta)!important;border:1px solid var(--cc-linha)!important;border-bottom-left-radius:8px!important}
+.msg .fontes a{color:var(--cc-teal)!important}
+#estado{color:var(--cc-teal)!important}
+input,textarea,select{min-height:44px!important;border-radius:16px!important;border:2px solid rgba(8,47,73,.28)!important;background:#fff!important;color:var(--cc-tinta)!important;font-family:var(--cc-sans)!important;padding:11px 14px!important}
+input:focus,textarea:focus,select:focus{border-color:var(--cc-teal)!important;outline:3px solid rgba(255,107,74,.35)!important}
+:focus-visible{outline:3px solid var(--cc-coral)!important;outline-offset:3px!important}
+::selection{background:var(--cc-amarelo);color:var(--cc-navy)}
+</style>
+<div hidden data-v383="App IA GW alinhada visualmente com o site: azul-marinho, teal, coral, creme, serifada nos títulos e sans nos controlos"></div>
+
+</body>
 </html>
