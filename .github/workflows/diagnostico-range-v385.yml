@@ -1,4 +1,4 @@
-name: Diagnóstico Range v386
+name: Diagnóstico Range v387
 
 on:
   push:
@@ -10,18 +10,27 @@ jobs:
   range:
     runs-on: ubuntu-latest
     steps:
-      - name: Testar Range 206 nos 12 videos (Preview, Production, GitHub)
+      - name: Testar Range 206 e contextos v387
         run: |
           python3 - <<'PY'
-          import urllib.request, urllib.error
-          VIDEOS=['L1-petroleo-fundo-mar-narrado.mp4','L2-bauxite-boe-narrado.mp4','L3-fosfato-farim-narrado.mp4','L4-areia-pesada-varela-narrado.mp4','R5-savanas-narrado.mp4','R6-planaltos-boe-narrado.mp4','R7-argila-bafata-tijolo-narrado.mp4','R8-pesca-mangais-narrado.mp4','R9-caju-narrado.mp4','R10-floresta-agua-narrado.mp4','R11-bolanhas-arroz-narrado.mp4','R12-granito-calcario-narrado.mp4']
-          for base in ['https://v386-range.culturaguinensi.pages.dev','https://culturaguinensi.pages.dev','https://gwsbpt-art.github.io/culturaguinensi']:
+          import re, urllib.request, urllib.error
+          BASES=['https://v387-contextos.culturaguinensi.pages.dev','https://culturaguinensi.pages.dev','https://gwsbpt-art.github.io/culturaguinensi']
+          def get(url,headers=None):
+              req=urllib.request.Request(url,headers={'User-Agent':'diagnostico-v387',**(headers or {})})
+              try:
+                  with urllib.request.urlopen(req,timeout=60) as r: return r.status,dict(r.headers),r.read()
+              except urllib.error.HTTPError as e: return e.code,dict(e.headers),e.read()
+          st,hd,index=get(BASES[0]+'/index.html')
+          text=index.decode('utf-8','ignore')
+          videos=sorted(set(re.findall(r'assets/[A-Za-z0-9_\-./%]+\.mp4',text)))
+          print('index Preview',st,len(index),'videos referenciados',len(videos))
+          for p in videos: print('video',p)
+          for label in ['MENU 1 DE 12','MENU 2 DE 12','MENU 6 DE 12','MENU 12 DE 12','Boé','Biombo','Cacheu','Oio','Bafatá','Gabú','Bolama','Quinara','Tombali','Cantanhez','Cufada','1 min 19 s']:
+              print('contexto',label,label.lower() in text.lower())
+          print('ocorrencias galeria',text.lower().count('galeria'))
+          for base in BASES:
               print('==',base)
-              for v in VIDEOS:
-                  req=urllib.request.Request(base+'/assets/videos-riquezas-v384/'+v,headers={'Range':'bytes=100000-100999','User-Agent':'diagnostico-range'})
-                  try:
-                      with urllib.request.urlopen(req,timeout=60) as r:
-                          body=r.read(); print(v,r.status,r.headers.get('Content-Range'),r.headers.get('Content-Type'),len(body))
-                  except urllib.error.HTTPError as e:
-                      print(v,e.code,e.headers.get('Content-Range'))
+              for p in videos:
+                  st,hd,body=get(base+'/'+p,{'Range':'bytes=100000-100999'})
+                  print(p,st,hd.get('Content-Range'),hd.get('Content-Type'),len(body))
           PY
