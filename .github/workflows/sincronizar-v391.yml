@@ -1,0 +1,148 @@
+name: Sincronizar e verificar v391 (Cloudflare para GitHub)
+on:
+  push:
+    paths: ['.github/workflows/sincronizar-v391.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sincronizar-v391
+  cancel-in-progress: false
+jobs:
+  v391:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Sincronizar v391 e verificar
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, subprocess, urllib.request, urllib.error
+          CF='https://culturaguinensi.pages.dev'
+          GH='https://gwsbpt-art.github.io/culturaguinensi'
+          evento=os.environ.get('EVENTO','')
+          def get(url, headers=None):
+              req=urllib.request.Request(url, headers=headers or {'User-Agent':'v391'})
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as r:
+                      return r.status, r.headers, r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.headers, e.read()
+          erros=[]; avisos=[]
+          st,h,sw=get(CF+'/sw.js')
+          if b'v391-cores-menus' not in sw: erros.append('marcador v391 ausente em Production: '+sw[:200].decode('utf-8','ignore'))
+          st,h,idxb=get(CF+'/index.html')
+          idx=idxb.decode('utf-8','ignore')
+          open('index.html','wb').write(idxb)
+          for m in ['Guia','Natureza','Língua','Literatura','Cultura','Geografia','Estado','Aprender guinensi','Manual do Cidadão','Quiz','IA','Fontes']:
+              if m not in idx: erros.append('menu ausente '+m)
+          for rotulo in ['Planaltos e colinas do Boé','zona marítima conjunta','Granito, calcário','Biombo: pesca','Cacheu / Varela','Oio / Farim','Bafatá: argila','Gabú / leste','Bolama e Bijagós','Quinara: floresta','Lagoa de Cufada','Tombali: caju','Floresta de Cantanhez','Peixes e mangais','Bolanhas e arroz']:
+              if rotulo not in idx: avisos.append('contexto nao encontrado '+rotulo)
+          proibidos=['Geography Now','History Matters','Brasil Escola','Manual do Mundo','Khan Academy Brasil','TV Brasil']
+          for p in proibidos:
+              if p.lower() in idx.lower(): erros.append('canal proibido no index: '+p)
+          yt=sorted(set(re.findall(r'(?:youtube-nocookie\.com/embed/|youtube\.com/embed/|youtu\.be/)([A-Za-z0-9_-]{6,})', idx)))
+          print('YouTube embeds:', len(yt), yt)
+          # Estatisticas 3D e cores
+          stats={
+            'estatisticas-3d': idx.count('estatisticas-3d'),
+            'grafico-3d': len(re.findall(r'grafico-3d|gráfico 3D|grafico3d', idx, re.I)),
+            'tabelas': len(re.findall(r'<table', idx, re.I)),
+            'Estatisticas': len(re.findall(r'Estatísticas', idx)),
+          }
+          print('stats', stats)
+          if stats['tabelas']<6: avisos.append(f"tabelas {stats['tabelas']}")
+          cores=sorted(set(re.findall(r'#[0-9a-fA-F]{6}', idx)))
+          print('cores hex distintas', len(cores), cores[:60])
+          for f in ['AUDITORIA-VIDEOS-V389.md','AUDITORIA-VIDEOS-V390.md','AUDITORIA-VIDEOS-V391.md']:
+              st,h,b=get(CF+'/'+f)
+              if st==200 and b'<html' not in b[:200].lower():
+                  open(f,'wb').write(b); print(f, b[:500])
+          videos=sorted(set(re.findall(r'assets/[^"\'<> ]+\.mp4', idx)))
+          print('videos', len(videos))
+          if len(videos)!=16: erros.append(f'esperados 16 videos, encontrados {len(videos)}')
+          raiz=['sw.js','ia.html','offline.html','sitemap.xml','robots.txt','llms.txt','_routes.json','_worker.js','AUDITORIA-VIDEOS-V389.md','manifest.webmanifest']
+          for f in raiz:
+              st,h,b=get(CF+'/'+f)
+              if st==200 and not (f.endswith(('.js','.json','.md','.txt','.xml','.webmanifest')) and b'<html' in b[:200].lower()):
+                  open(f,'wb').write(b)
+              else:
+                  avisos.append(f'raiz nao sincronizada {f} {st}')
+          assets=sorted(set(re.findall(r'assets/[^"\'<> ]+\.(?:js|css|json|webmanifest|png|jpg|jpeg|webp|svg|mp4|pdf|woff2?)', idx)))
+          ok=0
+          for a in assets:
+              st,h,b=get(CF+'/'+a)
+              ct=h.get_content_type() if h else ''
+              if st==200 and not (ct=='text/html' and not a.endswith('.html')):
+                  os.makedirs(os.path.dirname(a), exist_ok=True)
+                  open(a,'wb').write(b); ok+=1
+              else:
+                  avisos.append(f'asset nao sincronizado {a} {st} {ct} {len(b)}')
+          pasta='assets/videos-riquezas-v384'
+          if os.path.isdir(pasta):
+              for nome in os.listdir(pasta):
+                  caminho=pasta+'/'+nome
+                  if nome.endswith('.mp4') and caminho not in videos:
+                      os.remove(caminho); print('removido antigo', caminho)
+          linhas=[]; dims=set(); durs=[]
+          for v in videos:
+              st,h,b=get(CF+'/'+v, {'Range':'bytes=100000-100999','User-Agent':'v391'})
+              cr=h.get('Content-Range','') if h else ''
+              if st!=206 or len(b)!=1000: erros.append(f'Range Cloudflare nao e 206 {v} {st} {cr} {len(b)}')
+              stg,hg,bg=get(GH+'/'+v, {'Range':'bytes=100000-100999','User-Agent':'v391'})
+              if stg!=206:
+                  msg=f'Range GitHub nao e 206 {v} {stg}'
+                  (erros if evento=='workflow_dispatch' else avisos).append(msg)
+              probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration,size','-show_entries','stream=codec_type,codec_name,width,height,channels','-of','json',v]))
+              dur=float(probe['format']['duration']); durs.append(dur)
+              vs=[s for s in probe['streams'] if s['codec_type']=='video'][0]
+              au=[s for s in probe['streams'] if s['codec_type']=='audio']
+              dims.add((vs.get('width'),vs.get('height')))
+              vol='?'
+              if au:
+                  p=subprocess.run(['ffmpeg','-i',v,'-af','volumedetect','-f','null','-'], capture_output=True, text=True)
+                  m=re.search(r'mean_volume:\s*(-?[0-9.]+) dB', p.stderr)
+                  vol=m.group(1) if m else '?'
+              else:
+                  erros.append('sem audio '+v)
+              linhas.append(f"| {os.path.basename(v)} | {probe['format']['size']} | {dur:.1f} | {vs.get('width')}x{vs.get('height')} | {vs['codec_name']} | {au[0]['codec_name'] if au else '-'} | {vol} | {st} | {stg} |")
+          resumo=os.environ.get('GITHUB_STEP_SUMMARY')
+          if resumo:
+              with open(resumo,'a') as f:
+                  f.write('## v391 - cores, estatisticas 3D, Range, videos\n\n')
+                  f.write(f"Stats {stats}; cores hex distintas {len(cores)}; YouTube {len(yt)} {yt}\n\n")
+                  f.write('| Video | Bytes | Duracao s | Imagem | Codec | Audio | Volume dB | Range CF | Range GH |\n|---|---:|---:|---|---|---|---:|---:|---:|\n')
+                  f.write('\n'.join(linhas)+'\n\n')
+                  f.write(f"Imagem {dims}; duracao {min(durs):.1f}/{max(durs):.1f}; assets {ok}/{len(assets)}; galeria {idx.lower().count('galeria')}\n")
+                  for a in avisos: f.write(f'- AVISO: {a}\n')
+                  for e in erros: f.write(f'- ERRO: {e}\n')
+          for a in avisos: print('::warning::'+a)
+          if erros:
+              for e in erros: print('::error::'+e)
+              raise SystemExit(1)
+          print('OK v391', len(videos), dims, min(durs), max(durs), stats)
+          PY
+      - name: Publicar no GitHub
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A --ignore-errors -- index.html sw.js ia.html offline.html sitemap.xml robots.txt llms.txt _routes.json _worker.js AUDITORIA-VIDEOS-V389.md AUDITORIA-VIDEOS-V390.md AUDITORIA-VIDEOS-V391.md manifest.webmanifest assets || true
+          if git diff --cached --quiet; then echo 'Sem alteracoes'; exit 0; fi
+          git commit -m 'Sincronizar v391 cores menus do Cloudflare'
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            echo "push recusado $i"
+            git fetch origin main
+            git reset --soft origin/main
+            git add -A --ignore-errors -- index.html sw.js ia.html offline.html sitemap.xml robots.txt llms.txt _routes.json _worker.js AUDITORIA-VIDEOS-V389.md AUDITORIA-VIDEOS-V390.md AUDITORIA-VIDEOS-V391.md manifest.webmanifest assets || true
+            if git diff --cached --quiet; then echo 'Ja sincronizado'; exit 0; fi
+            git commit -m 'Sincronizar v391 cores menus do Cloudflare'
+            sleep 5
+          done
+          git push origin HEAD:main
