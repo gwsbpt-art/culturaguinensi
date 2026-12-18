@@ -1,0 +1,76 @@
+name: Sincronizar v437 otimizacao Google Cloudflare para GitHub
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sincronizar-v437.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-cloudflare-main
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Descarregar v437 do Cloudflare e sincronizar oito ficheiros
+        shell: bash
+        env:
+          BASE: https://culturaguinensi.pages.dev
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v437/assets
+          for f in index.html sw.js sitemap.xml robots.txt llms.txt ia.html assets/manifest.webmanifest; do
+            curl --fail --location --retry 4 --retry-all-errors --output "/tmp/v437/$f" "$BASE/$f?sync=v437-${GITHUB_SHA}"
+            test -s "/tmp/v437/$f"
+          done
+          grep -q "v437-otimizacao-google" /tmp/v437/sw.js
+          grep -q "Centro de Cultura Guinensi | Língua e cultura da Guiné-Bissau" /tmp/v437/index.html
+          grep -q "<lastmod>2026-12-18</lastmod>" /tmp/v437/sitemap.xml
+          grep -q "Sitemap:" /tmp/v437/robots.txt
+          cat > /tmp/v437/_headers <<'EOF'
+          # Centro de Cultura Guinensi — cabecalhos (Cloudflare Pages; ignorado no GitHub Pages)
+          /*
+            X-Content-Type-Options: nosniff
+            Referrer-Policy: strict-origin-when-cross-origin
+            Permissions-Policy: camera=(), microphone=(self), geolocation=()
+          /assets/*
+            Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+          /sitemap.xml
+            Cache-Control: public, max-age=3600
+          /robots.txt
+            Cache-Control: public, max-age=3600
+          EOF
+          sed -i 's#culturaguinensi\.pages\.dev#gwsbpt-art.github.io/culturaguinensi#g; s#culturaguineense\.gw-sb-pt\.workers\.dev#gwsbpt-art.github.io/culturaguinensi#g' /tmp/v437/index.html /tmp/v437/sw.js /tmp/v437/sitemap.xml /tmp/v437/robots.txt /tmp/v437/llms.txt /tmp/v437/ia.html /tmp/v437/assets/manifest.webmanifest
+          grep -q 'rel="canonical" href="https://gwsbpt-art.github.io/culturaguinensi/"' /tmp/v437/index.html
+          grep -q "Sitemap: https://gwsbpt-art.github.io/culturaguinensi/sitemap.xml" /tmp/v437/robots.txt
+          if grep -q "culturaguinensi.pages.dev" /tmp/v437/index.html /tmp/v437/sitemap.xml /tmp/v437/robots.txt /tmp/v437/llms.txt /tmp/v437/ia.html /tmp/v437/assets/manifest.webmanifest; then echo "Ainda ha pages.dev"; exit 1; fi
+          cp /tmp/v437/index.html index.html
+          cp /tmp/v437/sw.js sw.js
+          cp /tmp/v437/sitemap.xml sitemap.xml
+          cp /tmp/v437/robots.txt robots.txt
+          cp /tmp/v437/llms.txt llms.txt
+          cp /tmp/v437/ia.html ia.html
+          mkdir -p assets
+          cp /tmp/v437/assets/manifest.webmanifest assets/manifest.webmanifest
+          cp /tmp/v437/_headers _headers
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js sitemap.xml robots.txt llms.txt ia.html assets/manifest.webmanifest _headers
+          git status --short
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para guardar."
+          else
+            git commit -m "Sincronizar v437 otimizacao Google"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
