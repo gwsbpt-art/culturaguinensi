@@ -1,19 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Centro de Cultura Guinensi — sitemap do domínio principal.
-     Este ficheiro deve ficar na raiz de cada alojamento (Cloudflare, Netlify e GitHub Pages),
-     sempre a apontar para https://gwsbpt-art.github.io/culturaguinensi/ (o endereço canónico).
-     É uma página única com secções por âncora (#lingua, #cultura, ...); os fragmentos
-     não são entradas de sitemap, por isso há um só URL, com as imagens principais. -->
+<!-- Centro de Cultura Guinensi — sitemap do dominio principal (canonico).
+     Pagina unica com secoes por ancora; fragmentos nao sao entradas de sitemap.
+     Imagens: apenas ficheiros existentes no pacote. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gwsbpt-art.github.io/culturaguinensi/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://gwsbpt-art.github.io/culturaguinensi/"/>
-    <xhtml:link rel="alternate" hreflang="pt-GW" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=guinensi"/>
+    <xhtml:link rel="alternate" hreflang="pov" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=guinensi"/>
     <xhtml:link rel="alternate" hreflang="kea" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=kea"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=fr"/>
@@ -23,39 +21,34 @@
     <xhtml:link rel="alternate" hreflang="sw" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=sw"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gwsbpt-art.github.io/culturaguinensi/"/>
     <image:image>
-      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/og-homeland.jpg</image:loc>
-      <image:title>Centro de Cultura Guinensi — bandeira da Guiné-Bissau</image:title>
-      <image:caption>Bandeira da Guiné-Bissau a ondular ao pôr do sol, sobre uma paisagem de colinas</image:caption>
+      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/satelite-v394/guine-bissau-satelite-pais.jpg</image:loc>
+      <image:title>Centro de Cultura Guinensi — Guiné-Bissau vista de cima</image:title>
+      <image:caption>Guiné-Bissau vista de cima, imagem real de satélite</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/capa-bissau-aerea.jpg</image:loc>
       <image:title>Vista aérea de Bissau</image:title>
-      <image:caption>Vista aérea de Bissau</image:caption>
+      <image:caption>Vista aérea de Bissau, capital da Guiné-Bissau</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/natureza-hipopotamos.jpg</image:loc>
-      <image:title>Hipopótamos de Orango, Bijagós</image:title>
-      <image:caption>Dois hipopótamos com a cabeça fora de água, entre plantas aquáticas verdes, na ilha de Orango</image:caption>
+      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/satelite-v394/bijagos-nasa.jpg</image:loc>
+      <image:title>Arquipélago dos Bijagós</image:title>
+      <image:caption>Arquipélago dos Bijagós, imagem real de satélite, vista de cima</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/cultura-grupo.jpg</image:loc>
-      <image:title>Cultura da Guiné-Bissau — trajes tradicionais</image:title>
-      <image:caption>Nove pessoas guineenses juntas ao ar livre, com trajes tradicionais coloridos</image:caption>
+      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/satelite-v394/mercado-bandim.jpg</image:loc>
+      <image:title>Mercado de Bandim, Bissau</image:title>
+      <image:caption>Mercado de Bandim, Bissau, imagem real de satélite, vista de cima</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/comida-chabeu.jpg</image:loc>
-      <image:title>Caldo de chabéu — comida guineense</image:title>
-      <image:caption>Tigela de caldo de chabéu a fumegar, com peixe, carne e quiabo no molho vermelho</image:caption>
+      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/logo.png</image:loc>
+      <image:title>Logótipo do Centro de Cultura Guinensi</image:title>
     </image:image>
-    <image:image>
-      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/livros-feira.jpg</image:loc>
-      <image:title>Livros e escritores guineenses</image:title>
-      <image:caption>Feira do livro da Casa dos Direitos, na Guiné-Bissau: mesas cheias de livros</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/bissau-centro.jpg</image:loc>
-      <image:title>Bissau, capital da Guiné-Bissau</image:title>
-      <image:caption>Rua do centro histórico de Bissau, com edifícios cor-de-rosa de varandas dos dois lados</image:caption>
-    </image:image>
+  </url>
+  <url>
+    <loc>https://gwsbpt-art.github.io/culturaguinensi/ia.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

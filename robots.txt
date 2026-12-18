@@ -1,6 +1,9 @@
 # Centro de Cultura Guinensi, dominio principal: https://gwsbpt-art.github.io/culturaguinensi/
 User-agent: *
 Allow: /
+Disallow: /worker/
+Disallow: /functions/
+Disallow: /CODIGO-SUBMENUS-V429.html
 
 User-agent: Googlebot
 Allow: /
