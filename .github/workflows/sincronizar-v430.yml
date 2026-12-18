@@ -1,0 +1,172 @@
+name: Sincronizar v430 capa como antes zoom lento pins todas regioes etiqueta abaixo idioma menu pesquisa maior lupa dentro Range videos resto Cloudflare para GitHub
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sincronizar-v430.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-cloudflare-main
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Descarregar e verificar pre-visualizacao Cloudflare v430
+        shell: bash
+        env:
+          BASE: https://72f40f85.culturaguinensi.pages.dev
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/producao
+          curl --fail --location --retry 4 --retry-all-errors --output /tmp/producao/index.html "$BASE/index.html?sync=v430-${GITHUB_SHA}"
+          curl --fail --location --retry 4 --retry-all-errors --output /tmp/producao/sw.js "$BASE/sw.js?sync=v430-${GITHUB_SHA}"
+          test -s /tmp/producao/index.html
+          test -s /tmp/producao/sw.js
+          grep -q "v430-capa-como-antes" /tmp/producao/sw.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re, unicodedata, urllib.parse, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+          base = os.environ['BASE']
+          root = Path('/tmp/producao')
+          index = (root/'index.html').read_text(encoding='utf-8', errors='replace')
+          sw = (root/'sw.js').read_text(encoding='utf-8', errors='replace')
+          both = index + '\n' + sw
+          norm = ''.join(c for c in unicodedata.normalize('NFKD', both.lower()) if not unicodedata.combining(c))
+          norm = norm.replace('&nbsp;', ' ').replace('\u00a0', ' ')
+          for term in ('capa','mapa','zoom','pin','regiao','cacheu','bissau','biombo','oio','bafata','gabu','quinara','tombali','bolama','pesquis','lupa','menu','idioma','videos','range','verbos e conjugador','regioes e importancia','niveis a1 a c1','licoes e exercicios','1 279','88 ilhas','52 escritores','6 128'):
+              print(term, norm.count(term))
+          for term in ('cacheu','bissau','biombo','oio','bafata','gabu','quinara','tombali','bolama','verbos e conjugador','regioes e importancia','1 279','88 ilhas','52 escritores','6 128'):
+              assert term in norm, term
+          pins = re.findall(r'aria-label="[^"]*(?:Abrir|abrir)[^"]*Geografia[^"]*"', index)
+          print('Etiquetas de pin Geografia no HTML:', len(pins))
+          for p in pins[:12]:
+              print(p)
+          assert len(pins) >= 9, pins
+          print('Imagens img no index:', len(re.findall(r'<img\b', index, flags=re.I)))
+          refs = set()
+          for m in re.finditer(r'''(?:src|href)=["']([^"']+)["']''', index):
+              refs.add(m.group(1))
+          for m in re.finditer(r'(?:assets|imagens|images|media|videos)/[A-Za-z0-9._\-/%]+', both):
+              refs.add(m.group(0))
+          for m in re.finditer(r'''["']([A-Za-z0-9._\-/]+\.(?:js|css|json|png|jpe?g|webp|svg|mp4|webm|mp3|ico|txt|xml))["']''', index):
+              refs.add(m.group(1))
+          refs.update(['index.html','sw.js','ia.html','offline.html','robots.txt','sitemap.xml','llms.txt','_worker.js','_routes.json'])
+          exts = ('.html','.css','.js','.json','.png','.jpg','.jpeg','.svg','.webp','.mp4','.webm','.mp3','.ico','.txt','.xml','.pdf','.woff','.woff2','.gif','.avif','.md','.webmanifest')
+          paths = set()
+          for ref in refs:
+              ref = ref.strip()
+              if not ref or ref.startswith(('#','data:','mailto:','tel:','javascript:','http://','https://','//')):
+                  continue
+              ref = urllib.parse.unquote(ref.split('#')[0].split('?')[0])
+              while ref.startswith('./'):
+                  ref = ref[2:]
+              ref = ref.lstrip('/')
+              if not ref or '..' in ref.split('/') or not ref.lower().endswith(exts):
+                  continue
+              paths.add(ref)
+          print('Ficheiros a descarregar:', len(paths))
+          def download(path):
+              dest = root/path
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              url = base + '/' + urllib.parse.quote(path) + '?sync=v430'
+              last = None
+              for attempt in range(4):
+                  try:
+                      req = urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0 sincronizar-v430'})
+                      with urllib.request.urlopen(req, timeout=120) as r:
+                          data = r.read()
+                      if not data:
+                          raise RuntimeError('vazio')
+                      dest.write_bytes(data)
+                      return path, len(data)
+                  except Exception as e:
+                      last = e
+              raise RuntimeError(path + ': ' + repr(last))
+          with ThreadPoolExecutor(max_workers=8) as ex:
+              results = list(ex.map(download, sorted(paths)))
+          total = sum(n for _, n in results)
+          print('Descarregados:', len(results), 'bytes:', total)
+          assert len(results) >= 120
+          assert total >= 20000000
+          videos = [(p, n) for p, n in results if p.lower().endswith(('.mp4','.webm'))]
+          print('Videos:', videos)
+          assert len(videos) >= 2
+          assert sum(n for _, n in videos) >= 1000000
+          PY
+          test -s /tmp/producao/_worker.js
+          grep -qi "range" /tmp/producao/_worker.js
+          grep -q "v430-capa-como-antes" /tmp/producao/sw.js
+          find /tmp/producao -type f | wc -l
+          du -sh /tmp/producao
+          find /tmp/producao -type f \( -name '*.html' -o -name '*.js' -o -name '*.json' -o -name '*.txt' -o -name '*.md' -o -name '*.xml' \) -exec sed -i 's#culturaguinensi\.pages\.dev#gwsbpt-art.github.io/culturaguinensi#g; s#culturaguineense\.gw-sb-pt\.workers\.dev#gwsbpt-art.github.io/culturaguinensi#g' {} +
+          rm -f /tmp/producao/_worker.js
+          cp -a /tmp/producao/. ./
+
+      - name: Guardar sincronizacao v430 no GitHub
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short | head -n 200
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para guardar."
+          else
+            git commit -m "Sincronizar v430 capa como antes zoom lento pins todas regioes etiqueta pesquisa maior lupa dentro Range videos resto"
+            git push
+          fi
+
+      - name: Verificar producao Cloudflare GitHub Pages e Range videos
+        shell: bash
+        run: |
+          set -euo pipefail
+          ok=0
+          for i in $(seq 1 30); do
+            if curl --fail --silent --location "https://culturaguinensi.pages.dev/sw.js?sync=v430-${GITHUB_SHA}-$i" | grep -q "v430-capa-como-antes"; then
+              echo "Producao Cloudflare v430 confirmada."
+              ok=1
+              break
+            fi
+            sleep 10
+          done
+          test "$ok" = "1"
+          ok=0
+          for i in $(seq 1 30); do
+            if curl --fail --silent --location "https://gwsbpt-art.github.io/culturaguinensi/sw.js?sync=v430-${GITHUB_SHA}-$i" | grep -q "v430-capa-como-antes"; then
+              echo "GitHub Pages v430 confirmado."
+              ok=1
+              break
+            fi
+            sleep 10
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::warning::GitHub Pages ainda nao mostra v430; producao Cloudflare confirmada."
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import urllib.parse, urllib.request
+          videos = sorted([p for p in Path('.').rglob('*.mp4') if '.git' not in p.parts], key=lambda p: p.stat().st_size, reverse=True)[:2]
+          print('Videos para Range:', [(str(p), p.stat().st_size) for p in videos])
+          assert len(videos) >= 2
+          for p in videos:
+              url = 'https://culturaguinensi.pages.dev/' + urllib.parse.quote(str(p))
+              req = urllib.request.Request(url, headers={'Range':'bytes=0-1023','User-Agent':'Mozilla/5.0 verificar-range-v430'})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  data = r.read()
+                  print(url, r.status, r.headers.get('Content-Range'), len(data))
+                  assert r.status == 206
+                  assert len(data) == 1024
+          PY
