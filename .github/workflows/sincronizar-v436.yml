@@ -1,0 +1,52 @@
+name: Sincronizar v436 mapa tocavel Cloudflare para GitHub
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sincronizar-v436.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-cloudflare-main
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Descarregar v436 do Cloudflare e sincronizar dois ficheiros
+        shell: bash
+        env:
+          BASE: https://culturaguinensi.pages.dev
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 4 --retry-all-errors --output /tmp/index.html "$BASE/index.html?sync=v436-${GITHUB_SHA}"
+          curl --fail --location --retry 4 --retry-all-errors --output /tmp/sw.js "$BASE/sw.js?sync=v436-${GITHUB_SHA}"
+          test -s /tmp/index.html
+          test -s /tmp/sw.js
+          grep -q "v436-mapa-tocavel" /tmp/sw.js
+          grep -q "Toque em qualquer parte do país, com ou sem pin" /tmp/index.html
+          sed -i 's#culturaguinensi\.pages\.dev#gwsbpt-art.github.io/culturaguinensi#g; s#culturaguineense\.gw-sb-pt\.workers\.dev#gwsbpt-art.github.io/culturaguinensi#g' /tmp/index.html /tmp/sw.js
+          grep -q 'rel="canonical" href="https://gwsbpt-art.github.io/culturaguinensi/"' /tmp/index.html
+          if grep -q "culturaguinensi.pages.dev" /tmp/index.html; then echo "Ainda ha pages.dev no index"; exit 1; fi
+          cp /tmp/index.html index.html
+          cp /tmp/sw.js sw.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js
+          git status --short
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para guardar."
+          else
+            git commit -m "Sincronizar v436 mapa tocavel"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
