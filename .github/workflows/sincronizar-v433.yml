@@ -1,0 +1,57 @@
+name: Sincronizar v433 menu Panorama Cloudflare para GitHub
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sincronizar-v433.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-cloudflare-main
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Descarregar v433 do Cloudflare e sincronizar tres ficheiros
+        shell: bash
+        env:
+          BASE: https://culturaguinensi.pages.dev
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 4 --retry-all-errors --output /tmp/index.html "$BASE/index.html?sync=v433-${GITHUB_SHA}"
+          curl --fail --location --retry 4 --retry-all-errors --output /tmp/ia-index.json "$BASE/assets/ia-index.json?sync=v433-${GITHUB_SHA}"
+          curl --fail --location --retry 4 --retry-all-errors --output /tmp/sw.js "$BASE/sw.js?sync=v433-${GITHUB_SHA}"
+          test -s /tmp/index.html
+          test -s /tmp/ia-index.json
+          test -s /tmp/sw.js
+          grep -q "v433-menu-panorama" /tmp/sw.js
+          grep -q '"menu":"Panorama"' /tmp/ia-index.json
+          grep -q "Panorama" /tmp/index.html
+          sed -i 's#culturaguinensi\.pages\.dev#gwsbpt-art.github.io/culturaguinensi#g; s#culturaguineense\.gw-sb-pt\.workers\.dev#gwsbpt-art.github.io/culturaguinensi#g' /tmp/index.html /tmp/ia-index.json /tmp/sw.js
+          grep -q 'rel="canonical" href="https://gwsbpt-art.github.io/culturaguinensi/"' /tmp/index.html
+          if grep -q "culturaguinensi.pages.dev" /tmp/index.html; then echo "Ainda ha pages.dev no index"; exit 1; fi
+          cp /tmp/index.html index.html
+          mkdir -p assets
+          cp /tmp/ia-index.json assets/ia-index.json
+          cp /tmp/sw.js sw.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets/ia-index.json sw.js
+          git status --short
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para guardar."
+          else
+            git commit -m "Sincronizar v433 menu Panorama"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
