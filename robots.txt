@@ -1,4 +1,4 @@
-# Centro de Cultura Guinensi, dominio principal: https://culturaguinensi.pages.dev/
+# Centro de Cultura Guinensi, dominio principal: https://gwsbpt-art.github.io/culturaguinensi/
 User-agent: *
 Allow: /
 
@@ -20,4 +20,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://culturaguinensi.pages.dev/sitemap.xml
+Sitemap: https://gwsbpt-art.github.io/culturaguinensi/sitemap.xml
