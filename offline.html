@@ -13995,5 +13995,137 @@ main>section>.wrap>.guia-corpo .sub-guia{
 }
 </style>
 <div hidden data-v443="Fundo claro legivel no corpo aberto dos 12 menus, onde vivem todos os submenus, sobre o mapa de satelite; texto com contraste alto no telemovel e no computador"></div>
+<style id="v444-menus-alinhados">
+/* v444: setas, texto e icones dos 12 menus perfeitamente alinhados.
+   Causa do desalinhamento: a seta vive dentro do titulo (botao com
+   display:contents), por isso nao entrava na grelha do cartao; o
+   Panorama mantinha a coluna antiga de 96px (regra com ID) e todos
+   os cartoes mantinham a altura antiga de 148/132px.
+   Agora: grelha fixa icone | texto, titulo em linha flexivel com a
+   seta encostada a direita e centrada na vertical, mesma altura,
+   mesmo icone e mesma seta nos 12 menus, telemovel e computador. */
+main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao,
+#aprender.fechavel>.wrap>.guia-cabeca.menu-cartao{
+ display:grid!important;box-sizing:border-box!important;
+ grid-template-columns:52px minmax(0,1fr)!important;
+ grid-template-areas:"foto titulo"!important;
+ grid-template-rows:1fr!important;
+ column-gap:16px!important;row-gap:0!important;
+ align-items:center!important;align-content:center!important;
+ height:84px!important;min-height:84px!important;max-height:84px!important;
+ padding:14px 18px!important}
+main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao .menu-foto,
+#aprender.fechavel>.wrap>.guia-cabeca.menu-cartao .menu-foto{
+ grid-area:foto!important;box-sizing:border-box!important;
+ width:52px!important;height:52px!important;min-width:52px!important;
+ padding:0!important;margin:0!important;
+ display:grid!important;place-items:center!important;
+ align-self:center!important;justify-self:center!important;
+ overflow:hidden!important}
+main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao :is(.v407-menu-simbolo,.v406-guia-num),
+#aprender.fechavel>.wrap>.guia-cabeca.menu-cartao :is(.v407-menu-simbolo,.v406-guia-num){
+ box-sizing:border-box!important;width:100%!important;height:100%!important;
+ display:grid!important;place-items:center!important;
+ margin:0!important;padding:0!important;line-height:1!important;text-align:center!important}
+main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao :is(.v407-menu-simbolo,.v406-guia-num) svg,
+#aprender.fechavel>.wrap>.guia-cabeca.menu-cartao :is(.v407-menu-simbolo,.v406-guia-num) svg{
+ width:26px!important;height:26px!important;display:block!important;margin:0!important}
+main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao h2,
+#aprender.fechavel>.wrap>.guia-cabeca.menu-cartao h2{
+ grid-area:titulo!important;box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;gap:14px!important;
+ margin:0!important;padding:0!important;min-width:0!important;width:100%!important;
+ align-self:center!important;text-align:left!important;
+ font-size:24px!important;line-height:1.15!important}
+main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao .guia-toggle,
+main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao .guia-toggle-txt,
+#aprender.fechavel>.wrap>.guia-cabeca.menu-cartao .guia-toggle,
+#aprender.fechavel>.wrap>.guia-cabeca.menu-cartao .guia-toggle-txt{display:contents!important}
+main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao .guia-seta-fechavel,
+#aprender.fechavel>.wrap>.guia-cabeca.menu-cartao .guia-seta-fechavel{
+ box-sizing:border-box!important;flex:none!important;
+ width:32px!important;height:32px!important;min-width:32px!important;
+ margin:0 0 0 auto!important;padding:0!important;
+ display:grid!important;place-items:center!important;
+ align-self:center!important;justify-self:end!important;
+ position:static!important;transform:none!important;border-radius:50%!important}
+main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao .guia-seta-fechavel svg,
+#aprender.fechavel>.wrap>.guia-cabeca.menu-cartao .guia-seta-fechavel svg{
+ width:15px!important;height:15px!important;display:block!important;margin:0!important}
+@media(max-width:760px){
+ main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao,
+ #aprender.fechavel>.wrap>.guia-cabeca.menu-cartao{
+  grid-template-columns:46px minmax(0,1fr)!important;column-gap:13px!important;
+  height:76px!important;min-height:76px!important;max-height:76px!important;
+  padding:12px 14px!important}
+ main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao .menu-foto,
+ #aprender.fechavel>.wrap>.guia-cabeca.menu-cartao .menu-foto{
+  width:46px!important;height:46px!important;min-width:46px!important}
+ main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao :is(.v407-menu-simbolo,.v406-guia-num) svg,
+ #aprender.fechavel>.wrap>.guia-cabeca.menu-cartao :is(.v407-menu-simbolo,.v406-guia-num) svg{
+  width:23px!important;height:23px!important}
+ main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao h2,
+ #aprender.fechavel>.wrap>.guia-cabeca.menu-cartao h2{
+  font-size:21px!important;gap:12px!important}
+ main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao .guia-seta-fechavel,
+ #aprender.fechavel>.wrap>.guia-cabeca.menu-cartao .guia-seta-fechavel{
+  width:30px!important;height:30px!important;min-width:30px!important}
+}
+@media(max-width:380px){
+ main>section.fechavel[id]>.wrap>.guia-cabeca.menu-cartao h2,
+ #aprender.fechavel>.wrap>.guia-cabeca.menu-cartao h2{font-size:20px!important}
+}
+</style>
+<div hidden data-v444="Setas, texto e icones dos 12 menus alinhados na mesma linha: icone fixo a esquerda, texto centrado na vertical, seta fixa a direita, mesma altura no telemovel e no computador"></div>
+
+<style id="v445-submenus-abrir-fechar">
+/* v445: todos os submenus abrem e fecham, com o botao Abrir/Fechar
+   sincronizado. Causa do erro (submenu "Origem e vida da lingua" nao
+   fechava, com o botao a dizer "Abrir" e o conteudo visivel): a regra
+   antiga "main>section.fechavel.aberta .guia-corpo{display:block}"
+   usa descendente, por isso, ao abrir o menu (ex.: Lingua), forcava
+   visiveis os corpos de TODOS os submenus dentro dele, vencendo o
+   [hidden] do corpo fechado. Agora cada corpo obedece apenas ao seu
+   proprio estado: fechado nao se ve, aberto ve-se. */
+main .mini-guia.fechavel:not(.aberta)>.guia-corpo,
+main .sub-guia.fechavel:not(.aberta)>.guia-corpo,
+main .mini-guia.fechavel>.guia-corpo[hidden],
+main .sub-guia.fechavel>.guia-corpo[hidden]{display:none!important}
+main .mini-guia.fechavel.aberta>.guia-corpo:not([hidden]),
+main .sub-guia.fechavel.aberta>.guia-corpo:not([hidden]){display:block!important}
+/* o corpo de cada menu principal tambem so obedece ao seu estado */
+main>section.fechavel:not(.aberta)>.wrap>.guia-corpo,
+main>section.fechavel>.wrap>.guia-corpo[hidden]{display:none!important}
+main>section.fechavel.aberta>.wrap>.guia-corpo:not([hidden]){display:block!important;margin-top:22px!important}
+</style>
+<script id="v445-submenus-abrir-fechar-script">
+(function(){'use strict';
+/* v445: rede de seguranca do rotulo Abrir/Fechar. O estado verdadeiro
+   e a classe .aberta do submenu; o botao amarelo (v427) e a seta do
+   titulo (guia-toggle) passam a mostrar sempre esse estado, mesmo se
+   algum caminho (link direto, hash, pesquisa) abrir ou fechar o
+   submenu sem passar pelo clique no botao. */
+function sincronizar(sub){
+ var aberto=sub.classList.contains('aberta');
+ var corpo=sub.querySelector(':scope > .guia-corpo');
+ if(corpo)corpo.hidden=!aberto;
+ var toggle=sub.querySelector(':scope > .guia-cabeca .guia-toggle');
+ if(toggle)toggle.setAttribute('aria-expanded',aberto?'true':'false');
+ var btn=sub.querySelector(':scope > .guia-cabeca .v427-principal');
+ if(btn){
+  btn.setAttribute('aria-expanded',aberto?'true':'false');
+  var rotulo=btn.querySelector('span');
+  var texto=aberto?'Fechar':'Abrir';
+  if(rotulo&&rotulo.textContent!==texto)rotulo.textContent=texto;
+ }
+}
+document.querySelectorAll('.mini-guia.fechavel,.sub-guia.fechavel').forEach(function(sub){
+ sincronizar(sub);
+ new MutationObserver(function(){sincronizar(sub);})
+  .observe(sub,{attributes:true,attributeFilter:['class']});
+});
+})();
+</script>
+<div hidden data-v445="Todos os submenus abrem e fecham: corpo fechado invisivel, corpo aberto visivel, botao Abrir/Fechar sincronizado com o estado real"></div>
 </body>
 </html>
