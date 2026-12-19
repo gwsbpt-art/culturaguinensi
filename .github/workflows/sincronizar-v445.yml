@@ -1,0 +1,35 @@
+name: Sincronizar v445 submenus abrir fechar menus alinhados
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+concurrency:
+  group: sincronizar-culturaguinensi
+  cancel-in-progress: false
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Baixar v445 do Cloudflare Pages
+        run: |
+          set -euo pipefail
+          BASE="https://culturaguinensi.pages.dev"
+          FILES="index.html ia.html sw.js assets/styles.css assets/app.js assets/pwa.js assets/escola.js assets/ia-index.json assets/ia-nucleo.json assets/ia-capacidades.json assets/ia-propriedade.json assets/ia-copia-manifesto.json assets/manifest.webmanifest assets/manifest-ia.webmanifest _headers _routes.json robots.txt sitemap.xml llms.txt offline.html wrangler.toml"
+          for f in $FILES; do
+            mkdir -p "$(dirname "$f")"
+            curl -fsSL --retry 5 --retry-delay 5 "$BASE/$f?v=445" -o "$f"
+            test -s "$f"
+          done
+          grep -q "v445-submenus-abrir-fechar" sw.js
+          grep -qi "Literatura" index.html
+      - name: Commit e push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Sem alteracoes"; exit 0; fi
+          git commit -m "Sincronizar v445 submenus abrir fechar menus alinhados"
+          git pull --rebase origin main
+          git push origin HEAD:main
