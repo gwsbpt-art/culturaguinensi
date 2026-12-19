@@ -1,0 +1,28 @@
+name: Sincronizar v442 pesquisa trilingue
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar v442 do Cloudflare Pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://culturaguinensi.pages.dev"
+          FILES="index.html ia.html offline.html sw.js _headers _routes.json wrangler.toml gtm.js llms.txt robots.txt sitemap.xml assets/app.js assets/escola.js assets/ia-gw.js assets/styles.css assets/ia-index.json assets/ia-nucleo.json assets/manifest.webmanifest"
+          for f in $FILES; do
+            mkdir -p "$(dirname "$f")"
+            curl -fsSL "$BASE/$f?v=442" -o "$f"
+            echo "$f $(wc -c < "$f") bytes"
+          done
+          grep -q "v442-pesquisa-trilingue" sw.js
+          grep -qi "kume" index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Sem alteracoes"; exit 0; fi
+          git commit -m "Sincronizar v442 pesquisa trilingue"
+          git push
