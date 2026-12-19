@@ -13838,7 +13838,7 @@ if(ajuda)ajuda.textContent='Toque em qualquer parte do país, com ou sem pin: re
 .gov-hero::before,.gov-hero::after{pointer-events:none!important}
 .gov-hero .v394-capa-satelite,.gov-hero .v394-capa-plano,.gov-hero .v412-setores{pointer-events:none!important}
 .gov-hero .v396-regiao-chip,.gov-hero .v419-pin-ajuda{pointer-events:none!important;z-index:39!important}
-.gov-hero .v436-zonas{z-index:1!important}
+.gov-hero .v436-zonas{z-index:1!important;}
 .gov-hero .capa-grelha{pointer-events:none!important;position:relative!important;z-index:2!important}
 .gov-hero .capa-grelha .capa-texto,.gov-hero .capa-grelha .capa-numeros{pointer-events:auto!important;position:relative!important;z-index:2!important}
 .gov-hero .v419-pin-layer{position:absolute!important;inset:0!important;z-index:40!important;pointer-events:none!important}
@@ -13846,5 +13846,111 @@ if(ajuda)ajuda.textContent='Toque em qualquer parte do país, com ou sem pin: re
 .gov-hero .v419-pin-layer .v413-pin.v430-atual{z-index:42!important}
 </style>
 <div hidden data-v440="Pins da capa corrigidos: camada dos pins no topo da capa, clique do rato e toque nos pins de todas as regioes, zonas do mapa tocaveis por baixo dos pins, texto e contadores clicaveis sem cobrir os pins"></div>
+<style id="v441-fundo-satelite-pins-sob-cartao">
+/* v441: em todo o site fica apenas o fundo do mapa de satelite.
+   Saem o fundo azul, o veu creme sobre o satelite e os veus azuis
+   das seccoes, do cabecalho, do rodape e dos cartoes dos menus:
+   atras de tudo ve-se so a imagem real de satelite do pais.
+   Os cartoes de conteudo mantem o fundo proprio para leitura.
+   Na capa, os pins ficam junto ao mapa de satelite, DEBAIXO do
+   cartao da capa: mapa (0) -> zonas tocaveis (1) -> pins (2) ->
+   cartao e contadores (3). Fora do cartao, cada pin continua
+   clicavel com o rato e com o toque, alvo minimo de 48px. */
+/* fundo unico: so o mapa de satelite, sem veu creme nem azul */
+html{background:#101408!important}
+body{background:transparent!important;background-image:none!important}
+body::before{background-color:#101408!important;background-image:url("assets/satelite-v394/guine-bissau-satelite-capa.jpg")!important;background-size:cover!important;background-position:center 42%!important;background-repeat:no-repeat!important}
+main{background:transparent!important;background-image:none!important}
+main>section,main>section[id]{background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+/* cabecalho, menu do topo e rodape: sem azul; escuro neutro
+   translucido sobre o satelite, como o cartao da capa */
+header.gov-barra,#topo.gov-barra,.topbar,.gov-menu,footer,.assistente-cabeca{background-image:none!important;background-color:rgba(8,10,4,.55)!important;backdrop-filter:blur(6px) saturate(120%);-webkit-backdrop-filter:blur(6px) saturate(120%)}
+/* cartoes dos 12 menus: fundo e o mapa de satelite com veu neutro
+   translucido para o texto branco se ler; sem azul opaco */
+main>section.fechavel[id] .guia-cabeca.menu-cartao,main>section.fechavel.v382-teal[id] .guia-cabeca.menu-cartao,main>section[id].v374-teal .guia-cabeca.menu-cartao{background-color:transparent!important;background-image:linear-gradient(rgba(8,10,4,.45),rgba(8,10,4,.45)),url("assets/satelite-v394/guine-bissau-satelite-capa.jpg")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+/* capa: mapa e pins debaixo do cartao */
+.gov-hero{background-color:#101408!important;background-image:url("assets/satelite-v394/guine-bissau-satelite-capa.jpg")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+.gov-hero::before,.gov-hero::after{pointer-events:none!important}
+.gov-hero .v394-capa-satelite{z-index:0!important;background:transparent!important;pointer-events:none!important}
+.gov-hero .v394-capa-plano{background-color:transparent!important;background-image:url("assets/satelite-v394/guine-bissau-satelite-capa.jpg")!important;pointer-events:none!important}
+.gov-hero .v436-zonas{z-index:1!important;background:transparent!important}
+/* as zonas tocaveis sao invisiveis: sem o azul opaco dos botoes
+   (main button, v383), que tapava o mapa de satelite na capa
+   com o oval azul atras do cartao e dos pins */
+main .gov-hero .v436-zonas>button.v436-zona{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;color:transparent!important;min-height:0!important;padding:0!important}
+main .gov-hero .v436-zonas>button.v436-zona:hover{background:rgba(255,217,31,.13)!important}
+main .gov-hero .v436-zonas>button.v436-zona:active{background:rgba(255,217,31,.24)!important}
+.gov-hero .v419-pin-layer{position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important}
+.gov-hero .v419-pin-layer .v413-pin{pointer-events:auto!important;position:absolute!important;z-index:1!important;cursor:pointer!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent;min-width:48px!important;min-height:48px!important;opacity:1!important;visibility:visible!important}
+.gov-hero .v419-pin-layer .v413-pin.v430-atual{z-index:2!important}
+.gov-hero .v419-pin-ajuda{pointer-events:none!important}
+.gov-hero .capa-grelha{pointer-events:none!important;position:relative!important;z-index:3!important}
+.gov-hero .capa-grelha .capa-texto,.gov-hero .capa-grelha .capa-numeros{pointer-events:auto!important;position:relative!important;z-index:3!important}
+.gov-hero .v396-regiao-chip{pointer-events:none!important;z-index:4!important}
+@media(max-width:700px){
+ body::before{background-image:url("assets/satelite-v394/guine-bissau-satelite-capa.jpg")!important}
+ main>section,main>section[id]{background:transparent!important;background-image:none!important}
+ main>section.fechavel[id] .guia-cabeca.menu-cartao{background-image:linear-gradient(rgba(8,10,4,.50),rgba(8,10,4,.50)),url("assets/satelite-v394/guine-bissau-satelite-capa.jpg")!important}
+}
+</style>
+<div hidden data-v441="Fundo unico de mapa de satelite em todo o site, sem fundo azul nem veu creme; pins junto ao mapa de satelite, debaixo do cartao da capa, clicaveis fora do cartao"></div>
+<style id="v441-linhas-regioes">
+/* v441: linhas divisorias das regioes bem visiveis sobre o mapa de
+   satelite, junto aos pins e debaixo do cartao da capa. As linhas
+   seguem as mesmas areas tocaveis das regioes (zonas v436). */
+.gov-hero .v441-linhas-regioes{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:2!important;pointer-events:none!important}
+.gov-hero .v441-linhas-regioes line{stroke-linecap:round}
+.gov-hero .v441-linha-sombra{stroke:rgba(0,0,0,.60);stroke-width:5}
+.gov-hero .v441-linha{stroke:#ffd91f;stroke-width:2.5}
+</style>
+<script id="v441-linhas-regioes-script">
+(function(){'use strict';
+var hero=document.querySelector('.gov-hero');if(!hero)return;
+var zonas=hero.querySelectorAll('.v436-zona');if(!zonas.length)return;
+var NS='http://www.w3.org/2000/svg';
+var svg=document.createElementNS(NS,'svg');
+svg.setAttribute('class','v441-linhas-regioes');
+svg.setAttribute('viewBox','0 0 100 100');
+svg.setAttribute('preserveAspectRatio','none');
+svg.setAttribute('aria-hidden','true');
+var layer=hero.querySelector('.v419-pin-layer');
+if(layer)hero.insertBefore(svg,layer);else hero.appendChild(svg);
+function pontos(clip){
+ var m=/polygon\(([^)]*)\)/.exec(clip||'');if(!m)return[];
+ return m[1].split(',').map(function(par){
+  var v=par.trim().split(/\s+/).map(function(n){return parseFloat(n)||0;});
+  return [v[0],v[1]];
+ });
+}
+function desenhar(){
+ while(svg.firstChild)svg.removeChild(svg.firstChild);
+ var vistos={},segmentos=[];
+ zonas.forEach(function(z){
+  var pts=pontos(z.style.clipPath);
+  for(var i=0;i<pts.length;i++){
+   var a=pts[i],b=pts[(i+1)%pts.length];
+   /* fora as bordas exteriores da capa: ficam so as divisorias */
+   if((a[0]===0&&b[0]===0)||(a[0]===100&&b[0]===100)||
+      (a[1]===0&&b[1]===0)||(a[1]===100&&b[1]===100))continue;
+   var chave=[a.join(','),b.join(',')].sort().join('|');
+   if(vistos[chave])continue;vistos[chave]=1;
+   segmentos.push([a,b]);
+  }
+ });
+ ['v441-linha-sombra','v441-linha'].forEach(function(classe){
+  segmentos.forEach(function(s){
+   var l=document.createElementNS(NS,'line');
+   l.setAttribute('class',classe);
+   l.setAttribute('x1',s[0][0]);l.setAttribute('y1',s[0][1]);
+   l.setAttribute('x2',s[1][0]);l.setAttribute('y2',s[1][1]);
+   l.setAttribute('vector-effect','non-scaling-stroke');
+   svg.appendChild(l);
+  });
+ });
+}
+desenhar();
+window.addEventListener('resize',desenhar,{passive:true});
+})();
+</script>
 </body>
 </html>

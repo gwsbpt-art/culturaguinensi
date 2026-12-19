@@ -5,7 +5,7 @@
    a partir de assets/sw.js. */
 'use strict';
 
-var CACHE = 'centro-cultura-guinensi-v440-pins-capa-clicaveis-20261219';
+var CACHE = 'centro-cultura-guinensi-v441-fundo-satelite-pins-sob-cartao-20261219';
 
 /* Raiz da app: se este ficheiro estiver em assets/, a raiz é um nível acima. */
 var SCOPE = self.registration.scope;
