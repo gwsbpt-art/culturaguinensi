@@ -1,0 +1,47 @@
+name: Sincronizar v439 capa mapa satelite
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v439.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarregar v439 do Cloudflare Pages
+        run: |
+          set -e
+          base="https://culturaguinensi.pages.dev"
+          curl -fsSL "$base/index.html" -o index.html
+          curl -fsSL "$base/sw.js" -o sw.js
+          curl -fsSL "$base/ia.html" -o ia.html
+          curl -fsSL "$base/sitemap.xml" -o sitemap.xml
+          curl -fsSL "$base/robots.txt" -o robots.txt
+          curl -fsSL "$base/llms.txt" -o llms.txt
+          mkdir -p assets
+          curl -fsSL "$base/assets/manifest.webmanifest" -o assets/manifest.webmanifest
+          curl -fsSL "$base/assets/styles.css" -o assets/styles.css
+          curl -fsSL "$base/assets/app.js" -o assets/app.js
+          curl -fsSL "$base/assets/pwa.js" -o assets/pwa.js
+          grep -q 'v439-capa-mapa-satelite' sw.js
+          sed -i 's#https://culturaguinensi.pages.dev#https://gwsbpt-art.github.io/culturaguinensi#g' index.html ia.html sitemap.xml robots.txt llms.txt assets/manifest.webmanifest
+          sed -i 's#https://culturaguineense.gw-sb-pt.workers.dev#https://gwsbpt-art.github.io/culturaguinensi#g' index.html ia.html
+          grep -q 'https://gwsbpt-art.github.io/culturaguinensi/' index.html
+          grep -q 'rel="canonical" href="https://gwsbpt-art.github.io/culturaguinensi/"' index.html
+      - name: Commit e push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html sw.js ia.html sitemap.xml robots.txt llms.txt assets/manifest.webmanifest assets/styles.css assets/app.js assets/pwa.js
+          if git diff --cached --quiet; then
+            echo 'Sem alteracoes para sincronizar.'
+            exit 0
+          fi
+          git commit -m 'Sincronizar v439 capa mapa satelite'
+          git push
