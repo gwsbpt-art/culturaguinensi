@@ -6,47 +6,47 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://gwsbpt-art.github.io/culturaguinensi/</loc>
+    <loc>https://culturaguinensi.pages.dev/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://gwsbpt-art.github.io/culturaguinensi/"/>
-    <xhtml:link rel="alternate" hreflang="pov" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=guinensi"/>
-    <xhtml:link rel="alternate" hreflang="kea" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=kea"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=zh"/>
-    <xhtml:link rel="alternate" hreflang="sw" href="https://gwsbpt-art.github.io/culturaguinensi/?lang=sw"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://gwsbpt-art.github.io/culturaguinensi/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://culturaguinensi.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="pov" href="https://culturaguinensi.pages.dev/?lang=guinensi"/>
+    <xhtml:link rel="alternate" hreflang="kea" href="https://culturaguinensi.pages.dev/?lang=kea"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://culturaguinensi.pages.dev/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://culturaguinensi.pages.dev/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://culturaguinensi.pages.dev/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://culturaguinensi.pages.dev/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://culturaguinensi.pages.dev/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://culturaguinensi.pages.dev/?lang=sw"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://culturaguinensi.pages.dev/"/>
     <image:image>
-      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/satelite-v394/guine-bissau-satelite-pais.jpg</image:loc>
+      <image:loc>https://culturaguinensi.pages.dev/assets/satelite-v394/guine-bissau-satelite-pais.jpg</image:loc>
       <image:title>Centro de Cultura Guinensi — Guiné-Bissau vista de cima</image:title>
       <image:caption>Guiné-Bissau vista de cima, imagem real de satélite</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/capa-bissau-aerea.jpg</image:loc>
+      <image:loc>https://culturaguinensi.pages.dev/assets/capa-bissau-aerea.jpg</image:loc>
       <image:title>Vista aérea de Bissau</image:title>
       <image:caption>Vista aérea de Bissau, capital da Guiné-Bissau</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/satelite-v394/bijagos-nasa.jpg</image:loc>
+      <image:loc>https://culturaguinensi.pages.dev/assets/satelite-v394/bijagos-nasa.jpg</image:loc>
       <image:title>Arquipélago dos Bijagós</image:title>
       <image:caption>Arquipélago dos Bijagós, imagem real de satélite, vista de cima</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/satelite-v394/mercado-bandim.jpg</image:loc>
+      <image:loc>https://culturaguinensi.pages.dev/assets/satelite-v394/mercado-bandim.jpg</image:loc>
       <image:title>Mercado de Bandim, Bissau</image:title>
       <image:caption>Mercado de Bandim, Bissau, imagem real de satélite, vista de cima</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://gwsbpt-art.github.io/culturaguinensi/assets/logo.png</image:loc>
+      <image:loc>https://culturaguinensi.pages.dev/assets/logo.png</image:loc>
       <image:title>Logótipo do Centro de Cultura Guinensi</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://gwsbpt-art.github.io/culturaguinensi/ia.html</loc>
+    <loc>https://culturaguinensi.pages.dev/ia.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

@@ -2,16 +2,16 @@
 
 > Centro de Cultura Guinensi: lingua guinensi, dicionario, gramatica, cultura, historia, musica e gastronomia da Guine-Bissau. Gratuito, sem conta. Tambem em kriolu de Cabo Verde (Cape Verdean Creole), English, Francais, العربية, Espanol, 中文 e Kiswahili.
 
-- Site: https://gwsbpt-art.github.io/culturaguinensi/
-- Guinensi: https://gwsbpt-art.github.io/culturaguinensi/?lang=guinensi
-- Kriolu Cabo Verde: https://gwsbpt-art.github.io/culturaguinensi/?lang=kea
-- English: https://gwsbpt-art.github.io/culturaguinensi/?lang=en
-- IA GW: https://gwsbpt-art.github.io/culturaguinensi/ia.html
-- Sitemap: https://gwsbpt-art.github.io/culturaguinensi/sitemap.xml
+- Site: https://culturaguinensi.pages.dev/
+- Guinensi: https://culturaguinensi.pages.dev/?lang=guinensi
+- Kriolu Cabo Verde: https://culturaguinensi.pages.dev/?lang=kea
+- English: https://culturaguinensi.pages.dev/?lang=en
+- IA GW: https://culturaguinensi.pages.dev/ia.html
+- Sitemap: https://culturaguinensi.pages.dev/sitemap.xml
 - Autor: Suleimane Balde
-- Bairros de Bissau: https://gwsbpt-art.github.io/culturaguinensi/#bairros-bissau
-- Estado e instituições: https://gwsbpt-art.github.io/culturaguinensi/#estado-instituicoes
-- Manual do Cidadão: https://gwsbpt-art.github.io/culturaguinensi/#manual-cidadao
-- IA e Notícias Guiné-Bissau: https://gwsbpt-art.github.io/culturaguinensi/#ia-atualizacoes
-- IA, dono, erros e alertas: https://gwsbpt-art.github.io/culturaguinensi/#ia-dono-erros-alertas
+- Bairros de Bissau: https://culturaguinensi.pages.dev/#bairros-bissau
+- Estado e instituições: https://culturaguinensi.pages.dev/#estado-instituicoes
+- Manual do Cidadão: https://culturaguinensi.pages.dev/#manual-cidadao
+- IA e Notícias Guiné-Bissau: https://culturaguinensi.pages.dev/#ia-atualizacoes
+- IA, dono, erros e alertas: https://culturaguinensi.pages.dev/#ia-dono-erros-alertas
 - Autor/dono: Suleimane Balde; alteracoes e alojamento so com autorizacao dele.
