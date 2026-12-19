@@ -13958,5 +13958,42 @@ desenhar();
 window.addEventListener('resize',desenhar,{passive:true});
 })();
 </script>
+<style id="v443-submenus-fundo-legivel">
+/* v443: fundo legivel em todos os submenus sobre o mapa de satelite.
+   O fundo do site continua a ser so o mapa de satelite (v441), mas o
+   corpo aberto de cada um dos 12 menus -- onde vivem todos os
+   submenus e o seu texto -- passa a ter um painel claro quase opaco,
+   para nenhum texto ficar solto sobre a imagem de satelite.
+   O texto escuro existente fica com contraste alto sobre o painel;
+   cartoes, botoes e imagens proprios mantem as suas cores. */
+main>section>.wrap>.guia-corpo{
+ background:rgba(255,253,245,.97)!important;
+ color:#14202b!important;
+ border:1px solid rgba(255,255,255,.70)!important;
+ border-radius:22px!important;
+ padding:clamp(16px,4vw,34px)!important;
+ box-shadow:0 18px 44px rgba(0,0,0,.38)!important;
+}
+/* texto solto dentro do painel: escuro, nunca branco sobre claro */
+main>section>.wrap>.guia-corpo>.sec-intro,
+main>section>.wrap>.guia-corpo>p,
+main>section>.wrap>.guia-corpo>h3,
+main>section>.wrap>.guia-corpo>h4,
+main>section>.wrap>.guia-corpo>ul>li,
+main>section>.wrap>.guia-corpo>ol>li{color:#14202b!important}
+main>section>.wrap>.guia-corpo>.sec-intro a,
+main>section>.wrap>.guia-corpo>p a{color:#075e63!important;text-decoration:underline!important;text-underline-offset:3px}
+/* blocos de submenu sem cartao proprio: fundo branco suave dentro
+   do painel, para separar cada assunto e manter a leitura */
+main>section>.wrap>.guia-corpo .mini-bloco,
+main>section>.wrap>.guia-corpo .sub-guia{
+ background:rgba(255,255,255,.72)!important;
+ border-radius:16px!important;
+}
+@media(max-width:700px){
+ main>section>.wrap>.guia-corpo{border-radius:18px!important;padding:16px 14px!important}
+}
+</style>
+<div hidden data-v443="Fundo claro legivel no corpo aberto dos 12 menus, onde vivem todos os submenus, sobre o mapa de satelite; texto com contraste alto no telemovel e no computador"></div>
 </body>
 </html>
