@@ -1,0 +1,53 @@
+name: Sincronizar v438 natureza textos duplicados Cloudflare para GitHub
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sincronizar-v438.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-cloudflare-main
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Descarregar v438 do Cloudflare e sincronizar index e sw
+        shell: bash
+        env:
+          BASE: https://culturaguinensi.pages.dev
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v438
+          for f in index.html sw.js; do
+            curl --fail --location --retry 4 --retry-all-errors --output "/tmp/v438/$f" "$BASE/$f?sync=v438-${GITHUB_SHA}"
+            test -s "/tmp/v438/$f"
+          done
+          grep -q "v438-natureza-textos-duplicados" /tmp/v438/sw.js
+          sed -i 's#culturaguinensi\.pages\.dev#gwsbpt-art.github.io/culturaguinensi#g; s#culturaguineense\.gw-sb-pt\.workers\.dev#gwsbpt-art.github.io/culturaguinensi#g' /tmp/v438/index.html /tmp/v438/sw.js
+          grep -q 'rel="canonical" href="https://gwsbpt-art.github.io/culturaguinensi/"' /tmp/v438/index.html
+          if grep -q "culturaguinensi.pages.dev" /tmp/v438/index.html /tmp/v438/sw.js; then echo "Ainda ha pages.dev"; exit 1; fi
+          cp /tmp/v438/index.html index.html
+          cp /tmp/v438/sw.js sw.js
+          git rm --ignore-unmatch -- assets/imagens-v381/m1-fosfato-farim.webp assets/imagens-v381/m2-bauxite-boe.webp assets/imagens-v381/m3-petroleo-offshore.webp assets/imagens-v381/m4-areias-pesadas-varela.webp assets/videos-riquezas-v384/R10-floresta-agua-narrado.mp4 assets/videos-riquezas-v384/R10-floresta-agua-narrado.jpg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js
+          git status --short
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para guardar."
+          else
+            git commit -m "Sincronizar v438 natureza textos duplicados"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
