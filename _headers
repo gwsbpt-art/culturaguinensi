@@ -13388,15 +13388,31 @@ function abrirSetor(regiao,nome){
  atual={tipo:'setor',area:regiao,setor:nome};
  titulo.textContent=nome+' · '+regiao;ficha.href='#geografia-divisao';
  resumo.textContent='Setor de '+nome+', na região de '+regiao+': secções, tabancas, história e tudo o que os doze menus dizem sobre esta área.';
- filhos.innerHTML='<button type="button" class="v419-voltar" data-v419-acao="voltar-regiao">← Pins de '+esc(regiao)+'</button><h3>Pins das secções e tabancas de '+esc(nome)+'</h3><p>Dados seguros: o INE RGPH 2009 indica 103 secções e cerca de 4 500 tabancas no país, mas a lista completa nome a nome não está publicada em fonte aberta fiável. Por isso estes pins são de nível e dizem <em>por validar</em>, sem inventar nomes nem coordenadas.</p><div class="v419-pin-lista">'+botaoPin('Secções de '+nome+' — por validar','nivel:seccoes',true)+botaoPin('Tabancas de '+nome+' — por validar','nivel:tabancas',true)+'</div>';
- painel.hidden=false;document.body.style.overflow='hidden';resultados([nome,regiao,'secções','tabancas']);
+ if(nome==='Madina do Boé'){
+  /* v449-madina-boe-validado: dados verificados em fontes nomeadas no texto; sem coordenadas inventadas. */
+  filhos.innerHTML='<button type="button" class="v419-voltar" data-v419-acao="voltar-regiao">← Pins de '+esc(regiao)+'</button><h3>Secções e tabancas de Madina do Boé — dados validados</h3><p><strong>Secções:</strong> o setor de Boé tem <strong>quatro secções</strong>. Três estão nomeadas com centro de saúde em notícia da ANG/Capital News de dezembro de 2026: <strong>Beli, Dandum e Lugadjol</strong>. O nome da quarta secção não foi confirmado em fonte aberta segura, por isso continua <em>por validar</em> — não é inventado.</p><p><strong>Tabancas/localidades:</strong> a tabela do INE, <em>População por região, sector e localidades por sexo — Censo 2009</em> (p. 94), regista <strong>83 localidades</strong> no setor, na sua maioria tabancas rurais. As principais nomeadas, com população de 2009, são: Beli (870), Guiledje (522, em três povoações), Dandum (486), Santa Saré (384), Vendu Leide (353), Capebande (317), Tchetché/Ché Ché (299), Bouloubã/Cumbia (274) e Madina do Boé (73). A lista completa das 83, nome a nome, não está reproduzida aqui sem a tabela integral.</p><div class="v419-pin-lista">'+botaoPin('Secções de Madina do Boé — 4 (3 nomeadas)','nivel:seccoes',true)+botaoPin('Tabancas de Madina do Boé — 83 localidades (2009)','nivel:tabancas',true)+'</div>';
+ }else{
+  filhos.innerHTML='<button type="button" class="v419-voltar" data-v419-acao="voltar-regiao">← Pins de '+esc(regiao)+'</button><h3>Pins das secções e tabancas de '+esc(nome)+'</h3><p>Dados seguros: o INE RGPH 2009 indica 103 secções e cerca de 4 500 tabancas no país, mas a lista completa nome a nome não está publicada em fonte aberta fiável. Por isso estes pins são de nível e dizem <em>por validar</em>, sem inventar nomes nem coordenadas.</p><div class="v419-pin-lista">'+botaoPin('Secções de '+nome+' — por validar','nivel:seccoes',true)+botaoPin('Tabancas de '+nome+' — por validar','nivel:tabancas',true)+'</div>';
+ }
+ painel.hidden=false;document.body.style.overflow='hidden';resultados([nome,regiao,'secções','tabancas','Beli','Dandum','Lugadjol']);
 }
 function abrirNivel(nivel){
  var nome=atual.setor,regiao=atual.area,rotulo=nivel==='seccoes'?'Secções':'Tabancas';
- titulo.textContent=rotulo+' de '+nome+' · por validar';ficha.href='#geografia-divisao';
- resumo.textContent='Ainda não há lista completa e fiável publicada nome a nome. Abaixo está tudo o que o site já diz sobre '+nome+' e '+regiao+', sem inventar '+(nivel==='seccoes'?'secções':'tabancas')+'.';
- filhos.innerHTML='<button type="button" class="v419-voltar" data-v419-acao="voltar-setor">← Pins de '+esc(nome)+'</button><p>Quem conhecer a lista oficial pode enviá-la para validação antes de entrar no site.</p>';
- resultados([nome,regiao,rotulo.toLowerCase()]);
+ ficha.href='#geografia-divisao';
+ if(nome==='Madina do Boé'&&nivel==='seccoes'){
+  titulo.textContent='Secções de Madina do Boé — dados validados';
+  resumo.textContent='Quatro secções no setor de Boé; Beli, Dandum e Lugadjol nomeadas com centro de saúde (ANG/Capital News, dezembro de 2026). Nome da quarta por validar em fonte aberta segura.';
+  filhos.innerHTML='<button type="button" class="v419-voltar" data-v419-acao="voltar-setor">← Pins de Madina do Boé</button><div class="v419-pin-lista">'+botaoPin('Beli — secção com centro de saúde','nivel:seccoes',true)+botaoPin('Dandum — secção com centro de saúde','nivel:seccoes',true)+botaoPin('Lugadjol — secção com centro de saúde reativado','nivel:seccoes',true)+botaoPin('Quarta secção — nome por validar','nivel:seccoes',true)+'</div><p>Sem coordenadas inventadas: estes pins identificam as secções nomeadas na fonte, não pontos levantados no terreno.</p>';
+ }else if(nome==='Madina do Boé'&&nivel==='tabancas'){
+  titulo.textContent='Tabancas de Madina do Boé — dados validados (2009)';
+  resumo.textContent='83 localidades no setor segundo a tabela do INE do Censo 2009 (p. 94), na sua maioria tabancas rurais. Principais nomeadas abaixo, com população de 2009.';
+  filhos.innerHTML='<button type="button" class="v419-voltar" data-v419-acao="voltar-setor">← Pins de Madina do Boé</button><div class="v419-pin-lista">'+['Beli — 870 habitantes (2009)','Guiledje — 522, em três povoações (2009)','Dandum — 486 habitantes (2009)','Santa Saré — 384 habitantes (2009)','Vendu Leide — 353 habitantes (2009)','Capebande — 317 habitantes (2009)','Tchetché / Ché Ché — 299 habitantes (2009)','Bouloubã / Cumbia — 274 habitantes (2009)','Madina do Boé — 73 habitantes (2009)'].map(function(x){return botaoPin(x,'nivel:tabancas',true);}).join('')+'</div><p>Estas são as principais localidades nomeadas a partir da tabela do INE; não são a lista completa das 83. Sem coordenadas inventadas.</p>';
+ }else{
+  titulo.textContent=rotulo+' de '+nome+' · por validar';
+  resumo.textContent='Ainda não há lista completa e fiável publicada nome a nome. Abaixo está tudo o que o site já diz sobre '+nome+' e '+regiao+', sem inventar '+(nivel==='seccoes'?'secções':'tabancas')+'.';
+  filhos.innerHTML='<button type="button" class="v419-voltar" data-v419-acao="voltar-setor">← Pins de '+esc(nome)+'</button><p>Quem conhecer a lista oficial pode enviá-la para validação antes de entrar no site.</p>';
+ }
+ resultados([nome,regiao,rotulo.toLowerCase(),'Beli','Dandum','Lugadjol']);
 }
 function abrirBairro(id){
  var b=BAIRROS.filter(function(x){return x.id===id;})[0];if(!b)return;
@@ -14127,5 +14143,353 @@ document.querySelectorAll('.mini-guia.fechavel,.sub-guia.fechavel').forEach(func
 })();
 </script>
 <div hidden data-v445="Todos os submenus abrem e fecham: corpo fechado invisivel, corpo aberto visivel, botao Abrir/Fechar sincronizado com o estado real"></div>
+<style id="v446-textos-submenus-editorial">
+/* v446: textos de todos os submenus alinhados como na referencia
+   editorial mostrada pelo autor (linguagem.pt): alinhados a esquerda,
+   serifada legivel, titulos fortes azul-petroleo, espacamento
+   generoso e fundo claro creme pautado. Aplica-se ao corpo aberto
+   dos 12 menus, onde vivem todos os submenus (mini-guia, sub-guia,
+   mini-bloco, details e cartoes de conteudo). Nao altera conteudo,
+   cabecalhos escuros dos submenus, botoes, controlos, tabelas de
+   dados nem a capa/menus principais. */
+main>section>.wrap>.guia-corpo{
+ background-color:rgba(248,244,234,.98)!important;
+ background-image:repeating-linear-gradient(180deg,transparent 0,transparent 31px,rgba(20,112,122,.05) 31px,rgba(20,112,122,.05) 32px)!important;
+ color:#17313d!important;
+ font-family:Georgia,"Times New Roman",Times,serif!important;
+ text-align:left!important;
+ padding:clamp(24px,4.5vw,44px)!important;
+}
+/* texto corrido: esquerda, serifada, grande e com respiro */
+main>section>.wrap>.guia-corpo :is(p,li,dd,blockquote){
+ font-family:Georgia,"Times New Roman",Times,serif!important;
+ font-size:18.5px!important;line-height:1.72!important;
+ text-align:left!important;letter-spacing:0!important;
+ overflow-wrap:break-word!important;
+}
+main>section>.wrap>.guia-corpo p{margin:0 0 1.05em!important;max-width:68ch}
+main>section>.wrap>.guia-corpo :is(ul,ol){margin:.4em 0 1.2em!important;padding-left:1.35em!important;max-width:68ch;text-align:left!important}
+main>section>.wrap>.guia-corpo li{margin:0 0 .45em!important}
+main>section>.wrap>.guia-corpo li::marker{color:#14707a!important}
+main>section>.wrap>.guia-corpo blockquote{
+ margin:1.2em 0!important;padding:.2em 0 .2em 1em!important;max-width:62ch;
+ border-left:4px solid #14707a!important;color:#24434f!important;font-style:italic!important;
+}
+main>section>.wrap>.guia-corpo :is(strong,b){color:#0d3442!important;font-weight:700!important}
+main>section>.wrap>.guia-corpo :is(em,i){font-style:italic!important}
+main>section>.wrap>.guia-corpo a{color:#0b6b72!important;text-decoration:underline!important;text-decoration-color:rgba(228,87,46,.65)!important;text-underline-offset:3px!important}
+/* titulos fortes, como na referencia; o filete curto fica nos
+   titulos principais de cada submenu/bloco */
+main>section>.wrap>.guia-corpo :is(h2,h3,h4,h5){
+ font-family:Georgia,"Times New Roman",Times,serif!important;
+ color:#0d3442!important;text-align:left!important;
+ letter-spacing:-.015em!important;overflow-wrap:break-word!important;
+}
+main>section>.wrap>.guia-corpo h2{font-size:clamp(29px,4.6vw,38px)!important;line-height:1.18!important;font-weight:700!important;margin:1.1em 0 .55em!important}
+main>section>.wrap>.guia-corpo h3{font-size:clamp(24px,3.6vw,31px)!important;line-height:1.25!important;font-weight:700!important;margin:1.25em 0 .5em!important}
+main>section>.wrap>.guia-corpo h4{font-size:clamp(20px,2.8vw,24px)!important;line-height:1.32!important;font-weight:700!important;margin:1.2em 0 .45em!important}
+main>section>.wrap>.guia-corpo h5{font-size:18.5px!important;line-height:1.4!important;font-weight:700!important;margin:1.1em 0 .4em!important}
+main>section>.wrap>.guia-corpo :is(.mini-guia,.sub-guia,.mini-bloco)>.guia-corpo>:is(h2,h3):first-child,
+main>section>.wrap>.guia-corpo .mini-bloco>:is(h2,h3):first-child{margin-top:.15em!important}
+main>section>.wrap>.guia-corpo :is(.mini-guia,.sub-guia)>.guia-corpo>:is(h2,h3):first-child::before,
+main>section>.wrap>.guia-corpo .mini-bloco>:is(h2,h3):first-child::before{
+ content:""!important;display:block!important;width:52px!important;height:4px!important;
+ border-radius:999px!important;margin:0 0 16px!important;
+ background:linear-gradient(90deg,#e4572e,#14707a)!important;
+}
+/* introducoes e legendas no mesmo registo, um pouco menores */
+main>section>.wrap>.guia-corpo .sec-intro{
+ font-family:Georgia,"Times New Roman",Times,serif!important;
+ font-size:19.5px!important;line-height:1.68!important;color:#24434f!important;
+ text-align:left!important;max-width:66ch;margin:0 0 1.4em!important;
+}
+main>section>.wrap>.guia-corpo figcaption{
+ font-family:Georgia,"Times New Roman",Times,serif!important;
+ font-size:15.5px!important;line-height:1.6!important;color:#43565e!important;
+ text-align:left!important;margin-top:.65em!important;
+}
+/* blocos de submenu: fundo claro proprio e respiro interno */
+main>section>.wrap>.guia-corpo .mini-bloco{
+ background:rgba(255,255,255,.58)!important;
+ border:1px solid rgba(216,205,180,.75)!important;border-radius:16px!important;
+ padding:clamp(18px,3.5vw,30px)!important;margin:0 0 22px!important;text-align:left!important;
+}
+main>section>.wrap>.guia-corpo :is(.mini-guia,.sub-guia)>.guia-corpo{
+ background:rgba(255,255,255,.58)!important;
+ border:1px solid rgba(216,205,180,.75)!important;border-radius:16px!important;
+ padding:clamp(18px,3.5vw,30px)!important;margin-top:14px!important;text-align:left!important;
+}
+/* cartoes de conteudo: mesma leitura, sem esmagar listas densas */
+main>section>.wrap>.guia-corpo :is(.card,.grande,.fonte-item,.ag-card,.v295-card,.povo-ficha,.quiz-q,.civica-box,.v384-video-card,.v381-img-card){
+ text-align:left!important;
+}
+main>section>.wrap>.guia-corpo :is(.card,.grande,.fonte-item,.ag-card,.v295-card,.povo-ficha,.quiz-q,.civica-box) :is(p,li,dd){
+ font-size:17px!important;line-height:1.65!important;
+}
+main>section>.wrap>.guia-corpo :is(.card,.grande,.fonte-item,.ag-card,.v295-card,.povo-ficha,.quiz-q) :is(h3,h4){
+ font-size:22px!important;line-height:1.28!important;margin:.2em 0 .45em!important;
+}
+main>section>.wrap>.guia-corpo .card-wide :is(h2,h3){
+ font-size:clamp(28px,4.4vw,36px)!important;line-height:1.2!important;margin:.35em 0 .55em!important;
+}
+main>section>.wrap>.guia-corpo .card-wide>h3::before{
+ content:""!important;display:block!important;width:52px!important;height:4px!important;
+ border-radius:999px!important;margin:0 0 16px!important;
+ background:linear-gradient(90deg,#e4572e,#14707a)!important;
+}
+main>section>.wrap>.guia-corpo .card-wide :is(p,li){
+ font-size:18.5px!important;line-height:1.72!important;
+}
+main>section>.wrap>.guia-corpo :is(.tema-palavra,.cod-row,.verbos-exemplo,.frase){
+ font-family:Georgia,"Times New Roman",Times,serif!important;
+ text-align:left!important;line-height:1.6!important;
+}
+/* tabelas legiveis sem virar texto corrido */
+main>section>.wrap>.guia-corpo :is(td,th){
+ font-family:Georgia,"Times New Roman",Times,serif!important;
+ font-size:16px!important;line-height:1.55!important;text-align:left!important;
+}
+/* reposicoes: cabecalhos escuros dos submenus, sumarios, botoes,
+   chips e controlos mantem o aspeto e o contraste proprios */
+main>section>.wrap>.guia-corpo :is(.mini-guia,.sub-guia)>.guia-cabeca :is(h2,h3,h4,.ref-title){
+ color:#fff!important;text-align:left!important;
+}
+main>section>.wrap>.guia-corpo :is(.mini-guia,.sub-guia)>.guia-cabeca :is(p,small,.v427-sub-desc){
+ color:#e6f6ec!important;font-size:15px!important;line-height:1.55!important;margin:8px 0 0!important;max-width:62ch;
+}
+main>section>.wrap>.guia-corpo :is(.mini-guia,.sub-guia)>.guia-cabeca :is(strong,b){color:#fff!important}
+main>section>.wrap>.guia-corpo details>summary :is(strong,span){color:inherit!important}
+main>section>.wrap>.guia-corpo details>summary :is(p,small){
+ font-size:14.5px!important;line-height:1.45!important;margin:5px 0 0!important;max-width:none;
+}
+main>section>.wrap>.guia-corpo .mini-guia-link{text-decoration:none!important}
+main>section>.wrap>.guia-corpo .mini-guia-link strong{color:#fff!important}
+main>section>.wrap>.guia-corpo .mini-guia-link small{color:#d9f2e4!important}
+main>section>.wrap>.guia-corpo :is(button,.btn,.v427-sub-btn,.opt,.quest-op) :is(strong,b,span,p){color:inherit!important}
+main>section>.wrap>.guia-corpo :is(.btn,.v427-sub-btn){text-decoration:none!important}
+main>section>.wrap>.guia-corpo :is(.civica-cena,.cena-cenario) :is(p,li,span){
+ font-size:inherit!important;line-height:inherit!important;margin:0!important;max-width:none;
+}
+main>section>.wrap>.guia-corpo :is(button,input,select,textarea,.btn,.v427-sub-btn,.verbos-chip,.quest-chip,.chip){
+ font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif!important;
+}
+main>section>.wrap>.guia-corpo :is(.verbos-chip,.quest-chip,.chip) :is(strong,b){color:inherit!important}
+@media(max-width:700px){
+ main>section>.wrap>.guia-corpo{padding:22px 18px!important;border-radius:18px!important}
+ main>section>.wrap>.guia-corpo :is(p,li,dd,blockquote){font-size:18px!important;line-height:1.7!important}
+ main>section>.wrap>.guia-corpo .sec-intro{font-size:18.5px!important}
+ main>section>.wrap>.guia-corpo :is(.mini-guia,.sub-guia)>.guia-corpo,
+ main>section>.wrap>.guia-corpo .mini-bloco{padding:20px 18px!important;border-radius:14px!important}
+ main>section>.wrap>.guia-corpo :is(.card,.grande,.fonte-item,.ag-card,.v295-card,.povo-ficha,.quiz-q,.civica-box) :is(p,li,dd){
+  font-size:16.5px!important;line-height:1.62!important;
+ }
+ main>section>.wrap>.guia-corpo .card-wide :is(p,li){font-size:18px!important;line-height:1.7!important}
+}
+</style>
+<div hidden data-v446="Textos de todos os submenus alinhados a esquerda, serifada legivel, titulos fortes azul-petroleo, espacamento generoso e fundo claro creme pautado, como na referencia editorial"></div>
+<style id="v447-submenus-cartoes-uniformes">
+/* v447: todos os cartoes de submenu com a mesma cor e o mesmo
+   tamanho. Cabecalhos de submenu (mini-guia/sub-guia), cartoes de
+   ligacao para submenus e cartoes do Panorama passam a partilhar o
+   mesmo verde-escuro, raio, sombra, icone, seta e titulo; aberto e
+   fechado ja nao mudam de cor. Cabecalhos e ligacoes tem altura fixa
+   identica (100px computador, 96px telemovel), calculada para o
+   titulo mais longo caber em 3 linhas no telemovel sem corte.
+   Os sumarios fechados dos details (fichas dentro dos submenus)
+   passam para o mesmo verde-escuro, mantendo a altura uniforme que
+   ja tinham. O conteudo expandido mantem o fundo claro da v446. */
+.mini-guia.fechavel>.guia-cabeca,.sub-guia.fechavel>.guia-cabeca,
+.mini-guia.fechavel.aberta>.guia-cabeca,.sub-guia.fechavel.aberta>.guia-cabeca,
+.mini-guia-link,
+main>section>.wrap>.guia-corpo .mini-bloco.v429-submenu-guia,
+main details:is(.mini-detalhe,.bio-detalhe,.pessoa-detalhe,.tema-dic,.v314-card,.v342-card,.civica-cena):not([open]),
+main details:is(.mini-detalhe,.bio-detalhe,.pessoa-detalhe,.tema-dic,.v314-card,.v342-card,.civica-cena)>summary{
+ background:linear-gradient(135deg,rgba(6,63,46,.94),rgba(4,42,32,.94))!important;
+ color:#fff!important;border:0!important;border-left:0!important;border-radius:22px!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 30px rgba(2,26,18,.38)!important;
+ text-shadow:0 1px 3px rgba(2,26,18,.8)!important;
+}
+/* cabecalhos e ligacoes: mesmo tamanho, mesma grelha */
+.mini-guia.fechavel>.guia-cabeca,.sub-guia.fechavel>.guia-cabeca,.mini-guia-link{
+ display:grid!important;box-sizing:border-box!important;width:100%!important;
+ height:100px!important;min-height:100px!important;max-height:100px!important;
+ grid-template-columns:52px minmax(0,1fr) auto!important;
+ column-gap:14px!important;row-gap:0!important;
+ align-items:center!important;align-content:center!important;
+ padding:14px 16px!important;margin:0!important;overflow:hidden!important;
+}
+.mini-guia.fechavel>.guia-cabeca,.sub-guia.fechavel>.guia-cabeca{
+ grid-template-areas:"icone titulo acoes"!important;
+}
+.mini-guia-link{grid-template-areas:"icone titulo seta"!important;text-decoration:none!important}
+.mini-guia.fechavel>.guia-cabeca .v431-icone,.sub-guia.fechavel>.guia-cabeca .v431-icone,
+.mini-guia-link .v431-icone,main>section>.wrap>.guia-corpo .v429-sub-icone{
+ grid-area:icone!important;box-sizing:border-box!important;
+ width:52px!important;height:52px!important;min-width:52px!important;
+ border-radius:14px!important;display:grid!important;place-items:center!important;
+ background:linear-gradient(150deg,#0e6b6e,#06301f 78%)!important;color:#ffd91f!important;
+ margin:0!important;padding:0!important;flex:none!important;align-self:center!important;
+}
+.mini-guia.fechavel>.guia-cabeca .v431-icone svg,.sub-guia.fechavel>.guia-cabeca .v431-icone svg,
+.mini-guia-link .v431-icone svg{width:26px!important;height:26px!important;display:block!important}
+.mini-guia.fechavel>.guia-cabeca .guia-toggle,.sub-guia.fechavel>.guia-cabeca .guia-toggle{
+ grid-area:titulo!important;display:flex!important;align-items:center!important;
+ gap:12px!important;width:100%!important;min-width:0!important;text-align:left!important;
+ margin:0!important;padding:0!important;
+}
+.mini-guia.fechavel>.guia-cabeca .guia-toggle-txt,.sub-guia.fechavel>.guia-cabeca .guia-toggle-txt{
+ flex:1 1 auto!important;min-width:0!important;
+}
+.mini-guia.fechavel>.guia-cabeca :is(.ref-title,h2,h3),
+.sub-guia.fechavel>.guia-cabeca :is(.ref-title,h2,h3),
+.mini-guia-link strong,
+main>section>.wrap>.guia-corpo .mini-bloco.v429-submenu-guia h3{
+ font-family:Georgia,"Times New Roman",Times,serif!important;
+ font-size:20px!important;line-height:1.2!important;font-weight:700!important;
+ color:#fff!important;text-align:left!important;margin:0!important;
+ white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+ overflow-wrap:break-word!important;hyphens:auto!important;max-width:none!important;
+}
+.mini-guia-link strong{grid-area:titulo!important;display:block!important}
+.mini-guia.fechavel>.guia-cabeca .guia-seta-fechavel,
+.sub-guia.fechavel>.guia-cabeca .guia-seta-fechavel,.mini-guia-link .v431-seta{
+ grid-area:seta!important;box-sizing:border-box!important;flex:none!important;
+ width:30px!important;height:30px!important;min-width:30px!important;
+ display:grid!important;place-items:center!important;align-self:center!important;
+ border-radius:50%!important;background:rgba(255,255,255,.16)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.45)!important;margin:0!important;padding:0!important;
+}
+.mini-guia.fechavel>.guia-cabeca .guia-seta-fechavel svg,
+.sub-guia.fechavel>.guia-cabeca .guia-seta-fechavel svg,
+.mini-guia-link .v431-seta svg{width:15px!important;height:15px!important;display:block!important}
+/* so o botao Abrir/Fechar fica no cartao, sempre no mesmo sitio */
+.mini-guia.fechavel>.guia-cabeca .v427-sub-acoes,
+.sub-guia.fechavel>.guia-cabeca .v427-sub-acoes{
+ grid-area:acoes!important;display:flex!important;align-items:center!important;
+ margin:0!important;padding:0!important;align-self:center!important;
+}
+.mini-guia.fechavel>.guia-cabeca .v427-sub-acoes .v427-sub-btn:not(.v427-principal),
+.sub-guia.fechavel>.guia-cabeca .v427-sub-acoes .v427-sub-btn:not(.v427-principal){display:none!important}
+.mini-guia.fechavel>.guia-cabeca .v427-principal,
+.sub-guia.fechavel>.guia-cabeca .v427-principal{
+ min-height:44px!important;padding:9px 15px!important;white-space:nowrap!important;
+ background:#ffd91f!important;border-color:#ffd91f!important;color:#06301f!important;
+}
+.mini-guia.fechavel>.guia-cabeca :is(.kicker,.v427-sub-desc),
+.sub-guia.fechavel>.guia-cabeca :is(.kicker,.v427-sub-desc),
+.mini-guia-link :is(.mini-guia-num,small,.mini-guia-ler){display:none!important}
+/* Panorama: mesma cor e grelha; altura igual entre os seus cartoes */
+main>section>.wrap>.guia-corpo .mini-bloco.v429-submenu-guia{
+ display:grid!important;box-sizing:border-box!important;width:100%!important;
+ grid-template-columns:52px minmax(0,1fr)!important;column-gap:14px!important;
+ align-items:center!important;min-height:132px!important;
+ padding:14px 16px!important;margin:0 0 16px!important;text-align:left!important;
+}
+main>section>.wrap>.guia-corpo .v429-sub-icone{font-size:26px!important;line-height:1!important}
+main>section>.wrap>.guia-corpo .mini-bloco.v429-submenu-guia .v429-sub-descricao{
+ color:#d9f2e4!important;font-size:14px!important;line-height:1.5!important;
+ margin:6px 0 0!important;max-width:none!important;
+}
+main>section>.wrap>.guia-corpo .mini-bloco.v429-submenu-guia .v429-sub-botoes{margin:10px 0 0!important}
+main>section>.wrap>.guia-corpo .mini-bloco.v429-submenu-guia .v429-sub-botao{
+ min-height:40px!important;padding:8px 14px!important;
+ background:#ffd91f!important;color:#06301f!important;border-color:#ffd91f!important;
+}
+/* fichas fechadas dentro dos submenus: mesma cor, tamanho uniforme */
+main details:is(.mini-detalhe,.bio-detalhe,.pessoa-detalhe,.tema-dic,.v314-card,.v342-card,.civica-cena):not([open]),
+main details:is(.mini-detalhe,.bio-detalhe,.pessoa-detalhe,.tema-dic,.v314-card,.v342-card,.civica-cena)>summary{
+ height:148px!important;min-height:148px!important;max-height:148px!important;
+ box-sizing:border-box!important;overflow:hidden!important;
+}
+main details:is(.mini-detalhe,.bio-detalhe,.pessoa-detalhe,.tema-dic,.v314-card,.v342-card,.civica-cena)>summary :is(strong,span){color:#fff!important}
+main details:is(.mini-detalhe,.bio-detalhe,.pessoa-detalhe,.tema-dic,.v314-card,.v342-card,.civica-cena)>summary small{color:#d9f2e4!important}
+@media(max-width:760px){
+ .mini-guia.fechavel>.guia-cabeca,.sub-guia.fechavel>.guia-cabeca,.mini-guia-link{
+  height:96px!important;min-height:96px!important;max-height:96px!important;
+  grid-template-columns:44px minmax(0,1fr) auto!important;column-gap:11px!important;
+  padding:12px 14px!important;
+ }
+ .mini-guia.fechavel>.guia-cabeca .v431-icone,.sub-guia.fechavel>.guia-cabeca .v431-icone,
+ .mini-guia-link .v431-icone,main>section>.wrap>.guia-corpo .v429-sub-icone{
+  width:44px!important;height:44px!important;min-width:44px!important;
+ }
+ .mini-guia.fechavel>.guia-cabeca .v431-icone svg,.sub-guia.fechavel>.guia-cabeca .v431-icone svg,
+ .mini-guia-link .v431-icone svg{width:23px!important;height:23px!important}
+ .mini-guia.fechavel>.guia-cabeca :is(.ref-title,h2,h3),
+ .sub-guia.fechavel>.guia-cabeca :is(.ref-title,h2,h3),
+ .mini-guia-link strong,
+ main>section>.wrap>.guia-corpo .mini-bloco.v429-submenu-guia h3{font-size:18.5px!important}
+ .mini-guia.fechavel>.guia-cabeca .guia-toggle,.sub-guia.fechavel>.guia-cabeca .guia-toggle{gap:9px!important}
+ .mini-guia.fechavel>.guia-cabeca .guia-seta-fechavel,
+ .sub-guia.fechavel>.guia-cabeca .guia-seta-fechavel,.mini-guia-link .v431-seta{
+  width:28px!important;height:28px!important;min-width:28px!important;
+ }
+ .mini-guia.fechavel>.guia-cabeca .v427-principal,
+ .sub-guia.fechavel>.guia-cabeca .v427-principal{
+  min-height:40px!important;padding:8px 11px!important;font-size:13.5px!important;
+ }
+ .mini-guia.fechavel>.guia-cabeca .v427-principal svg,
+ .sub-guia.fechavel>.guia-cabeca .v427-principal svg{display:none!important}
+ main>section>.wrap>.guia-corpo .mini-bloco.v429-submenu-guia{
+  grid-template-columns:44px minmax(0,1fr)!important;column-gap:11px!important;
+  min-height:156px!important;padding:12px 14px!important;
+ }
+ main details:is(.mini-detalhe,.bio-detalhe,.pessoa-detalhe,.tema-dic,.v314-card,.v342-card,.civica-cena):not([open]),
+ main details:is(.mini-detalhe,.bio-detalhe,.pessoa-detalhe,.tema-dic,.v314-card,.v342-card,.civica-cena)>summary{
+  height:136px!important;min-height:136px!important;max-height:136px!important;
+ }
+}
+</style>
+<div hidden data-v447="Todos os cartoes de submenu com a mesma cor verde-escura e o mesmo tamanho: cabecalhos e ligacoes com altura fixa identica, aberto e fechado sem mudar de cor"></div>
+<style id="v448-menu-aberto-telemovel-ecra-inteiro">
+/* v448: ao abrir um menu no telemovel, os textos ocupam quase todo
+   o ecra, bem ajustados e com margens minimas. Antes as margens
+   somavam-se: largura do contentor (100%-28px) + padding do
+   contentor (16px) + padding do painel do menu (18px) + padding do
+   bloco do submenu (18px), deixando o texto longe dos bordos.
+   Agora, so no telemovel: contentor a largura total com 6px de
+   respiro (respeitando a area segura), painel com 10px laterais e
+   blocos/cartao com 10-12px. O texto fica a cerca de 16px do bordo
+   do ecra, sem tocar nele nem criar deslocamento horizontal.
+   Computador inalterado. */
+@media(max-width:760px){
+ main>section.fechavel{padding:6px 0 14px!important}
+ main>section.fechavel.aberta{padding:6px 0 20px!important}
+ main>section.fechavel>.wrap{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  margin-inline:0!important;
+  padding-left:max(6px,env(safe-area-inset-left))!important;
+  padding-right:max(6px,env(safe-area-inset-right))!important;
+ }
+ main>section.fechavel>.wrap>.guia-corpo{
+  box-sizing:border-box!important;max-width:100%!important;
+  margin-top:12px!important;padding:18px 10px!important;border-radius:14px!important;
+ }
+ /* texto corrido ate perto dos bordos, sem limite de largura */
+ main>section>.wrap>.guia-corpo :is(p,ul,ol,blockquote,.sec-intro){max-width:none!important}
+ main>section>.wrap>.guia-corpo :is(h2,h3,h4){margin-top:.9em!important}
+ main>section>.wrap>.guia-corpo :is(.mini-guia,.sub-guia)>.guia-corpo,
+ main>section>.wrap>.guia-corpo .mini-bloco{
+  box-sizing:border-box!important;max-width:100%!important;
+  padding:16px 10px!important;border-radius:12px!important;margin-bottom:14px!important;
+ }
+ main>section>.wrap>.guia-corpo .mini-bloco.v429-submenu-guia{padding:12px 10px!important}
+ .mini-guia.fechavel,.sub-guia.fechavel{margin-bottom:12px!important}
+ /* cartoes de conteudo com respiro minimo, sem esmagar o texto */
+ main>section>.wrap>.guia-corpo :is(.card,.grande,.fonte-item,.ag-card,.v295-card,.povo-ficha,.quiz-q,.civica-box){
+  box-sizing:border-box!important;max-width:100%!important;padding:16px 12px!important;
+ }
+ main>section>.wrap>.guia-corpo :is(.grid,.grandes-grid,.fontes-grid,.povos-grid,.v295-grid,.ag-grid,.mini-guias,.artistas-grid,.bio-lista,.tema-grid,.civica-grid){
+  gap:12px!important;
+ }
+ main details:is(.mini-detalhe,.bio-detalhe,.pessoa-detalhe,.tema-dic,.v314-card,.v342-card,.civica-cena)>summary{
+  padding:16px 56px 16px 16px!important;
+ }
+ main>section>.wrap>.guia-corpo :is(figure,img,video,iframe){max-width:100%!important}
+ main>section>.wrap>.guia-corpo figure{margin-inline:0!important}
+ main>section>.wrap>.guia-corpo :is(td,th){padding:8px 6px!important}
+}
+</style>
+<div hidden data-v448="Menu aberto no telemovel com textos a ocupar quase todo o ecra, margens minimas e sem deslocamento horizontal"></div>
 </body>
 </html>
