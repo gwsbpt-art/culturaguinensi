@@ -1,0 +1,38 @@
+name: Sincronizar v449 Madina Boe validado
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sincronizar-v449.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar v449 do Cloudflare Pages
+        run: |
+          set -euo pipefail
+          BASE="https://culturaguinensi.pages.dev"
+          FILES="index.html literatura.html offline.html 404.html manifest.json sw.js _headers _redirects robots.txt sitemap.xml llms.txt CITATION.cff LICENSE.md PROPRIEDADE-E-AUTORIA.md README.md CONTRIBUTING.md icon-192.png icon-512.png apple-touch-icon.png favicon.ico og-image.jpg"
+          for f in $FILES; do
+            echo "== $f"
+            curl -fsSL --retry 3 --retry-delay 2 "$BASE/$f?v=449" -o "/tmp/$f"
+            test -s "/tmp/$f"
+            mv "/tmp/$f" "$f"
+          done
+          grep -q "v449-madina-boe-validado" sw.js
+          grep -qi "Madina" index.html
+          grep -qi "literatura" index.html
+      - name: Commit e push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html literatura.html offline.html 404.html manifest.json sw.js _headers _redirects robots.txt sitemap.xml llms.txt CITATION.cff LICENSE.md PROPRIEDADE-E-AUTORIA.md README.md CONTRIBUTING.md icon-192.png icon-512.png apple-touch-icon.png favicon.ico og-image.jpg
+          if git diff --cached --quiet; then echo "Sem alteracoes"; exit 0; fi
+          git commit -m "Sincronizar v449 Madina Boe validado do Cloudflare Pages"
+          git push
