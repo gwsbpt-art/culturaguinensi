@@ -1,0 +1,29 @@
+name: Sincronizar v440 pins capa clicaveis
+on:
+  push:
+    paths:
+      - '.github/workflows/sincronizar-v440.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarregar ficheiros publicados
+        run: |
+          set -e
+          base='https://culturaguinensi.pages.dev'
+          for f in index.html sw.js offline.html ia.html robots.txt sitemap.xml llms.txt _headers _routes.json; do
+            curl -fsSL "$base/$f" -o "$f"
+          done
+          grep -q 'v440-pins-capa-clicaveis' sw.js
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html sw.js offline.html ia.html robots.txt sitemap.xml llms.txt _headers _routes.json
+          if git diff --cached --quiet; then echo 'Sem alterações'; exit 0; fi
+          git commit -m 'Sincronizar v440 pins capa clicaveis'
+          git push
