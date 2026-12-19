@@ -103,7 +103,7 @@
  ],
  "app_propria": {
   "nome": "IA GW",
-  "url": "https://gwsbpt-art.github.io/culturaguinensi/ia.html",
+  "url": "https://culturaguinensi.pages.dev/ia.html",
   "manifest": "assets/manifest-ia.webmanifest",
   "offline": "motor local com núcleo/índice guardados",
   "engrenagem": "só dono autenticado + código",
