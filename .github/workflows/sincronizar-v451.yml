@@ -1,0 +1,41 @@
+name: Sincronizar v451 estatisticas populacao Nino generos
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sincronizar-v451.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar v451 do Cloudflare Pages
+        run: |
+          set -euo pipefail
+          BASE="https://culturaguinensi.pages.dev"
+          FILES="index.html sw.js"
+          for f in $FILES; do
+            echo "== $f"
+            curl -fsSL --retry 3 --retry-delay 2 "$BASE/$f?v=451" -o "/tmp/$f"
+            test -s "/tmp/$f"
+            mv "/tmp/$f" "$f"
+          done
+          perl -0pi -e 's#(<link[^>]+rel="(?:canonical|alternate)"[^>]+href=")https://culturaguinensi\.pages\.dev/?#$1https://gwsbpt-art.github.io/culturaguinensi/#g; s#(<link[^>]+href=")https://culturaguinensi\.pages\.dev/?("[^>]+rel="(?:canonical|alternate)")#$1https://gwsbpt-art.github.io/culturaguinensi/$2#g' index.html
+          grep -q "v451" sw.js
+          grep -q "Versão v451" index.html
+          grep -qi "kizomba" index.html
+          grep -qi "Nino" index.html
+          grep -Eq 'rel="canonical"[^>]*gwsbpt-art\.github\.io|gwsbpt-art\.github\.io[^>]*rel="canonical"' index.html
+      - name: Commit e push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js
+          if git diff --cached --quiet; then echo "Sem alteracoes"; exit 0; fi
+          git commit -m "Sincronizar v451 estatisticas populacao Nino generos do Cloudflare Pages"
+          git push
