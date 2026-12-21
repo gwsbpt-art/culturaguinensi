@@ -1,7 +1,7 @@
 {
-  "name": "IA GW — Centro de Cultura Guinensi",
-  "short_name": "IA GW",
-  "description": "Aplicação própria da IA do Centro: conversa com fontes, offline, independente e híbrida.",
+  "name": "Djumbai — Centro de Cultura Guinensi",
+  "short_name": "Djumbai",
+  "description": "Djumbai (IA GW), aplicação do Centro: conversa com fontes, offline, independente e híbrida.",
   "id": "../ia.html",
   "start_url": "../ia.html",
   "scope": "../",
@@ -75,7 +75,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Perguntar à IA GW",
+      "name": "Perguntar ao Djumbai",
       "short_name": "Perguntar",
       "url": "../ia.html",
       "icons": [

@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title logo-desc">
-  <title id="logo-title">Logotipo Centro de Cultura Guinensi — Homeland</title>
-  <desc id="logo-desc">Sol vermelho com a estrela negra da bandeira da Guiné-Bissau a nascer sobre um livro aberto, com uma página amarela e outra verde.</desc>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b0b02" stroke="#ffd91f" stroke-width="2"/>
-  <circle cx="32" cy="20" r="10" fill="#ce1126"/>
-  <path d="M32 13.8l1.9 4.4 4.7.4-3.6 3.1 1.1 4.6L32 23.8l-4.1 2.5 1.1-4.6-3.6-3.1 4.7-.4z" fill="#050500"/>
-  <path d="M32 33c-6-4.5-13.5-5.5-21-3.5V49c7.5-2 15-1 21 3.5z" fill="#fcd116"/>
-  <path d="M32 33c6-4.5 13.5-5.5 21-3.5V49c-7.5-2-15-1-21 3.5z" fill="#009e49"/>
-  <path d="M16 35.2c5-1.2 9.8-.8 13 1M16 41.2c5-1.2 9.8-.8 13 1" fill="none" stroke="#050500" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-  <path d="M35 36.2c3.2-1.8 8-2.2 13-1M35 42.2c3.2-1.8 8-2.2 13-1" fill="none" stroke="#eafff1" stroke-width="2" stroke-linecap="round" opacity=".9"/>
-  <path d="M32 33v19.5" stroke="#050500" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Logótipo livro-bandeira Q2">
+<title>Centro de Cultura Guinensi / Djumbai — Q2</title>
+<path d="M500 340 C415 282 292 264 128 298 L128 782 C292 748 415 766 500 824 C585 766 708 748 872 782 L872 298 C708 264 585 282 500 340 Z" fill="#111111"/>
+<path d="M500 300 C420 248 300 232 168 262 L168 742 C300 712 420 728 500 782 Z" fill="#CE1126"/>
+<path d="M500 300 C580 248 700 232 832 262 L832 500 C700 472 580 478 500 512 Z" fill="#FCD116"/>
+<path d="M500 512 C580 478 700 472 832 500 L832 742 C700 712 580 728 500 782 Z" fill="#009E49"/>
+<path d="M500 300 C420 248 300 232 168 262 L168 742 C300 712 420 728 500 782 C580 728 700 712 832 742 L832 262 C700 232 580 248 500 300 Z" fill="none" stroke="#111111" stroke-width="30" stroke-linejoin="round"/>
+<path d="M500 300 L500 782" stroke="#111111" stroke-width="22"/>
+<path d="M500 512 C580 478 700 472 832 500" fill="none" stroke="#111111" stroke-width="18"/>
+<path d="M334.0 387.0 L360.5 468.5 L446.2 468.5 L376.9 518.9 L403.4 600.5 L334.0 550.1 L264.6 600.5 L291.1 518.9 L221.8 468.5 L307.5 468.5 Z" fill="#111111"/>
+<path d="M576 345 C650 322 728 318 776 328" fill="none" stroke="#F3F4F6" stroke-width="28" stroke-linecap="round"/>
+<path d="M576 425 C650 402 728 398 776 408" fill="none" stroke="#111111" stroke-width="28" stroke-linecap="round"/>
+<path d="M576 588 C650 565 728 561 776 571" fill="none" stroke="#F3F4F6" stroke-width="28" stroke-linecap="round"/>
+<path d="M576 668 C650 645 728 641 776 651" fill="none" stroke="#111111" stroke-width="28" stroke-linecap="round"/>
 </svg>
