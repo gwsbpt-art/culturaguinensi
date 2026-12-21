@@ -1,6 +1,6 @@
-// IA GW — reserva offline: guarda os ficheiros da aplicação neste aparelho.
-var CACHE = "ia-gw-codigo-v3";
-var FICHEIROS = ["./", "./index.html", "./dados.js", "./app.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./indice-site.json"];
+// Djumbai (IA GW) — reserva offline: guarda os ficheiros da aplicação neste aparelho.
+var CACHE = "ia-gw-codigo-v9-djumbai-paris";
+var FICHEIROS = ["./", "./index.html", "./logo.png", "./dados.js", "./app.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./indice-site.json"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FICHEIROS); }));
   self.skipWaiting();

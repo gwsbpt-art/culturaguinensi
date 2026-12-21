@@ -75,12 +75,24 @@ function desenharGramatica(){
 }
 desenharGramatica();
 
-/* Perguntar: chat local, só dados locais */
+/* Perguntar: Djumbai, site primeiro e web assinalada */
 var conversa=ler("conversa",[]);
+function ligacoesHtml(texto){
+  return esc(texto).replace(/\n/g,"<br>").replace(/(https?:\/\/[^\s<]+)/g,function(u){
+    var limpo=u.replace(/[.,;:]$/,""),resto=u.slice(limpo.length);
+    return '<a href="'+limpo+'" target="_blank" rel="noopener noreferrer">'+limpo+"</a>"+resto;
+  });
+}
+function fonteHtml(f){
+  if(f&&typeof f==="object"&&f.url){
+    return '<a href="'+esc(f.url)+'" target="_blank" rel="noopener noreferrer">'+esc(f.nome||f.url)+"</a>";
+  }
+  return ligacoesHtml(String(f));
+}
 function desenharConversa(){
   $("#conversa").innerHTML=conversa.map(function(m){
     if(m.quem==="utilizador"){return (m.hora?'<div class="hora-conversa">'+esc(m.hora)+"</div>":"")+'<div class="mensagem utilizador">'+esc(m.texto)+"</div>"}
-    return '<div class="mensagem ia"><p>'+esc(m.texto)+'</p><p class="meta">Fontes: '+esc(m.fontes.join("; "))+
+    return '<div class="mensagem ia"><p>'+ligacoesHtml(m.texto)+'</p><p class="meta">Fontes: '+(m.fontes||[]).map(fonteHtml).join("; ")+
       " · Confiança: "+esc(m.confianca)+" · Estado: "+esc(m.estado)+"</p></div>";
   }).join("");
 }
@@ -119,17 +131,113 @@ function pesquisarSite(texto){
    .sort(function(a,b){return b.pontos-a.pontos;}).slice(0,8).map(function(r){return r.d;});
 }
 
-// Dialogo: primeiro site Centro; fora do site so com selo de fonte externa.
+// Dialogo Djumbai: responde a tudo, esclarecendo sempre a origem.
+// 1) No site: indice local + modelo gratuito /api/ask (Workers AI) quando dentro do site.
+// 2) Fora do site: web gratuita (noticias datadas do Centro / Wikipedia), selo externo.
+// 3) Sem fonte fiavel: diz que nao sabe, sem inventar.
 var ultimoTema="";
-function pesquisarWeb(texto){
- var url="https://pt.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=3&srsearch="+encodeURIComponent(texto);
- return fetch(url).then(function(r){return r.json();}).then(function(d){
-  var hits=(d.query&&d.query.search)||[];
-  if(!hits.length)return null;
-  var h=hits[0],excerto=h.snippet.replace(/<[^>]+>/g,"");
-  return {resposta:"Fora do site — fonte externa. "+h.title+": "+excerto+"… Fonte: Wikipédia em português, consultada hoje, https://pt.wikipedia.org/wiki/"+encodeURIComponent(h.title.replace(/ /g,"_"))+". Isto não é conteúdo do Centro nem está validado por ele.",
-   fontes:["Wikipédia em português (fonte externa)"],confianca:"médio, confirmar na fonte",estado:"fora do site"};
+function limparHtml(t){return (t||"").replace(/<[^>]+>/g,"").replace(/&quot;/g,'"').replace(/&amp;/g,"&");}
+function perguntarModeloSite(texto){
+ if(location.pathname.indexOf("/ia-gw/")<0)return Promise.resolve(null);
+ return fetch("../api/ask",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({pergunta:texto,origem:"site"})})
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(d){
+   if(!d||!d.texto||d.modo==="recusa")return null;
+   var fontes=(d.fontes||[]).map(function(f){return {nome:f.titulo,url:baseSite()+"#"+f.ancora};});
+   return {resposta:"Está no site Centro. "+d.texto,fontes:fontes.length?fontes:["Centro de Cultura Guinensi"],
+    confianca:d.confianca||"média",estado:"Está no site Centro"};
+  }).catch(function(){return null;});
+}
+function pesquisarNoticias(texto){
+ var url=(location.pathname.indexOf("/ia-gw/")>-1?"../api/noticias":"https://culturaguinensi.pages.dev/api/noticias");
+ return fetch(url).then(function(r){return r.ok?r.json():fetch("https://culturaguinensi.pages.dev/api/noticias").then(function(r2){return r2.ok?r2.json():null;});}).catch(function(){return fetch("https://culturaguinensi.pages.dev/api/noticias").then(function(r2){return r2.ok?r2.json():null;}).catch(function(){return null;});}).then(function(d){
+  if(!d||!d.itens||!d.itens.length)return null;
+  var termos=normalizar(texto).split(/[^a-z0-9]+/).filter(function(t){return t.length>3;});
+  var itens=d.itens.filter(function(i){var t=normalizar(i.titulo+" "+i.fonte);return termos.some(function(x){return t.indexOf(x)>-1;});});
+  if(!itens.length&&/guine|bissau|noticia|hoje|atual/.test(normalizar(texto)))itens=d.itens.slice(0,3);
+  if(!itens.length)return null;
+  var linhas=itens.slice(0,3).map(function(i){return i.titulo+" — "+i.fonte+(i.publicadoEm?", "+i.publicadoEm.slice(0,10):"")+", "+i.ligacao;});
+  return {resposta:"Não está no site — fonte externa. Notícias recentes (em verificação):\n"+linhas.join("\n")+"\nIsto não é conteúdo do Centro nem está validado por ele.",
+   fontes:itens.slice(0,3).map(function(i){return {nome:i.fonte+(i.publicadoEm?" ("+i.publicadoEm.slice(0,10)+")":""),url:i.ligacao};}),confianca:"médio, confirmar na fonte",estado:"Não está no site — fonte externa"};
  }).catch(function(){return null;});
+}
+var CAPITAIS_CONHECIDAS={
+ "frança":{artigo:"França",capital:"Paris"},"espanha":{artigo:"Espanha",capital:"Madrid"},
+ "portugal":{artigo:"Portugal",capital:"Lisboa"},"guiné-bissau":{artigo:"Guiné-Bissau",capital:"Bissau"},
+ "senegal":{artigo:"Senegal",capital:"Dacar"},"cabo verde":{artigo:"Cabo Verde",capital:"Praia"},
+ "angola":{artigo:"Angola",capital:"Luanda"},"moçambique":{artigo:"Moçambique",capital:"Maputo"},
+ "brasil":{artigo:"Brasil",capital:"Brasília"},"itália":{artigo:"Itália",capital:"Roma"},
+ "alemanha":{artigo:"Alemanha",capital:"Berlim"},"reino unido":{artigo:"Reino Unido",capital:"Londres"},
+ "estados unidos":{artigo:"Estados Unidos",capital:"Washington, D.C."}};
+function consultaWikipedia(texto){
+ // Acentos contam: França (país) nao e Franca (cidade brasileira).
+ var t=texto.replace(/\?+$/,"").trim();
+ var cap=t.match(/capital\s+(?:de|da|do|das|dos)\s+(.+)$/i);
+ if(cap){
+  var pais=cap[1].trim().replace(/[.!]+$/,"");
+  var conhecido=CAPITAIS_CONHECIDAS[pais.toLocaleLowerCase("pt-PT")];
+  if(conhecido)return {consulta:conhecido.artigo,capital:pais,artigoExato:conhecido.artigo,capitalConhecida:conhecido.capital};
+  return {consulta:pais,capital:pais,artigoExato:pais};
+ }
+ t=t.replace(/^(qual|quais|quem|onde|quando|como|o que|que)\s+(escreveu|se chama|se chamam|é|são|foi|foram|era|fica|ficam|e|sao)?\s+/i,"");
+ t=t.replace(/^(a|o|um|uma)\s+/i,"");
+ return {consulta:t.trim()||texto,capital:null};
+}
+function fraseCapital(extrato,pais){
+ var frases=(extrato||"").split(/(?<=[.!?])\s+/);
+ for(var i=0;i<frases.length;i++){
+  var m=frases[i].match(/capital[^.!?]*?\s[eé]\s+([A-ZÀ-Þ][^.,;()]+)/);
+  if(m)return "A capital de "+pais+" é "+m[1].trim()+".";
+ }
+ for(var j=0;j<frases.length;j++){if(/capital/i.test(frases[j]))return frases[j].trim();}
+ return null;
+}
+function pesquisarWikipedia(texto,lang){
+ var q=consultaWikipedia(texto);
+ var base="https://"+lang+".wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=extracts|info&inprop=url&exintro=1&explaintext=1&exsentences=8&redirects=1";
+ var url=q.artigoExato?base+"&titles="+encodeURIComponent(q.artigoExato)
+  :base+"&generator=search&gsrlimit=8&gsrsearch="+encodeURIComponent(q.consulta);
+ return fetch(url).then(function(r){return r.json();}).then(function(d){
+  var paginas=Object.keys((d.query&&d.query.pages)||{}).map(function(k){return d.query.pages[k];})
+   .filter(function(p){return p.extract&&!/^(Portal|Lista|Predefinição|Categoria):/i.test(p.title)&&!/desambiguação/i.test(p.title);});
+  if(q.artigoExato){
+   // Validacao com acentos: rejeita Franca quando a pergunta e Franca com cedilha.
+   paginas=paginas.filter(function(p){return p.title.toLocaleLowerCase("pt-PT")===q.artigoExato.toLocaleLowerCase("pt-PT");});
+  }
+  if(!paginas.length)return null;
+  var termos=normalizar(q.consulta).split(/[^a-z0-9]+/).filter(function(t){return t.length>2;});
+  function pontos(p){
+   var titulo=normalizar(p.title),extrato=normalizar(p.extract),n=0;
+   if(p.title.toLocaleLowerCase("pt-PT")===q.consulta.toLocaleLowerCase("pt-PT"))n+=200;
+   else if(titulo===normalizar(q.consulta))n-=100; // mesmo nome sem acentos: artigo diferente
+   termos.forEach(function(t){if(titulo.indexOf(t)>-1)n+=20;else if(extrato.indexOf(t)>-1)n+=2;});
+   if(q.capital&&/capital/i.test(p.extract))n+=15;
+   return n-(p.index||0);
+  }
+  paginas.sort(function(a,b){return pontos(b)-pontos(a);});
+  var p=paginas[0],nome=lang==="pt"?"Wikipédia em português":"Wikipedia in English";
+  var lig=p.fullurl||("https://"+lang+".wikipedia.org/wiki/"+encodeURIComponent(p.title.replace(/ /g,"_")));
+  var corpo="";
+  if(q.capitalConhecida)
+   corpo="A capital de "+q.artigoExato+" é "+q.capitalConhecida+".";
+  else if(q.capital)corpo=fraseCapital(p.extract,q.artigoExato||q.capital)||"";
+  if(!corpo){
+   var frases=p.extract.split(/(?<=[.!?])\s+/).filter(Boolean);
+   var chave=termos[0];
+   var escolhidas=frases.filter(function(f){return chave&&normalizar(f).indexOf(chave)>-1;}).slice(0,2);
+   corpo=(escolhidas.length?escolhidas:frases.slice(0,2)).join(" ");
+  }
+  return {resposta:"Não está no site — fonte externa. "+corpo+" Fonte: "+nome+", artigo «"+p.title+"», consultada em "+
+    new Date().toLocaleDateString("pt-PT")+". Isto não é conteúdo do Centro nem está validado por ele.",
+   fontes:[{nome:nome+" — "+p.title,url:lig}],confianca:"médio, confirmar na fonte",estado:"Não está no site — fonte externa"};
+ }).catch(function(){return null;});
+}
+function pesquisarWeb(texto){
+ var atual=/hoje|atual|noticia|ultima|recente|agora|2026/.test(normalizar(texto));
+ var primeira=atual?pesquisarNoticias(texto):Promise.resolve(null);
+ return primeira.then(function(r){return r||pesquisarWikipedia(texto,"pt");})
+  .then(function(r){return r||pesquisarWikipedia(texto,"en");})
+  .then(function(r){return r||pesquisarNoticias(texto);});
 }
 function perguntar(texto){
   texto=(texto||"").trim();if(!texto)return;
@@ -139,19 +247,6 @@ function perguntar(texto){
     .catch(function(){indiceSite={documentos:[]};perguntar(texto);});
     return;
   }
-  var r=responder(texto);
-  var resultados=pesquisarSite(texto);
-  if(resultados.length){
-    var grupos={};
-    resultados.forEach(function(d){(grupos[d.menu]=grupos[d.menu]||[]).push(d);});
-    var linhas=Object.keys(grupos).map(function(menu){
-      return menu+": "+grupos[menu].map(function(d){
-        return d.titulo+" — "+d.texto.slice(0,160)+"… ("+baseSite()+(d.ancora.indexOf("/")>-1?d.ancora:"#"+d.ancora)+")";
-      }).join(" | ");
-    });
-    r={resposta:(r.estado==="validado"?r.resposta+"\n":"")+"Encontrei no site:\n"+linhas.join("\n"),
-       fontes:["Centro de Cultura Guinensi, índice v453"],confianca:"alto",estado:"fontes do site"};
-  }
   if(texto.length<25&&ultimoTema&&/^(e |onde|quando|quem|como|porque)/i.test(texto))texto=ultimoTema+" — "+texto;
   ultimoTema=texto;
   function registar(rr){
@@ -159,10 +254,30 @@ function perguntar(texto){
    conversa.push({quem:"ia",texto:rr.resposta,fontes:rr.fontes,confianca:rr.confianca,estado:rr.estado});
    guardar("conversa",conversa);desenharConversa();
   }
-  if(r.estado==="fontes do site"||r.estado==="validado"){
-   r.resposta="Do site Centro de Cultura Guinensi. "+r.resposta;registar(r);
+  var r=responder(texto);
+  var resultados=pesquisarSite(texto);
+  if(resultados.length||r.estado==="validado"){
+    perguntarModeloSite(texto).then(function(modelo){
+     if(modelo)return registar(modelo);
+     if(resultados.length){
+      var grupos={};
+      resultados.forEach(function(d){(grupos[d.menu]=grupos[d.menu]||[]).push(d);});
+      var linhas=Object.keys(grupos).map(function(menu){
+        return menu+": "+grupos[menu].map(function(d){
+          return d.titulo+" — "+d.texto.slice(0,160)+"… ("+baseSite()+(d.ancora.indexOf("/")>-1?d.ancora:"#"+d.ancora)+")";
+        }).join(" | ");
+      });
+      registar({resposta:"Está no site Centro. "+(r.estado==="validado"?r.resposta+"\n":"")+"Encontrei no site:\n"+linhas.join("\n"),
+       fontes:["Centro de Cultura Guinensi, índice do site"],confianca:"alto",estado:"Está no site Centro"});
+     }else{
+      registar({resposta:"Está no site Centro. "+r.resposta,fontes:r.fontes,confianca:r.confianca,estado:"Está no site Centro"});
+     }
+    });
   }else{
-   pesquisarWeb(texto).then(function(ext){registar(ext||r);});
+   pesquisarWeb(texto).then(function(ext){
+    registar(ext||{resposta:"Não está no site Centro e não encontrei fonte externa fiável para responder sem inventar. Reformule a pergunta ou consulte as Fontes.",
+     fontes:["Sem fonte fiável encontrada"],confianca:"baixo",estado:"Não está no site — sem fonte fiável"});
+   });
   }
 }
 $("#form-pergunta").addEventListener("submit",function(ev){
@@ -286,6 +401,12 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
   document.getElementById("campo-pesquisa-inicio").value="";
  });
 })();
+// Pergunta vinda da barra de pesquisa/assistente permanente do site.
+window.DjumbaiPerguntar=function(texto){ir("perguntar");perguntar(String(texto).slice(0,500));};
+window.addEventListener("message",function(ev){
+ if(ev.origin!==location.origin)return;
+ if(ev.data&&ev.data.tipo==="ia-gw-pergunta"&&ev.data.texto){ir("perguntar");perguntar(String(ev.data.texto).slice(0,500));}
+});
 
 // Barra Mensagem: mais mostra sugestoes, microfone usa reconhecimento de voz se existir.
 (function(){
@@ -316,12 +437,12 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();pedido=e;});
  botao.addEventListener("click",function(){
   if(pedido){pedido.prompt();pedido.userChoice.then(function(r){
-   estado.textContent=r.outcome==="accepted"?"Instalação aceite. A IA GW fica no ecrã principal.":"Instalação cancelada. Pode tentar outra vez quando quiser.";
+   estado.textContent=r.outcome==="accepted"?"Instalação aceite. O Djumbai fica no ecrã principal.":"Instalação cancelada. Pode tentar outra vez quando quiser.";
    pedido=null;});return;}
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   estado.textContent=ios?"No iPhone: abra no Safari, toque em Partilhar e depois em «Adicionar ao ecrã principal».":"Se já está instalada, abra-a pelo ecrã principal. Senão, use o menu do navegador: «Instalar aplicação» ou «Adicionar ao ecrã principal».";
  });
- window.addEventListener("appinstalled",function(){estado.textContent="IA GW instalada neste aparelho.";});
+ window.addEventListener("appinstalled",function(){estado.textContent="Djumbai instalado neste aparelho.";});
 })();
 
 // Instalar simples (nome e e-mail) e criar conta opcional com codigo.
@@ -352,5 +473,6 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
   estadoConta.textContent="Confirmação ainda não ligada ao serviço de e-mail. Nenhum código foi aceite nem guardado; pode utilizar sem conta.";
   document.getElementById("conta-codigo").value="";
  });
+
 
 })();

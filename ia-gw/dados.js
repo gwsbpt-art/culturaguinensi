@@ -1,4 +1,4 @@
-// IA GW — dados locais de exemplo.
+// Djumbai (IA GW) — dados locais de exemplo.
 // Estrutura pronta para receber o conteúdo real do Centro de Cultura Guinensi.
 // Regra: só exemplos validados ou marcados «por validar». Nunca inventar guinensi.
 window.IA_GW_DADOS = {

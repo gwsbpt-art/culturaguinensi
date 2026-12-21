@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IA GW — Centro de Cultura Guinensi</title>
-<meta name="description" content="IA GW, inteligência artificial do Centro de Cultura Guinensi: língua guinensi e cultura da Guiné-Bissau, só com base nas fontes do Centro.">
+<title>Djumbai — Centro de Cultura Guinensi</title>
+<meta name="description" content="Djumbai (IA GW), inteligência artificial do Centro de Cultura Guinensi: língua guinensi e cultura da Guiné-Bissau, só com base nas fontes do Centro.">
 <meta name="theme-color" content="#0A3D2A">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="IA GW">
+<meta name="apple-mobile-web-app-title" content="Djumbai">
 <meta name="theme-color" content="#0A3D2A">
 <style>
 :root{--verde-escuro:#0A3D2A;--verde:#0F5132;--amarelo:#F2C200;--vermelho:#C8102E;--preto:#111111;--fundo:#FFFDF5;--cartao:#ffffff;--suave:#EEF4EE;--cinza:#444444;--raio:20px;--nav-altura:84px}
@@ -93,12 +93,12 @@ nav.inferior button[aria-current="page"]{background:var(--suave);color:var(--ver
 nav.inferior{background:#fff;border-color:#D8DCE0}
 nav.inferior button[aria-current="page"]{background:#E8EAED;color:#111}
 @media (max-width:420px){h1{font-size:38px}.cartao .titulo{font-size:20px}nav.inferior button{font-size:13px}.tabela{grid-template-columns:96px 1fr}}
-</style>
+.marca{display:flex;align-items:center;gap:10px}.logo-djumbai{width:48px;height:48px;object-fit:contain}</style>
 </head>
 <body>
 <header>
-  <div class="marca">IA GW<svg class="bandeira-tracos" viewBox="0 0 35 24" role="img" aria-label="Bandeira da Guiné-Bissau"><title>Bandeira da Guiné-Bissau</title><defs><clipPath id="tracos-bandeira"><rect x="0" y="0" width="9" height="24" rx="5"/><rect x="13" y="0" width="9" height="24" rx="5"/><rect x="26" y="0" width="9" height="24" rx="5"/></clipPath><linearGradient id="brilho-3d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".38" stop-color="#fff" stop-opacity=".06"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient></defs><g clip-path="url(#tracos-bandeira)"><rect x="0" y="0" width="12" height="24" fill="#CE1126"/><rect x="12" y="0" width="23" height="12" fill="#FCD116"/><rect x="12" y="12" width="23" height="12" fill="#009E49"/><polygon transform="translate(4.5 12) scale(4.4)" points="0,-1 .224,-.309 .951,-.309 .363,.118 .588,.809 0,.382 -.588,.809 -.363,.118 -.951,-.309 -.224,-.309" fill="#000"/><rect x="0" y="0" width="9" height="24" fill="url(#brilho-3d)"/><rect x="13" y="0" width="9" height="24" fill="url(#brilho-3d)"/><rect x="26" y="0" width="9" height="24" fill="url(#brilho-3d)"/></g></svg></div>
-  <div class="submarca">Centro de Cultura Guinensi</div>
+  <div class="marca"><img class="logo-djumbai" src="logo.png" alt="Logótipo do Centro de Cultura Guinensi" width="48" height="48">Djumbai</div>
+  <div class="submarca">Centro de Cultura Guinensi · IA GW</div>
 </header>
 <main id="conteudo">
   <section class="ecra ativo" id="ecra-inicio" aria-label="Início">
@@ -106,8 +106,8 @@ nav.inferior button[aria-current="page"]{background:#E8EAED;color:#111}
     <p class="suave">Língua guinensi e cultura da Guiné-Bissau, só com base nas fontes do Centro.</p>
     <form class="barra-pesquisa-ia" id="form-pesquisa-inicio" role="search">
       <span class="icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-      <label class="sr-only" for="campo-pesquisa-inicio">Perguntar à IA GW</label>
-      <input type="search" id="campo-pesquisa-inicio" autocomplete="off" placeholder="Perguntar à IA GW…">
+      <label class="sr-only" for="campo-pesquisa-inicio">Perguntar ao Djumbai</label>
+      <input type="search" id="campo-pesquisa-inicio" autocomplete="off" placeholder="Perguntar…">
       <button type="submit" aria-label="Pesquisar">Pesquisar</button>
     </form>
     <style>
@@ -137,7 +137,7 @@ nav.inferior button[aria-current="page"]{background:#E8EAED;color:#111}
       <button class="enviar" type="submit" id="botao-enviar" aria-label="Enviar pergunta" hidden>↑</button>
     </form>
     <p class="suave" id="estado-microfone" aria-live="polite"></p>
-    <p class="suave">A IA GW responde só com base nas fontes do Centro. Confirma sempre nas Fontes.</p>
+    <p class="suave">O Djumbai responde só com base nas fontes do Centro. Confirma sempre nas Fontes.</p>
     <button class="botao secundario" id="apagar-conversa" type="button">Apagar conversa</button>
   </section>
 
@@ -187,14 +187,14 @@ nav.inferior button[aria-current="page"]{background:#E8EAED;color:#111}
 
   <section class="ecra" id="ecra-fontes" aria-label="Fontes">
     <h2>Fontes</h2>
-    <p class="suave">Único ecrã com ligações externas. A IA GW responde só com base nestas fontes.</p>
+    <p class="suave">Único ecrã com ligações externas. O Djumbai responde só com base nestas fontes.</p>
     <div id="lista-fontes"></div>
     <button class="botao secundario largo" data-ir="inicio" type="button">Voltar ao Início</button>
   </section>
 
   <section class="ecra" id="ecra-conta" aria-label="Conta">
     <h2>Conta</h2>
-    <p class="suave">A IA GW é gratuita e não pede cartão. Pode utilizar sem conta. Instalar é simples: só nome e e-mail. Criar conta é opcional e separado.</p>
+    <p class="suave">O Djumbai é gratuito e não pede cartão. Pode utilizar sem conta. Instalar é simples: só nome e e-mail. Criar conta é opcional e separado.</p>
     <div class="bloco" id="criar-conta-ia-gw">
       <h3>Criar conta (opcional)</h3>
       <p class="suave">Nome, e-mail e palavra-passe. Para concluir a conta é obrigatório confirmar o código enviado para o e-mail. A conta serve para guardar progresso e preferências e para o Modo Escolas.</p>
@@ -210,7 +210,7 @@ nav.inferior button[aria-current="page"]{background:#E8EAED;color:#111}
     </div>
 
     <div class="bloco" id="instalar-ia-gw">
-      <h3>Instalar a aplicação IA GW</h3>
+      <h3>Instalar o Djumbai</h3>
       <p class="suave"><strong>Android (Chrome):</strong> toque em «Instalar aplicação». Se o botão não aparecer, abra o menu do Chrome e escolha «Instalar aplicação» ou «Adicionar ao ecrã principal».</p>
       <p class="suave"><strong>iPhone (Safari):</strong> toque em Partilhar e depois em «Adicionar ao ecrã principal». No iPhone a instalação é manual, no Safari.</p>
       <p class="suave">Registo simples para instalar: só nome e e-mail, sem palavra-passe.</p>
@@ -228,7 +228,7 @@ nav.inferior button[aria-current="page"]{background:#E8EAED;color:#111}
       <p class="suave" id="estado-rede"></p>
     </div>
     <h3>Privacidade</h3>
-    <p class="suave">A IA GW guarda o mínimo de dados: o perfil, o progresso e a conversa ficam só neste aparelho. Não há publicidade nem venda de dados.</p>
+    <p class="suave">O Djumbai guarda o mínimo de dados: o perfil, o progresso e a conversa ficam só neste aparelho. Não há publicidade nem venda de dados.</p>
     <button class="botao secundario largo" id="apagar-dados" type="button">Apagar dados deste aparelho</button>
   </section>
 </main>
